@@ -1,0 +1,13 @@
+# Licenses and sources
+
+| Item | Source | Owner | License |
+|---|---|---|---|
+| Website code (HTML, CSS, JS) | Written for this project with AI assistance (Claude) | Mariya Biryukova | All rights reserved (course work) |
+| Photos `src/assets/img/*.jpg` | Taken by me | Mariya Biryukova | All rights reserved; album cover cropped out and record label blurred in `turntable.jpg` |
+| `favicon.svg`, vinyl/turntable graphics | Drawn in SVG/CSS for this project | Mariya Biryukova | All rights reserved |
+| Music | Generated live by `player.js` (Web Audio API), original chord loops | Mariya Biryukova | All rights reserved |
+| Font "Cormorant Garamond" | Google Fonts, https://fonts.google.com/specimen/Cormorant+Garamond | Christian Thalmann (Catharsis Fonts) | SIL Open Font License 1.1 |
+| Font "Montserrat" | Google Fonts, https://fonts.google.com/specimen/Montserrat | Julieta Ulanovsky and contributors | SIL Open Font License 1.1 |
+| Automated test tool | Playwright, https://playwright.dev (dev only, not deployed) | Microsoft | Apache License 2.0 |
+
+No third-party JavaScript/CSS libraries, icons or stock photos are used. Band names on the site are only mentions of my music taste; no logos, covers or recordings are reproduced.

@@ -1,0 +1,4 @@
+Repository: https://github.com/MariaBir31/tsis01-24B031006
+Release tag: v1.0
+Vibe coding platform: Claude (claude.ai), model Claude Opus 5.5
+Vibe coding session: (shared conversation link added before submission)
