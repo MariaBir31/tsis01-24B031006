@@ -1,0 +1,20 @@
+%% Component diagram (static front-end, no server code)
+flowchart LR
+  subgraph Hosting["InfinityFree htdocs (HTTPS)"]
+    HT[".htaccess<br/>HTTPS redirect, 404, headers"]
+    IDX["index.html<br/>semantic structure + data-i18n keys"]
+    E404["404.html"]
+    subgraph Assets["assets/"]
+      CSS["css/style.css<br/>theme + responsive + animations"]
+      I18N["js/i18n.js<br/>SITE_CONFIG + I18N {kk, ru, en}"]
+      APP["js/app.js<br/>language, rendering, menu, form"]
+      PLY["js/player.js<br/>Web Audio synth + spectrum"]
+      IMG["img/*.jpg, favicon.svg"]
+    end
+  end
+  GF["Google Fonts (HTTPS, OFL)"]
+  IDX --> CSS & I18N & APP & PLY & IMG
+  APP -->|reads| I18N
+  APP -->|playMood / refreshLabels| PLY
+  PLY -->|SiteI18n.t| APP
+  IDX --> GF

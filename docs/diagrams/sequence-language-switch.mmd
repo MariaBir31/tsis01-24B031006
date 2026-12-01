@@ -1,0 +1,23 @@
+%% Sequence diagram: visitor switches language, then plays the record
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (index.html)
+  participant A as app.js
+  participant D as i18n.js (I18N dictionary)
+  participant S as localStorage
+  participant P as player.js (Web Audio)
+  V->>B: open https://site/?lang=ru
+  B->>A: DOMContentLoaded
+  A->>A: pickInitialLang() (URL > storage > browser > en)
+  A->>D: read I18N["ru"]
+  A->>B: set html lang, title, meta, [data-i18n] text, render lists
+  V->>B: click button data-testid="lang-kk"
+  B->>A: click handler
+  A->>D: read I18N["kk"]
+  A->>B: update all text + html lang="kk" + ?lang=kk
+  A->>S: setItem("site-lang","kk") (try/catch)
+  A->>P: refreshLabels()
+  V->>B: click "Play"
+  B->>P: start()
+  P->>P: create AudioContext, schedule notes every 25 ms
+  P->>B: body.is-playing (vinyl spins, tonearm moves, spectrum)

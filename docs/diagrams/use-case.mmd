@@ -1,0 +1,11 @@
+%% Use-case overview (Mermaid has no native use-case type; drawn as flowchart)
+flowchart LR
+  Visitor((Visitor)) --> UC1([Read sections])
+  Visitor --> UC2([Switch language KK/RU/EN])
+  Visitor --> UC3([Play / pause record, change mood])
+  Visitor --> UC4([Open project links])
+  Visitor --> UC5([Send message via form])
+  Teacher((Teacher)) --> UC1
+  Teacher --> UC2
+  Owner((Mariya)) --> UC6([Edit content in i18n.js])
+  Owner --> UC7([Deploy to InfinityFree])

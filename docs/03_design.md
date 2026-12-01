@@ -1,0 +1,48 @@
+# Software design
+
+Diagrams (editable Mermaid source and SVG wireframes) are in [`diagrams/`](diagrams/):
+- `sitemap.mmd` — sitemap
+- `wireframe-desktop.svg`, `wireframe-mobile.svg` — low-fidelity wireframes
+- `sequence-language-switch.mmd` — **sequence diagram** (language switch and play)
+- `use-case.mmd` — use-case overview
+- `components.mmd` — **component diagram**
+
+## Concept
+"Masha·Records" — a lamp-lit record room. The home section is a turntable with my photo on the vinyl label. Every content section is a "track" (Track 01 Education … Track 06 Contact). Colours: burgundy, brown, gold and cream, like warm lamp light, not too dark.
+
+## Architecture
+Static front-end, no build step, no framework. Files in `src/` are uploaded as-is to InfinityFree `htdocs`.
+
+| File | Responsibility |
+|---|---|
+| `index.html` | Semantic structure (header, nav, main, section, footer), `data-section` and `data-testid` markers, `data-i18n` keys |
+| `assets/js/i18n.js` | **All content** in kk/ru/en + `SITE_CONFIG` (links, e-mail) |
+| `assets/js/app.js` | Language selection and rendering, lists, mobile menu, active nav, form validation |
+| `assets/js/player.js` | Web Audio synthesizer, three moods, spectrum canvas |
+| `assets/css/style.css` | Theme, layout, responsive rules, animations, reduced-motion |
+| `404.html` | Error page (three languages) |
+| `.htaccess` | HTTPS redirect, `ErrorDocument 404`, UTF-8, security headers, no directory listing |
+
+## Navigation
+Sticky top bar with links to every section (anchors). Below 980 px the links move into a menu opened by the button `data-testid="menu"`; the language buttons stay visible at all widths. A skip link goes to `#main`. The active section is highlighted (`aria-current`).
+
+## Language switching
+1. On load `pickInitialLang()` chooses: `?lang=` parameter → saved choice in `localStorage` → browser language → English.
+2. `applyLang(lang)` sets `<html lang>`, `document.title`, meta description, replaces the text of every `[data-i18n]` element and every `[data-i18n-attr]` attribute (alt, aria-label), and re-renders lists (subjects, hobbies, shelf, gallery, projects, plans).
+3. The choice is saved in `localStorage` (inside try/catch) and in the URL (`?lang=kk`), so a link keeps the language.
+All text is inserted with `textContent`, never `innerHTML`.
+
+## Storage approach
+No database and no server storage. Content is a JavaScript object in `i18n.js`; only the language choice is stored in the visitor's browser. The contact form sends nothing to a server.
+
+## Design decisions and trade-offs
+| # | Decision | Alternatives | Trade-off |
+|---|---|---|---|
+| DD-01 | **One page + JS dictionary** for three languages | Three separate HTML folders (/kk, /ru, /en) | ✔ One structure, no duplicated HTML, consistent translations, instant switch. ✘ Text needs JavaScript; search engines see English HTML by default. Mitigated with `<noscript>` notice and `?lang=` links. |
+| DD-02 | **Music generated with Web Audio API** instead of MP3 files | Free CC0 tracks; embedding real songs | ✔ No copyright issues, no large files, sound reacts to mood. ✘ Sounds simpler than a real recording; old browsers without Web Audio get a message instead. |
+| DD-03 | **Vanilla HTML/CSS/JS, no framework** | Next.js/React (used in my Landing Studio), Bootstrap | ✔ Works on InfinityFree as plain files, tiny size, easy to explain every line. ✘ Lists are rendered by hand-written DOM code. |
+| DD-04 | **Form opens mailto: instead of sending from server** | PHP `mail()`, third-party form service | ✔ No secrets, no stored data, nothing to break on free hosting. ✘ Visitor needs a mail app. |
+| DD-05 | **CSS scroll-driven reveal animation** (`animation-timeline: view()`) | IntersectionObserver hiding elements | ✔ Content is never hidden if the feature is missing (found during testing, defect D-02). ✘ Animation only in browsers that support it. |
+
+## Reuse and licenses
+No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).
