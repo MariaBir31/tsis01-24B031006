@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mariya Biryukova — KBTU student · Personal website</title>
+  <meta name="description" content="Personal website of Mariya Biryukova, third-year Computer Systems and Software student at KBTU.">
+  <meta name="theme-color" content="#4a1f1d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/player.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="Mariya Biryukova">
+      <span class="brand__disc" aria-hidden="true"></span>
+      <span class="brand__name">Masha<span>·</span>Records</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#intro" data-i18n="nav.intro">Home</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.langLabel">
+      <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk">KK</button>
+      <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru">RU</button>
+      <button type="button" data-testid="lang-en" data-lang="en" lang="en">EN</button>
+    </div>
+
+    <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-btn__bars" aria-hidden="true"></span>
+      <span class="sr-only" data-i18n="ui.menu">Menu</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- INTRO / HERO -->
+    <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="hero__text">
+        <p class="kicker" data-i18n="ui.side">Side A · Personal website</p>
+        <h1 id="intro-title" data-i18n="intro.name">Mariya Biryukova</h1>
+        <p class="hero__lead" data-i18n="intro.lead"></p>
+        <p data-i18n="intro.text"></p>
+        <div class="hero__actions">
+          <button class="btn btn--gold" type="button" id="play-btn" aria-pressed="false">
+            <span class="btn__icon" aria-hidden="true">▶</span>
+            <span class="btn__label" data-i18n="ui.play">Play the record</span>
+          </button>
+          <a class="btn btn--ghost" href="#education" data-i18n="ui.scroll">Read my tracks</a>
+        </div>
+      </div>
+
+      <div class="deck" aria-label="Turntable">
+        <div class="lamp" aria-hidden="true"></div>
+        <div class="turntable">
+          <div class="platter">
+            <div class="vinyl" id="vinyl">
+              <img class="vinyl__label" src="assets/img/portrait.jpg" alt="Portrait of Mariya Biryukova" data-i18n-attr="alt:intro.name" width="600" height="600">
+              <span class="vinyl__hole" aria-hidden="true"></span>
+            </div>
+          </div>
+          <div class="tonearm" aria-hidden="true"><span class="tonearm__head"></span></div>
+          <div class="knobs" aria-hidden="true"><span></span><span></span></div>
+        </div>
+
+        <div class="console">
+          <canvas class="spectrum" id="spectrum" width="320" height="64" aria-hidden="true"></canvas>
+          <div class="console__row">
+            <label for="mood" data-i18n="ui.mood">Mood</label>
+            <select id="mood">
+              <option value="lofi" data-i18n="moods.lofi">Lo-fi study</option>
+              <option value="rock" data-i18n="moods.rock">Rock</option>
+              <option value="swing" data-i18n="moods.swing">Swing</option>
+            </select>
+          </div>
+          <div class="console__row">
+            <label for="volume" data-i18n="ui.volume">Volume</label>
+            <input id="volume" type="range" min="0" max="100" value="60">
+          </div>
+          <p class="console__status" id="status" role="status" aria-live="polite" data-i18n="ui.stopped">Record is paused</p>
+          <p class="console__note" data-i18n="ui.audioNote"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="track track--paper" id="education" data-section="education" aria-labelledby="education-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 01</span>
+        <h2 id="education-title" data-i18n="education.title">Education</h2>
+      </header>
+      <dl class="edu">
+        <div class="edu__item edu__item--wide"><dt data-i18n="education.uniLabel"></dt><dd data-i18n="education.uni"></dd></div>
+        <div class="edu__item"><dt data-i18n="education.schoolLabel"></dt><dd data-i18n="education.school"></dd></div>
+        <div class="edu__item"><dt data-i18n="education.majorLabel"></dt><dd data-i18n="education.major"></dd></div>
+        <div class="edu__item"><dt data-i18n="education.yearLabel"></dt><dd data-i18n="education.year"></dd></div>
+        <div class="edu__item"><dt data-i18n="education.prevLabel"></dt><dd data-i18n="education.prev"></dd></div>
+      </dl>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="track" id="subjects" data-section="subjects" aria-labelledby="subjects-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 02</span>
+        <h2 id="subjects-title" data-i18n="subjects.title">Completed subjects</h2>
+        <p data-i18n="subjects.intro"></p>
+      </header>
+      <ol class="subjects" id="subjects-list"></ol>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="track track--paper" id="activities" data-section="activities" aria-labelledby="activities-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 03</span>
+        <h2 id="activities-title" data-i18n="activities.title"></h2>
+      </header>
+
+      <div class="acts">
+        <div class="acts__col">
+          <h3 data-i18n="activities.hobbiesTitle"></h3>
+          <ul class="chips" id="hobbies"></ul>
+        </div>
+        <div class="acts__col">
+          <h3 data-i18n="activities.achTitle"></h3>
+          <ul class="stars" id="achievements"></ul>
+          <h3 data-i18n="activities.extraTitle"></h3>
+          <ul class="stars" id="extra"></ul>
+        </div>
+      </div>
+
+      <h3 data-i18n="activities.shelfTitle"></h3>
+      <p class="hint" data-i18n="activities.shelfHint"></p>
+      <ul class="shelf" id="shelf"></ul>
+
+      <h3 data-i18n="activities.galleryTitle"></h3>
+      <ul class="gallery" id="gallery"></ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="track" id="projects" data-section="projects" aria-labelledby="projects-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 04</span>
+        <h2 id="projects-title" data-i18n="projects.title"></h2>
+      </header>
+      <ul class="projects" id="projects-list"></ul>
+      <h3 data-i18n="projects.skillsTitle"></h3>
+      <ul class="chips chips--dark" id="skills"></ul>
+    </section>
+
+    <!-- PLANS -->
+    <section class="track track--paper" id="plans" data-section="plans" aria-labelledby="plans-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 05</span>
+        <h2 id="plans-title" data-i18n="plans.title"></h2>
+      </header>
+      <ol class="timeline" id="plans-list"></ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="track" id="contact" data-section="contact" aria-labelledby="contact-title">
+      <header class="track__head">
+        <span class="track__no"><span data-i18n="ui.track">Track</span> 06</span>
+        <h2 id="contact-title" data-i18n="contact.title"></h2>
+        <p data-i18n="contact.text"></p>
+      </header>
+      <p><a class="btn btn--gold" id="github-link" href="https://github.com/MariaBir31" rel="noopener noreferrer" target="_blank" data-i18n="contact.github">My GitHub</a></p>
+
+      <form class="form" id="contact-form" novalidate hidden>
+        <h3 data-i18n="contact.formTitle"></h3>
+        <div class="field">
+          <label for="f-name" data-i18n="contact.name"></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="f-name-err">
+          <p class="field__err" id="f-name-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-email" data-i18n="contact.email"></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="f-email-err">
+          <p class="field__err" id="f-email-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-msg" data-i18n="contact.message"></label>
+          <textarea id="f-msg" name="message" rows="5" maxlength="1000" aria-describedby="f-msg-err"></textarea>
+          <p class="field__err" id="f-msg-err" aria-live="polite"></p>
+        </div>
+        <button class="btn btn--gold" type="submit" data-i18n="contact.send">Send</button>
+        <p class="form__ok" id="form-ok" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="privacy" id="privacy" data-section="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+      <p data-i18n="privacy.text"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer"></p>
+  </footer>
+
+  <noscript><p class="noscript">Turn on JavaScript to switch languages and play the record. · Включите JavaScript. · JavaScript-ті қосыңыз.</p></noscript>
+</body>
+</html>
