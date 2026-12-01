@@ -1,0 +1,23 @@
+test_id,ac_id,category,steps,expected,actual,result,date,evidence,fix
+T-01,AC-02,language,Open index.html and click KK,html lang=kk and nav in Kazakh,html lang=kk; nav contains Білім,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-02,AC-02,language,Click RU then EN,html lang changes to ru then en; texts change,ru: Образование; en: Education,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-03,AC-03,language,Select RU and reload,Site stays in Russian,html lang=ru after reload,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-04,AC-04,responsive,Open at 375x812 and measure scrollWidth,scrollWidth <= 375,scrollWidth=375,PASS,2026-12-01,docs/evidence/mobile-kk-hero.png,
+T-05,AC-04,navigation,At 375 px press menu (data-testid=menu),Navigation becomes visible,Nav visible,PASS,2026-12-01,docs/evidence/mobile-menu.png,
+T-06,AC-01,navigation,On mobile click Plans in menu,Page scrolls to Plans section,Plans at top of viewport,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-07,AC-05,player,Press Play,Body gets is-playing; status Now playing,Status: Now playing: Lo-fi study; vinyl spins,PASS,2026-12-01,docs/evidence/desktop-playing.png,"D-01: photo label stretched the vinyl (img height=600); fixed with height:auto"
+T-08,AC-09,accessibility,Check all images for alt,0 images without alt,0 images without alt,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-09,,structure,Check data-section markers,"intro education subjects activities projects plans contact privacy present",All 8 present,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-10,,structure,Check meta charset viewport and title,All present; title meaningful,Present,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-11,AC-10,security,Search page for http:// assets,No insecure assets,None,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
+T-12,,visual,Full-page screenshot of desktop,All sections visible,Sections below the fold were empty,FAIL,2026-12-01,docs/evidence/desktop-en-hero.png,"D-02: reveal animation hid content; replaced with CSS scroll-driven animation (fill forwards); retested PASS"
+T-13,AC-06,player,Click a record on the shelf,Mood changes and music plays,,,,,
+T-14,AC-07,links,Click Landing Studio and My GitHub links on deployed site,GitHub opens over HTTPS in new tab,,,,,
+T-15,AC-08,form,Submit empty form then invalid e-mail then valid data,Errors in current language; mail app opens,,,,,blocked until a public e-mail is chosen
+T-16,AC-09,accessibility,Keyboard-only walk-through with Tab,Skip link first; all controls reachable; focus visible,,,,,
+T-17,AC-11,error,Open /does-not-exist on deployed site,404 page with Home link,,,,,
+T-18,AC-12,deployed,Open http:// version of the site,Redirect to https://,,,,,
+T-19,AC-02,deployed,Check Kazakh letters (ә ғ қ ң ө ұ ү һ і) on deployed site,All letters render correctly,,,,,
+T-20,AC-04,manual,Another person uses the site on their phone,Can find education switch language and play the record,,,,,
+T-21,,compatibility,Open deployed site in Chrome Firefox Safari (or iPhone),Same layout and functions,,,,,
+T-22,,automated,Run Lighthouse accessibility audit on deployed site,Score >= 90,,,,,

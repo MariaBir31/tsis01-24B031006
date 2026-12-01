@@ -1,0 +1,47 @@
+# Testing, security and quality
+
+Traceability and results: [`tests.csv`](tests.csv) — every acceptance criterion (AC-01…AC-12) is mapped to at least one test.
+
+## Traceability summary
+| AC | Tests | Status (2026-12-01) |
+|---|---|---|
+| AC-01 | T-06 | PASS (local) |
+| AC-02 | T-01, T-02, T-19 | PASS local; T-19 after deployment |
+| AC-03 | T-03 | PASS |
+| AC-04 | T-04, T-05, T-20 | PASS local; T-20 manual pending |
+| AC-05 | T-07 | PASS (after fix D-01) |
+| AC-06 | T-13 | pending |
+| AC-07 | T-14 | pending (deployed) |
+| AC-08 | T-15 | blocked: public e-mail not chosen |
+| AC-09 | T-08, T-16 | T-08 PASS; T-16 pending |
+| AC-10 | T-11 | PASS |
+| AC-11 | T-17 | pending (deployed) |
+| AC-12 | T-18 | pending (deployed) |
+
+## Automated checks
+Script: [`evidence/auto-check.py`](evidence/auto-check.py) (Python + Playwright, Chromium). It opens the page at 1440×900 and 375×812, switches all languages, checks `html lang`, `data-section` markers, alt text, meta tags, insecure assets, the player, language persistence, horizontal scrolling and the mobile menu. Run 2026-12-01 on local files: 13 of 14 checks PASS. The only failure was the Google Fonts request, because the test sandbox has no internet access; the fonts have system fallbacks. Results: `evidence/auto-results-2026-12-01.json`.
+
+Planned after deployment: same script against the public URL, Lighthouse accessibility audit (T-22).
+
+## Defects found and corrections
+| ID | Found by | Defect | Fix | Retest |
+|---|---|---|---|---|
+| D-01 | T-07 screenshot | Photo label stretched the vinyl into an ellipse (img width/height attributes gave height 600 px) | `height: auto` on `.vinyl__label` | PASS |
+| D-02 | T-12 full-page screenshot | Sections below the fold were empty: IntersectionObserver reveal kept them at opacity 0 | Replaced with CSS scroll-driven animation, `fill-mode: forwards` | PASS |
+| D-03 | Visual review | Band names on the record shelf overlapped the wooden shelf | Shelf drawn as bottom border instead of background | PASS |
+| D-04 | Visual review | Gallery photos missing on screenshot because of lazy loading | Removed `loading="lazy"` (only 4 small images) | PASS |
+
+## Manual user testing (with another person)
+_To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
+
+## Security and dependability review
+| Topic | Status |
+|---|---|
+| HTTPS | `.htaccess` redirects HTTP → HTTPS; all assets and links use https:// (T-11 PASS); deployed check T-18 pending |
+| Input validation | Form checks required fields, e-mail format, length 10–1000; maxlength in HTML; values only go into an encoded mailto link |
+| XSS | All dynamic text uses `textContent`; no `innerHTML`, no `eval` |
+| Secret handling | No API keys, passwords or FTP data in the repo; `.gitignore` not needed because no secrets exist locally |
+| Authentication | Not used (no private content) |
+| Graceful failure | No Web Audio → message; storage blocked → language not remembered but site works; no JS → `<noscript>` message; wrong URL → 404 page |
+| Headers | nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, no directory listing |
+| Backup | Source in public GitHub repository + tag v1.0 + local copy |
