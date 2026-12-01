@@ -1,0 +1,43 @@
+# Content, privacy and ethics
+
+## Content inventory
+All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same keys in all three languages).
+
+| Item | KK | RU | EN | Source / owner |
+|---|---|---|---|---|
+| Intro, education, subjects, activities, projects, plans, contact, privacy texts | ✓ | ✓ | ✓ | Written by me with AI drafting; facts provided and checked by me |
+| Navigation, buttons, player labels, form labels and validation messages | ✓ | ✓ | ✓ | Same |
+| Page title and meta description | ✓ | ✓ | ✓ | Same |
+| 404 page text | ✓ | ✓ | ✓ | Same |
+| `portrait.jpg` (selfie, used as vinyl label) | — | — | — | My own photo, taken by me |
+| `mirror.jpg` (mirror selfie) | — | — | — | My own photo |
+| `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out, record label blurred |
+| `figures.jpg` | — | — | — | My own photo of my figurine collection |
+| `books.jpg` | — | — | — | My own photo of my desk; top part with a framed photo of friends cropped out |
+| `favicon.svg`, turntable and vinyl graphics | — | — | — | Made in code for this project |
+| Music | — | — | — | Original melody generated in code (player.js); no recordings |
+| Fonts Cormorant Garamond, Montserrat | — | — | — | Google Fonts, SIL Open Font License 1.1 (see LICENSES.md) |
+
+## Classification of personal details
+| Detail | Class | Note |
+|---|---|---|
+| Full name, photos of myself | Public | I agree to publish |
+| University, school, major, year of study | Public | |
+| Previous schools (School No. 131, Lyceum No. 134, Almaty) | Public | No years or class numbers |
+| Hobbies, music taste, achievements (volleyball team, book marathon certificate) | Public | Certificate described, not shown |
+| GitHub profile | Public | Contact method |
+| Student ID | Public only in repository name and submission (required by course) | Not shown on the site |
+| E-mail | Not decided yet | Form stays hidden until I choose a public e-mail |
+| Phone number, home address, birthday, grades, documents | Omitted | Never published |
+| Photos of other people (friends in a framed collage) | Omitted | Cropped out; no permission needed because they are not shown |
+| Photo EXIF metadata (GPS, device) | Omitted | Images re-saved without metadata |
+
+## Privacy and ethical risk assessment
+- **Oversharing:** I publish only what is in the "Public" column. Photos were checked for addresses, documents and other people; EXIF was removed. The room photo still shows posters and products I own; nothing identifies where I live.
+- **Copyright:** No song files or lyrics. Band names are mentioned only as my taste. Album covers were cropped out of the turntable photo and the record label blurred. Collectible figures appear only as part of my own collection photo. Fonts are open licensed. All reused items are listed in LICENSES.md.
+- **False claims:** The AI drafted descriptions of subjects; I checked each one against what we actually studied. Achievements are only the two real ones. The site says the Software Engineering course is "now", because it is not finished yet.
+- **Bias in generated text:** AI text tends to exaggerate ("passionate expert"). I removed such words and kept neutral, factual tone in all three languages. Kazakh text was reviewed by me, not only machine-translated.
+- **Account security:** GitHub and InfinityFree accounts use strong unique passwords and 2FA where available; no passwords, FTP data or tokens are in the repository or in the commit history.
+
+## Contact method
+GitHub profile link (https://github.com/MariaBir31) plus an optional form that does not store data: it validates input and opens the visitor's own e-mail app (`mailto:`). No phone number or address is shown.

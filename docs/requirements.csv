@@ -1,0 +1,41 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,Home page shows a short introduction and a clear KK/RU/EN language selector,high,1
+FR-02,FR,,Visitor can switch language on every main page; text title meta and html lang change,high,1
+FR-03,FR,,Education section shows KBTU school major year of study and previous schools,high,1
+FR-04,FR,,Subjects section lists completed subjects with accurate descriptions,high,1
+FR-05,FR,,Activities section shows hobbies achievements extracurricular activities and own photos,high,1
+FR-06,FR,,Projects section shows projects and skills with links only when safe,high,1
+FR-07,FR,,Plans section shows future study and career plans,medium,1
+FR-08,FR,,Contact section gives a GitHub link and a validated contact form that opens the visitor's mail app,high,2
+FR-09,FR,,Turntable player plays an original Web Audio melody with play/pause mood and volume controls,medium,1
+FR-10,FR,,Clicking a record on the shelf changes the music mood,low,1
+FR-11,FR,,Chosen language is remembered (URL parameter and localStorage),medium,1
+FR-12,FR,,A friendly 404 page in three languages links back to the home page,low,2
+NFR-01,NFR,,Responsive layout from 375 px to 1440 px with no horizontal scrolling,high,1
+NFR-02,NFR,,Accessibility: alt text labels keyboard access visible focus skip link no autoplay reduced-motion support,high,1
+NFR-03,NFR,,Privacy: no phone address grades documents or photo metadata; no cookies or trackers,high,1
+NFR-04,NFR,,Security: HTTPS only; no secrets in repo; form input validated; content inserted with textContent only,high,2
+NFR-05,NFR,,Performance: no frameworks; each image under 250 KB; total page under 1.5 MB,medium,1
+NFR-06,NFR,,Maintainability: all text in i18n.js; one stylesheet; AGENTS.md documents conventions,medium,1
+NFR-07,NFR,,Usability: sticky navigation; every section reachable in one click,medium,1
+NFR-08,NFR,,Compatibility: works in current Chrome Firefox Safari and on mobile browsers,medium,2
+US-01,US,FR-03,As a teacher I want to find my student's KBTU education quickly,high,1
+AC-01,AC,US-01,"Given the home page, When I click Education in the navigation, Then the Education section with KBTU major and previous school is shown",high,1
+US-02,US,FR-02,As a Kazakh-speaking visitor I want to read the whole site in Kazakh,high,1
+AC-02,AC,US-02,"Given any page state, When I select KK, Then all visible text is Kazakh and html lang is kk",high,1
+AC-03,AC,US-02,"Given I selected RU, When I reload the page, Then the site is still in Russian",medium,1
+US-03,US,NFR-01,As a mobile visitor I want the site to fit my phone screen,high,1
+AC-04,AC,US-03,"Given a 375 px wide screen, When I open the site and press the menu button, Then there is no horizontal scrolling and the navigation opens",high,1
+US-04,US,FR-09,As a music lover I want to play the record on the turntable,medium,1
+AC-05,AC,US-04,"Given the home page, When I press Play, Then the vinyl spins the tonearm moves music starts and the status says Now playing",medium,1
+AC-06,AC,US-04,"Given the record shelf, When I click a record, Then the player switches to that mood",low,1
+US-05,US,FR-06,As a recruiter I want to see projects and contact Mariya,high,2
+AC-07,AC,US-05,"Given the Projects section, When I click a project link, Then the GitHub page opens in a new tab over HTTPS",high,1
+AC-08,AC,US-05,"Given the contact form, When I submit an empty or invalid e-mail, Then an error appears in the current language; When all fields are valid, Then my mail app opens",high,2
+US-06,US,NFR-02,As a keyboard or screen-reader user I want to use every control,high,1
+AC-09,AC,US-06,"Given keyboard only, When I press Tab, Then the skip link comes first and every control is reachable with a visible focus; every image has alt text",high,1
+US-07,US,NFR-03,As the site owner I want my private data protected,high,1
+AC-10,AC,US-07,"Given the deployed site and the public repository, When they are inspected, Then there is no phone address grades documents or photo GPS metadata",high,1
+US-08,US,FR-12,As a visitor with a wrong link I want to find my way back,low,2
+AC-11,AC,US-08,"Given a non-existent URL, When I open it, Then a 404 page in three languages with a link to Home is shown",low,2
+AC-12,AC,US-07,"Given the http:// address, When I open it, Then I am redirected to https://",high,2
