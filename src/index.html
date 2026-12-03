@@ -6,6 +6,7 @@
   <title>Mariya Biryukova - KBTU student · Personal website</title>
   <meta name="description" content="Personal website of Mariya Biryukova, third-year Computer Systems and Software student at KBTU.">
   <meta name="theme-color" content="#4a1f1d">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +27,7 @@
       <span class="brand__name">Masha<span>·</span>Records</span>
     </a>
 
-    <nav class="nav" id="site-nav" aria-label="Main">
+    <nav class="nav" id="site-nav" aria-label="Main" data-i18n-attr="aria-label:ui.navLabel">
       <ul>
         <li><a href="#about" data-i18n="nav.about">About me</a></li>
         <li><a href="#education" data-i18n="nav.education">Education</a></li>
@@ -71,7 +72,7 @@
         </div>
       </div>
 
-      <div class="deck" aria-label="Turntable">
+      <div class="deck" role="group" aria-label="Turntable" data-i18n-attr="aria-label:ui.deckLabel">
         <div class="lamp" aria-hidden="true"></div>
         <button class="pendant" type="button" data-testid="lamp-toggle" aria-pressed="true" data-i18n-attr="aria-label:ui.lamp;title:ui.lamp" aria-label="Lamp on/off" title="Lamp on/off">
           <span class="pendant__cord" aria-hidden="true"></span>

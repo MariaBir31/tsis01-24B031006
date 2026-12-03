@@ -229,13 +229,6 @@
     drawSpectrum();
   }
 
-  function playMood(name) {
-    if (!MOODS[name]) return;
-    moodName = name;
-    moodSel.value = name;
-    if (playing) { step = 0; bar = 0; refreshLabels(); } else start();
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
     playBtn = document.getElementById("play-btn");
     statusEl = document.getElementById("status");
@@ -264,5 +257,5 @@
     return { state: ctx ? ctx.state : "none", playing: playing, mood: moodName, peak: peak };
   }
 
-  window.Player = { playMood: playMood, refreshLabels: refreshLabels, debug: debug };
+  window.Player = { refreshLabels: refreshLabels, debug: debug };
 })();

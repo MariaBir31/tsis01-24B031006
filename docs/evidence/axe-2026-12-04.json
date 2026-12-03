@@ -1,0 +1,17 @@
+[
+ {
+  "page": "desktop-en",
+  "violations": [],
+  "passes": 47
+ },
+ {
+  "page": "mobile-kk",
+  "violations": [],
+  "passes": 48
+ },
+ {
+  "page": "desktop-ru-dim",
+  "violations": [],
+  "passes": 47
+ }
+]

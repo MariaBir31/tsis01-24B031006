@@ -294,7 +294,9 @@
       nav.classList.toggle("is-open", open);
     });
     nav.addEventListener("click", function (e) { if (e.target.tagName === "A") close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") { close(); btn.focus(); }
+    });
   }
 
   /* ---------- active nav ---------- */

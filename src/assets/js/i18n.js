@@ -20,6 +20,8 @@ window.I18N = {
     ui: {
       skip: "Skip to content",
       menu: "Menu",
+      navLabel: "Main navigation",
+      deckLabel: "Turntable and music controls",
       lamp: "Lamp on/off",
       close: "Close",
       snow: "Snowfall on/off",
@@ -241,6 +243,8 @@ window.I18N = {
     ui: {
       skip: "Перейти к содержимому",
       menu: "Меню",
+      navLabel: "Основная навигация",
+      deckLabel: "Проигрыватель и управление музыкой",
       lamp: "Включить/выключить лампу",
       close: "Закрыть",
       snow: "Включить/выключить снег",
@@ -462,6 +466,8 @@ window.I18N = {
     ui: {
       skip: "Мазмұнға өту",
       menu: "Мәзір",
+      navLabel: "Негізгі навигация",
+      deckLabel: "Ойнатқыш және музыканы басқару",
       lamp: "Шамды қосу/өшіру",
       close: "Жабу",
       snow: "Қарды қосу/өшіру",
