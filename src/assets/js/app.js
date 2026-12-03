@@ -173,7 +173,7 @@
     var note = document.getElementById("book-note");
     if (openBook >= 0) {
       var bk = x.books[openBook];
-      note.replaceChildren(el("strong", null, bk.title + " — " + bk.author), document.createElement("br"), document.createTextNode(bk.line));
+      note.replaceChildren(el("strong", null, bk.title + " - " + bk.author), document.createElement("br"), document.createTextNode(bk.line));
     } else {
       note.textContent = "";
     }
@@ -350,7 +350,7 @@
       if (errors.length) { errors[0].focus(); return; }
 
       var subject = "Website message from " + name.value.trim();
-      var body = m + "\n\n— " + name.value.trim() + " <" + email.value.trim() + ">";
+      var body = m + "\n\n- " + name.value.trim() + " <" + email.value.trim() + ">";
       document.getElementById("form-ok").textContent = c.ok;
       location.href = "mailto:" + cfg.contactEmail + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });

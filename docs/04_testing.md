@@ -47,6 +47,9 @@ Planned after deployment: same script against the public URL, Lighthouse accessi
 
 | D-09 | Mobile anchor test (T-06) failed after adding 9 books | On phones the book shelf made its grid column 509 px wide, so the whole page was zoomed out; the old check only read `scrollWidth`, which `overflow-x: clip` hid | `minmax(0, …)` grid columns + `min-width: 0`; check now also verifies `window.innerWidth` = 375 and lists wider elements | T-35 PASS |
 
+### Run 5 — 2026-12-04 (final content edits by Mariya)
+New extracurricular list, motto under Plans, long dashes replaced with short ones in all site texts (27 in i18n.js, 4 in HTML/JS), record slides out further on hover. 21 of 21 checks PASS; visual check of shelf hover, plans and activities on screenshots.
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 
