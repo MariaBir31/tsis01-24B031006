@@ -1,0 +1,87 @@
+[
+ [
+  "lang-ru",
+  "PASS",
+  "html lang=ru, nav has \"Образование\""
+ ],
+ [
+  "lang-kk",
+  "PASS",
+  "html lang=kk, nav has \"Білім\""
+ ],
+ [
+  "lang-en",
+  "PASS",
+  "html lang=en, nav has \"Education\""
+ ],
+ [
+  "sections",
+  "PASS",
+  "['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']"
+ ],
+ [
+  "alt",
+  "PASS",
+  "images without alt: 0"
+ ],
+ [
+  "images",
+  "PASS",
+  "[]"
+ ],
+ [
+  "meta",
+  "PASS",
+  "[True, True, 'Mariya Biryukova — KBTU student · Personal website']"
+ ],
+ [
+  "https-assets",
+  "PASS",
+  "[]"
+ ],
+ [
+  "player",
+  "PASS",
+  "Now playing: Lo-fi study"
+ ],
+ [
+  "lang-persist",
+  "PASS",
+  "after reload"
+ ],
+ [
+  "snow-toggle",
+  "PASS",
+  "on=True after click=False after reload=False"
+ ],
+ [
+  "snow-no-block",
+  "PASS",
+  "pointer-events=none"
+ ],
+ [
+  "snow-reduced-motion",
+  "PASS",
+  "snow off by default with reduced motion"
+ ],
+ [
+  "console",
+  "PASS",
+  "[]"
+ ],
+ [
+  "mobile-375",
+  "PASS",
+  "scrollWidth=375 innerWidth=375"
+ ],
+ [
+  "mobile-menu",
+  "PASS",
+  "nav visible after menu click"
+ ],
+ [
+  "nav-anchor",
+  "PASS",
+  "scrolled to plans"
+ ]
+]

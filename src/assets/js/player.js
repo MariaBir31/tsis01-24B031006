@@ -31,16 +31,39 @@
   var playing = false, moodName = "lofi", step = 0, bar = 0, nextTime = 0, timer = null;
   var playBtn, statusEl, moodSel, volEl, canvas, c2d, raf = null;
 
+  function level() { return volEl.value / 100 * 1.4; }
+
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
   function t(path) { return window.SiteI18n ? window.SiteI18n.t(path) : path; }
+
+  // iPhone: Web Audio is muted by the silent (ring) switch unless the page says it plays media.
+  var unlockEl = null;
+  function iosUnlock() {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* not supported */ }
+    if (navigator.audioSession || !/iP(hone|ad|od)/.test(navigator.userAgent)) return;
+    // Older iOS: play a silent looping <audio> element so Safari treats the page as media playback.
+    if (!unlockEl) {
+      var rate = 8000, n = rate / 2, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+      var w = function (o, str) { for (var i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+      w(0, "RIFF"); v.setUint32(4, 36 + n, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true);
+      v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate, true);
+      v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, "data"); v.setUint32(40, n, true);
+      for (var j = 0; j < n; j++) v.setUint8(44 + j, 128);
+      unlockEl = new Audio(URL.createObjectURL(new Blob([buf], { type: "audio/wav" })));
+      unlockEl.loop = true;
+      unlockEl.setAttribute("playsinline", "");
+    }
+    var pr = unlockEl.play();
+    if (pr && pr.catch) pr.catch(function () { /* ignore */ });
+  }
 
   function initAudio() {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = volEl.value / 100 * 0.8;
+    master.gain.value = level();
     var comp = ctx.createDynamicsCompressor();
     analyser = ctx.createAnalyser();
     analyser.fftSize = 256;
@@ -86,7 +109,7 @@
     var o = ctx.createOscillator(), g = ctx.createGain();
     o.frequency.setValueAtTime(140, time);
     o.frequency.exponentialRampToValueAtTime(42, time + 0.18);
-    g.gain.setValueAtTime(0.9, time);
+    g.gain.setValueAtTime(0.7, time);
     g.gain.exponentialRampToValueAtTime(0.001, time + 0.3);
     o.connect(g); g.connect(bus); o.start(time); o.stop(time + 0.32);
   }
@@ -108,12 +131,12 @@
     var chord = m.chords[chordIdx];
 
     if (m.kick.indexOf(s) >= 0) kick(time);
-    if (m.snare.indexOf(s) >= 0) noiseHit(time, 0.18, 1800, "bandpass", 0.5);
-    if (m.hat.indexOf(s) >= 0) noiseHit(time, moodName === "swing" ? 0.12 : 0.04, 8000, "highpass", 0.12);
+    if (m.snare.indexOf(s) >= 0) noiseHit(time, 0.18, 1800, "bandpass", 0.6);
+    if (m.hat.indexOf(s) >= 0) noiseHit(time, moodName === "swing" ? 0.12 : 0.04, 8000, "highpass", 0.15);
 
     if (m.stab.indexOf(s) >= 0) {
       var len = sixteenth * m.chordLen;
-      var vol = moodName === "rock" ? 0.07 : 0.06;
+      var vol = moodName === "rock" ? 0.13 : 0.12;
       chord.forEach(function (n) { tone(mtof(n), time, len, m.wave, m.cutoff, vol); });
     }
 
@@ -122,16 +145,16 @@
       if (s % 4 === 0) {
         var root = m.bass[chordIdx];
         var walkNotes = [root, root + 4, root + 7, root + 9];
-        tone(mtof(walkNotes[s / 4]), time, sixteenth * 3.5, "triangle", 900, 0.22);
+        tone(mtof(walkNotes[s / 4] + 12), time, sixteenth * 3.5, "triangle", 1400, 0.2);
       }
     } else if (s === 0 || s === 8 || (moodName === "rock" && s % 2 === 0)) {
-      tone(mtof(m.bass[chordIdx]), time, moodName === "rock" ? sixteenth * 1.8 : sixteenth * 7, "triangle", 700, 0.25);
+      tone(mtof(m.bass[chordIdx] + 12), time, moodName === "rock" ? sixteenth * 1.8 : sixteenth * 7, "triangle", 1400, 0.2);
     }
 
     // simple melody on even steps (8 notes per bar)
     if (m.melody && s % 2 === 0) {
       var note = m.melody[(s / 2 + bar * 3) % m.melody.length];
-      if (note) tone(mtof(note), time, sixteenth * 2.5, "sine", 3000, 0.05);
+      if (note) tone(mtof(note), time, sixteenth * 2.5, "triangle", 3500, 0.14);
     }
   }
 
@@ -181,12 +204,15 @@
   }
 
   function start() {
+    iosUnlock();
     if (!ctx && !initAudio()) { statusEl.textContent = t("ui.audioError"); return; }
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running" && ctx.resume) {
+      ctx.resume().then(null, function () { statusEl.textContent = t("ui.audioError"); });
+    }
     if (!crackle) startCrackle();
     playing = true;
     step = 0; bar = 0; nextTime = ctx.currentTime + 0.35; // small delay: needle drop
-    master.gain.setTargetAtTime(volEl.value / 100 * 0.8, ctx.currentTime, 0.1);
+    master.gain.setTargetAtTime(level(), ctx.currentTime, 0.1);
     timer = setInterval(scheduler, 25);
     document.body.classList.add("is-playing");
     refreshLabels();
@@ -197,6 +223,7 @@
     playing = false;
     clearInterval(timer);
     if (ctx) ctx.suspend();
+    if (unlockEl) unlockEl.pause();
     document.body.classList.remove("is-playing");
     refreshLabels();
     drawSpectrum();
@@ -220,11 +247,22 @@
     playBtn.addEventListener("click", function () { playing ? stop() : start(); });
     moodSel.addEventListener("change", function () { moodName = moodSel.value; step = 0; bar = 0; refreshLabels(); });
     volEl.addEventListener("input", function () {
-      if (master) master.gain.setTargetAtTime(volEl.value / 100 * 0.8, ctx.currentTime, 0.05);
+      if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05);
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden && playing) stop(); });
     drawSpectrum();
   });
 
-  window.Player = { playMood: playMood, refreshLabels: refreshLabels };
+  // Used by automated tests: is the audio context running and is there any signal?
+  function debug() {
+    var peak = 0;
+    if (analyser) {
+      var d = new Uint8Array(analyser.fftSize);
+      analyser.getByteTimeDomainData(d);
+      for (var i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i] - 128));
+    }
+    return { state: ctx ? ctx.state : "none", playing: playing, mood: moodName, peak: peak };
+  }
+
+  window.Player = { playMood: playMood, refreshLabels: refreshLabels, debug: debug };
 })();

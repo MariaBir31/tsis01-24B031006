@@ -33,6 +33,8 @@ Planned after deployment: same script against the public URL, Lighthouse accessi
 | D-02 | T-12 full-page screenshot | Sections below the fold were empty: IntersectionObserver reveal kept them at opacity 0 | Replaced with CSS scroll-driven animation, `fill-mode: forwards` | PASS |
 | D-03 | Visual review | Band names on the record shelf overlapped the wooden shelf | Shelf drawn as bottom border instead of background | PASS |
 | D-04 | Visual review | Gallery photos missing on screenshot because of lazy loading | Removed `loading="lazy"` (only 4 small images) | PASS |
+| D-05 | Mariya: "sound seems not to work" | Melody very quiet; energy mostly in deep bass that phone/laptop speakers cannot play; on iPhone Web Audio is muted by the silent switch | Louder chords/melody, bass +1 octave, higher master gain, default volume 75; `navigator.audioSession.type = "playback"` and silent-audio unlock for older iOS | T-26 PASS (levels measured); T-28 manual pending |
+| D-06 | Grammar review (AI + me) | KK: wrong word "жауын" (rain) for snow, "сытырлы", compound "пластинкалар сөрем", missing subject in project text, etc.; RU: mixed "ты" and "вы"; EN: two prepositions | Corrected in i18n.js; key parity check | T-27 PASS |
 
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
