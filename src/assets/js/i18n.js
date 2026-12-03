@@ -92,8 +92,7 @@ window.I18N = {
         "Did basketball, volleyball and dance.",
         "Staged theatre sketches at school.",
         "Learned to play the guitar.",
-        "Took part in various English and maths olympiads.",
-        "Student life: the KBTU book marathon, a reading challenge for students."
+        "Took part in various English and maths olympiads."
       ],
       shelfTitle: "My record shelf",
       shelfHint: "Hover over a record to slide it out of the sleeve.",
@@ -187,7 +186,8 @@ window.I18N = {
         "My older sister also studied at KBTU.",
         "I am a very emotional and sensitive person.",
         "I dream of seeing whales in real life.",
-        "This year I listened to about 90,000 minutes of music."
+        "This year I listened to about 90,000 minutes of music.",
+        "I have been to the \"Avatar mountains\" in Zhangjiajie, China."
       ]
     },
     projects: {
@@ -313,8 +313,7 @@ window.I18N = {
         "Занималась баскетболом, волейболом и танцами.",
         "Ставила театральные сценки в школе.",
         "Училась играть на гитаре.",
-        "Участвовала в разных олимпиадах по английскому языку и математике.",
-        "Студенческая жизнь: книжный марафон КБТУ, читательский челлендж для студентов."
+        "Участвовала в разных олимпиадах по английскому языку и математике."
       ],
       shelfTitle: "Моя полка с пластинками",
       shelfHint: "Наведите на пластинку, и она выедет из конверта.",
@@ -408,7 +407,8 @@ window.I18N = {
         "Моя старшая сестра тоже училась в КБТУ.",
         "Я очень эмоциональный и чувственный человек.",
         "Мечтаю увидеть китов вживую.",
-        "В этом году я прослушала около 90 000 минут музыки."
+        "В этом году я прослушала около 90 000 минут музыки.",
+        "Была в «горах Аватара» в Чжанцзяцзе, Китай."
       ]
     },
     projects: {
@@ -534,8 +534,7 @@ window.I18N = {
         "Баскетбол, волейбол және бимен айналыстым.",
         "Мектепте шағын театрлық көріністер қойдым.",
         "Гитара тартуды үйрендім.",
-        "Ағылшын тілі мен математикадан түрлі олимпиадаларға қатыстым.",
-        "Студенттік өмір: ҚБТУ кітап марафоны, студенттерге арналған оқу челленджі."
+        "Ағылшын тілі мен математикадан түрлі олимпиадаларға қатыстым."
       ],
       shelfTitle: "Менің пластинка сөрем",
       shelfHint: "Тінтуірді пластинканың үстіне апарыңыз - ол қабынан шығады.",
@@ -629,7 +628,8 @@ window.I18N = {
         "Әпкем де ҚБТУ-да оқыған.",
         "Мен өте эмоционалды және сезімтал адаммын.",
         "Киттерді өз көзіммен көруді армандаймын.",
-        "Осы жылы шамамен 90 000 минут музыка тыңдадым."
+        "Осы жылы шамамен 90 000 минут музыка тыңдадым.",
+        "Қытайдағы Чжанцзяцзе «Аватар тауларында» болдым."
       ]
     },
     projects: {
