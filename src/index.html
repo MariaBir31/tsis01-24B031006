@@ -73,6 +73,11 @@
 
       <div class="deck" aria-label="Turntable">
         <div class="lamp" aria-hidden="true"></div>
+        <button class="pendant" type="button" data-testid="lamp-toggle" aria-pressed="true" data-i18n-attr="aria-label:ui.lamp;title:ui.lamp" aria-label="Lamp on/off" title="Lamp on/off">
+          <span class="pendant__cord" aria-hidden="true"></span>
+          <span class="pendant__shade" aria-hidden="true"></span>
+          <span class="pendant__bulb" aria-hidden="true"></span>
+        </button>
         <div class="turntable">
           <div class="platter">
             <div class="vinyl" id="vinyl">
@@ -159,6 +164,32 @@
 
       <h3 data-i18n="activities.galleryTitle"></h3>
       <ul class="gallery" id="gallery"></ul>
+
+      <h3 data-i18n="extras.drawingsTitle"></h3>
+      <p class="hint" data-i18n="extras.drawingsHint"></p>
+      <ul class="gallery gallery--art" id="drawings"></ul>
+
+      <div class="duo">
+        <div class="duo__col">
+          <h3 data-i18n="extras.booksTitle"></h3>
+          <p class="hint" data-i18n="extras.booksHint"></p>
+          <ul class="books" id="books"></ul>
+          <p class="book-note" id="book-note" aria-live="polite"></p>
+        </div>
+        <div class="duo__col">
+          <h3 data-i18n="extras.boxTitle"></h3>
+          <p class="hint" data-i18n="extras.boxHint"></p>
+          <div class="blindbox" id="blindbox">
+            <button class="blindbox__box" type="button" id="box-btn" data-testid="blind-box">
+              <span class="blindbox__lid" aria-hidden="true"></span>
+              <span class="blindbox__body" aria-hidden="true">?</span>
+              <span class="blindbox__label" data-i18n="extras.boxOpen">Open the box</span>
+            </button>
+            <p class="blindbox__fact" id="box-fact" aria-live="polite"></p>
+            <p class="blindbox__count" id="box-count"></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- PROJECTS -->
@@ -222,6 +253,12 @@
   <footer class="footer">
     <p data-i18n="footer"></p>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-cap">
+    <button class="lightbox__close" type="button" id="lightbox-close" data-i18n-attr="aria-label:ui.close" aria-label="Close">×</button>
+    <div class="lightbox__frame" id="lightbox-frame"></div>
+    <p id="lightbox-cap"></p>
+  </dialog>
 
   <noscript><p class="noscript">Turn on JavaScript to switch languages and play the record. · Включите JavaScript. · JavaScript-ті қосыңыз.</p></noscript>
 </body>

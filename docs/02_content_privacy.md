@@ -13,6 +13,8 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out, record label blurred |
 | `figures.jpg` | — | — | — | My own photo of my figurine collection |
 | `books.jpg` | — | — | — | My own photo of my desk; top part with a framed photo of friends cropped out |
+| `art-whale.jpg`, `art-sunflowers.jpg`, `art-chimney.jpg`, `art-witch-cat.jpg` | — | — | — | My own original digital drawings; captions and alt text in KK/RU/EN. Fan art (characters owned by Studio Ghibli, Marvel/Sony, Moomin Characters) deliberately not published |
+| Book shelf lines and blind-box facts | ✓ | ✓ | ✓ | Written by me/AI from facts I gave; no quotations from books; no publisher cover images |
 | `favicon.svg`, turntable, vinyl label and record-shelf cover designs | — | — | — | Made in CSS/SVG for this project (2026-12-03: my selfie was removed from the vinyl label; real album covers deliberately not used) |
 | Music | — | — | — | Original melody generated in code (player.js); no recordings |
 | Fonts Cormorant Garamond, Montserrat | — | — | — | Google Fonts, SIL Open Font License 1.1 (see LICENSES.md) |

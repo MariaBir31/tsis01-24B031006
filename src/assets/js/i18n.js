@@ -20,6 +20,8 @@ window.I18N = {
     ui: {
       skip: "Skip to content",
       menu: "Menu",
+      lamp: "Lamp on/off",
+      close: "Close",
       snow: "Snowfall on/off",
       langLabel: "Language",
       side: "Side A · Personal website",
@@ -100,6 +102,78 @@ window.I18N = {
         { src: "assets/img/mirror.jpg", alt: "Mariya in a dark green top and black skirt taking a mirror selfie", cap: "Me, off duty" }
       ]
     },
+    extras: {
+      "drawingsTitle": "My drawings",
+      "drawingsHint": "Digital drawings. Click a picture to see it larger.",
+      "drawings": [
+        {
+          "src": "assets/img/art-whale.jpg",
+          "alt": "Digital painting: a giant whale rising out of the clouds above orange rocks while a small sheep watches from a green hill",
+          "cap": "Whale above the clouds"
+        },
+        {
+          "src": "assets/img/art-sunflowers.jpg",
+          "alt": "Digital painting: tall sunflowers on a green hill, a painter at an easel and a person beside her under a white umbrella, huge summer clouds",
+          "cap": "Summer sunflowers"
+        },
+        {
+          "src": "assets/img/art-chimney.jpg",
+          "alt": "Digital drawing: Santa with a red sack jumping over a brick chimney in a snowy night sky",
+          "cap": "Santa on the roof"
+        },
+        {
+          "src": "assets/img/art-witch-cat.jpg",
+          "alt": "Black-and-white ink drawing: a black cat in a witch hat reading a book of spells next to a candle on a skull",
+          "cap": "Witch cat"
+        }
+      ],
+      "booksTitle": "My book shelf",
+      "booksHint": "Click a book to pull it out.",
+      "books": [
+        {
+          "title": "The Master and Margarita",
+          "author": "Mikhail Bulgakov",
+          "line": "Moscow, the devil and a love that is stronger than fear."
+        },
+        {
+          "title": "Three Comrades",
+          "author": "Erich Maria Remarque",
+          "line": "Friendship, an old car and a love that still manages to happen."
+        },
+        {
+          "title": "Dandelion Wine",
+          "author": "Ray Bradbury",
+          "line": "A whole summer of childhood, about noticing that you are alive."
+        },
+        {
+          "title": "Martin Eden",
+          "author": "Jack London",
+          "line": "How stubborn work turns a sailor into a writer, and what it costs."
+        },
+        {
+          "title": "34 × Agatha Christie",
+          "author": "Agatha Christie",
+          "line": "34 detective novels read. The main question is always the same: who did it?"
+        }
+      ],
+      "boxTitle": "Blind box",
+      "boxHint": "Just like my figurines: you never know what is inside. Open the box to get a random fact about me.",
+      "boxOpen": "Open the box",
+      "boxAgain": "Open another box",
+      "boxCount": "Opened: {n} / {total}",
+      "boxAll": "You have seen all the facts, starting again!",
+      "facts": [
+        "I have read 34 Agatha Christie novels.",
+        "I played for the KBTU volleyball team.",
+        "I received a certificate of merit from KBTU for the book marathon.",
+        "My records play on a Dual turntable.",
+        "I have Linkin Park and Red Hot Chili Peppers on vinyl.",
+        "My art figurines live in clear display boxes so they do not get dusty.",
+        "I draw digitally: four of my drawings are on this page.",
+        "I love nu metal and Frank Sinatra at the same time.",
+        "One day I would like to work in IT at a bank."
+      ]
+    },
     projects: {
       title: "Projects & skills",
       list: [
@@ -150,6 +224,8 @@ window.I18N = {
     ui: {
       skip: "Перейти к содержимому",
       menu: "Меню",
+      lamp: "Включить/выключить лампу",
+      close: "Закрыть",
       snow: "Включить/выключить снег",
       langLabel: "Язык",
       side: "Сторона A · Личный сайт",
@@ -230,6 +306,78 @@ window.I18N = {
         { src: "assets/img/mirror.jpg", alt: "Мария в тёмно-зелёном топе и чёрной юбке делает селфи в зеркале", cap: "Я вне учёбы" }
       ]
     },
+    extras: {
+      "drawingsTitle": "Мои рисунки",
+      "drawingsHint": "Цифровые рисунки. Нажмите на картинку, чтобы открыть её крупнее.",
+      "drawings": [
+        {
+          "src": "assets/img/art-whale.jpg",
+          "alt": "Цифровой рисунок: огромный кит поднимается из облаков над оранжевыми скалами, а маленькая овечка смотрит на него с зелёного холма",
+          "cap": "Кит над облаками"
+        },
+        {
+          "src": "assets/img/art-sunflowers.jpg",
+          "alt": "Цифровой рисунок: высокие подсолнухи на зелёном холме, художница у мольберта и человек рядом с ней под белым зонтом, огромные летние облака",
+          "cap": "Летние подсолнухи"
+        },
+        {
+          "src": "assets/img/art-chimney.jpg",
+          "alt": "Цифровой рисунок: Санта с красным мешком прыгает над кирпичной трубой в снежном ночном небе",
+          "cap": "Санта на крыше"
+        },
+        {
+          "src": "assets/img/art-witch-cat.jpg",
+          "alt": "Чёрно-белый рисунок тушью: чёрный кот в шляпе ведьмы читает книгу заклинаний рядом со свечой на черепе",
+          "cap": "Кот-колдун"
+        }
+      ],
+      "booksTitle": "Моя книжная полка",
+      "booksHint": "Нажмите на книгу, чтобы вытащить её.",
+      "books": [
+        {
+          "title": "Мастер и Маргарита",
+          "author": "Михаил Булгаков",
+          "line": "Москва, дьявол и любовь, которая сильнее страха."
+        },
+        {
+          "title": "Три товарища",
+          "author": "Эрих Мария Ремарк",
+          "line": "Дружба, старая машина и любовь, которая всё-таки успевает случиться."
+        },
+        {
+          "title": "Вино из одуванчиков",
+          "author": "Рэй Брэдбери",
+          "line": "Целое лето детства — о том, как заметить, что ты живёшь."
+        },
+        {
+          "title": "Мартин Иден",
+          "author": "Джек Лондон",
+          "line": "Как упорство делает из моряка писателя — и какой ценой."
+        },
+        {
+          "title": "34 × Агата Кристи",
+          "author": "Агата Кристи",
+          "line": "34 прочитанных детектива. Главный вопрос всегда один: кто убийца?"
+        }
+      ],
+      "boxTitle": "Блайнд-бокс",
+      "boxHint": "Как с моими фигурками: никогда не знаешь, что внутри. Откройте коробку и получите случайный факт обо мне.",
+      "boxOpen": "Открыть коробку",
+      "boxAgain": "Открыть ещё одну",
+      "boxCount": "Открыто: {n} / {total}",
+      "boxAll": "Вы увидели все факты — начинаем заново!",
+      "facts": [
+        "Я прочитала 34 книги Агаты Кристи.",
+        "Играла за сборную КБТУ по волейболу.",
+        "Получила грамоту КБТУ за книжный марафон.",
+        "Мои пластинки играют на проигрывателе Dual.",
+        "У меня на виниле есть Linkin Park и Red Hot Chili Peppers.",
+        "Мои арт-фигурки живут в прозрачных боксах, чтобы не пылились.",
+        "Я рисую в цифре: четыре моих рисунка есть на этой странице.",
+        "Люблю одновременно ню-метал и Фрэнка Синатру.",
+        "Когда-нибудь хочу работать в IT в банке."
+      ]
+    },
     projects: {
       title: "Проекты и навыки",
       list: [
@@ -280,6 +428,8 @@ window.I18N = {
     ui: {
       skip: "Мазмұнға өту",
       menu: "Мәзір",
+      lamp: "Шамды қосу/өшіру",
+      close: "Жабу",
       snow: "Қарды қосу/өшіру",
       langLabel: "Тіл",
       side: "А жағы · Жеке сайт",
@@ -358,6 +508,78 @@ window.I18N = {
         { src: "assets/img/figures.jpg", alt: "Кішкентай арт-фигуркалар коллекциям салынған екі мөлдір қорап", cap: "Фигуркалар коллекциямның бір бөлігі" },
         { src: "assets/img/books.jpg", alt: "Агата Кристи романдары бар биік кітап үйінділері және көптеген коллекциялық фигуркалар тұрған үстелім", cap: "Үстелімдегі кітаптар мен фигуркалар" },
         { src: "assets/img/mirror.jpg", alt: "Қою жасыл топ пен қара юбка киген Мария айнаға қарап селфи түсіріп тұр", cap: "Оқудан тыс кезім" }
+      ]
+    },
+    extras: {
+      "drawingsTitle": "Менің суреттерім",
+      "drawingsHint": "Цифрлық суреттер. Үлкейтіп көру үшін суретті басыңыз.",
+      "drawings": [
+        {
+          "src": "assets/img/art-whale.jpg",
+          "alt": "Цифрлық сурет: алып кит қызғылт сары жартастардың үстінде бұлттардан көтеріліп келеді, ал кішкентай қой оны жасыл төбеден қарап тұр",
+          "cap": "Бұлттар үстіндегі кит"
+        },
+        {
+          "src": "assets/img/art-sunflowers.jpg",
+          "alt": "Цифрлық сурет: жасыл төбедегі биік күнбағыстар, ақ қолшатыр астында мольберт жанындағы суретші мен оның қасындағы адам, үлкен жазғы бұлттар",
+          "cap": "Жазғы күнбағыстар"
+        },
+        {
+          "src": "assets/img/art-chimney.jpg",
+          "alt": "Цифрлық сурет: қызыл қап ұстаған Аяз ата қарлы түнгі аспанда кірпіш мұржаның үстінен секіріп барады",
+          "cap": "Шатырдағы Аяз ата"
+        },
+        {
+          "src": "assets/img/art-witch-cat.jpg",
+          "alt": "Ақ-қара тушь сурет: мыстан қалпағын киген қара мысық бас сүйек үстіндегі шырақтың жанында сиқыр кітабын оқып отыр",
+          "cap": "Сиқыршы мысық"
+        }
+      ],
+      "booksTitle": "Менің кітап сөрем",
+      "booksHint": "Кітапты суырып алу үшін оны басыңыз.",
+      "books": [
+        {
+          "title": "Шебер мен Маргарита",
+          "author": "Михаил Булгаков",
+          "line": "Мәскеу, шайтан және қорқыныштан күшті махаббат."
+        },
+        {
+          "title": "Үш жолдас",
+          "author": "Эрих Мария Ремарк",
+          "line": "Достық, ескі көлік және бәрібір орын алатын махаббат."
+        },
+        {
+          "title": "Бақбақ шарабы",
+          "author": "Рэй Брэдбери",
+          "line": "Балалық шақтың тұтас жазы — тірі екеніңді сезіну туралы."
+        },
+        {
+          "title": "Мартин Иден",
+          "author": "Джек Лондон",
+          "line": "Табандылық матросты қалай жазушыға айналдырады және оның бағасы қандай."
+        },
+        {
+          "title": "34 × Агата Кристи",
+          "author": "Агата Кристи",
+          "line": "34 детектив оқылды. Басты сұрақ әрқашан біреу: кім өлтірді?"
+        }
+      ],
+      "boxTitle": "Блайнд-бокс",
+      "boxHint": "Менің фигуркаларым сияқты: ішінде не барын ешқашан білмейсің. Қорапты ашып, мен туралы кездейсоқ дерек алыңыз.",
+      "boxOpen": "Қорапты ашу",
+      "boxAgain": "Тағы бір қорап ашу",
+      "boxCount": "Ашылды: {n} / {total}",
+      "boxAll": "Барлық деректі көрдіңіз — қайтадан бастаймыз!",
+      "facts": [
+        "Агата Кристидің 34 кітабын оқыдым.",
+        "ҚБТУ волейбол құрамасында ойнадым.",
+        "Кітап марафоны үшін ҚБТУ-дан мақтау қағазын алдым.",
+        "Пластинкаларым Dual ойнатқышында ойнайды.",
+        "Менде Linkin Park пен Red Hot Chili Peppers винилдері бар.",
+        "Арт-фигуркаларым шаң баспасын деп мөлдір қораптарда тұрады.",
+        "Цифрлық сурет саламын: төрт суретім осы бетте.",
+        "Ню-металды да, Фрэнк Синатраны да бірдей жақсы көремін.",
+        "Бір күні банкте IT саласында жұмыс істегім келеді."
       ]
     },
     projects: {

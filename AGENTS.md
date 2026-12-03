@@ -11,11 +11,13 @@ Personal website of Mariya Biryukova (KBTU TSIS #01). One page `src/index.html` 
 ## Conventions
 - **Text only in `src/assets/js/i18n.js`.** Same keys in kk, ru, en. HTML uses `data-i18n="path"` and `data-i18n-attr="attr:path"`.
 - Insert dynamic text with `textContent` / `createElement`; never `innerHTML`, never `eval`.
-- Required markers must not be removed: `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`, `data-testid="snow-toggle"`, `data-section="intro|education|subjects|activities|projects|plans|contact|privacy"`.
+- Required markers must not be removed: `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`, `data-testid="snow-toggle"`, `data-testid="lamp-toggle"`, `data-testid="blind-box"`, `data-section="intro|education|subjects|activities|projects|plans|contact|privacy"`.
 - Every `<img>` needs alt text in all three languages.
 - All URLs and assets use `https://`. No new third-party scripts.
 - Colours via CSS variables in `:root`. Respect `prefers-reduced-motion`.
 - No sound before the visitor presses Play. No real album covers or other copyrighted artwork.
+- No quotations from copyrighted books; no fan art of third-party characters.
+- Every new light-coloured component needs a `.is-dim` style.
 - Animations must be switchable or respect reduced motion (snow is off by default with reduced motion).
 - Photos: own photos only, re-saved without EXIF; no other people without permission.
 - Never commit secrets, passwords, phone, address, grades or documents.

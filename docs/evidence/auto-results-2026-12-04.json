@@ -1,0 +1,107 @@
+[
+ [
+  "lang-ru",
+  "PASS",
+  "html lang=ru, nav has \"Образование\""
+ ],
+ [
+  "lang-kk",
+  "PASS",
+  "html lang=kk, nav has \"Білім\""
+ ],
+ [
+  "lang-en",
+  "PASS",
+  "html lang=en, nav has \"Education\""
+ ],
+ [
+  "sections",
+  "PASS",
+  "['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']"
+ ],
+ [
+  "alt",
+  "PASS",
+  "images without alt: 0"
+ ],
+ [
+  "images",
+  "PASS",
+  "[]"
+ ],
+ [
+  "meta",
+  "PASS",
+  "[True, True, 'Mariya Biryukova — KBTU student · Personal website']"
+ ],
+ [
+  "https-assets",
+  "PASS",
+  "[]"
+ ],
+ [
+  "player",
+  "PASS",
+  "Now playing: Lo-fi study"
+ ],
+ [
+  "lang-persist",
+  "PASS",
+  "after reload"
+ ],
+ [
+  "snow-toggle",
+  "PASS",
+  "on=True after click=False after reload=False"
+ ],
+ [
+  "snow-no-block",
+  "PASS",
+  "pointer-events=none"
+ ],
+ [
+  "lamp-dim",
+  "PASS",
+  "off=True persisted=True back on=True"
+ ],
+ [
+  "blind-box",
+  "PASS",
+  "У меня на виниле есть Linkin Park и Red Hot Chili Peppers. | Играла за сборную КБТУ по волейболу. | Открыто: 1 / 9"
+ ],
+ [
+  "book-shelf",
+  "PASS",
+  "Мастер и Маргарита — Михаил Булгаков Москва, дьявол и любовь, которая сильнее страха."
+ ],
+ [
+  "lightbox",
+  "PASS",
+  "opened=True closed by Esc=True"
+ ],
+ [
+  "snow-reduced-motion",
+  "PASS",
+  "snow off by default with reduced motion"
+ ],
+ [
+  "console",
+  "PASS",
+  "[]"
+ ],
+ [
+  "mobile-375",
+  "PASS",
+  "scrollWidth=375 innerWidth=375"
+ ],
+ [
+  "mobile-menu",
+  "PASS",
+  "nav visible after menu click"
+ ],
+ [
+  "nav-anchor",
+  "PASS",
+  "scrolled to plans"
+ ]
+]

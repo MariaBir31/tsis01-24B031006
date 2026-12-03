@@ -49,5 +49,10 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 | DD-07 | **Snowfall on a canvas with a toggle**, off by default for reduced motion | CSS-only falling elements; GIF background | ✔ One small script, smooth, can be switched off, does not block clicks, pauses when the tab is hidden. ✘ Uses some CPU on old phones (number of flakes scales with screen width). |
 | DD-08 | **Plain vinyl label "Masha·Records"** instead of my photo (changed 2026-12-03 at my request) | Keep the selfie on the label | ✔ Cleaner look, less personal data on the first screen. ✘ The first screen has no photo of me; my photo stays in the gallery. |
 
+| DD-09 | **Short lines written by me on the book shelf** instead of quotations | Quotes from the books | ✔ No copyright problem: Bulgakov, Remarque and Bradbury texts and all Russian translations are still protected; my own lines also say why I like the book. ✘ No famous quotes on the site. |
+| DD-10 | **Only my original drawings in the gallery**; fan art of film/cartoon characters left out | Show all 7 drawings | ✔ Characters (Studio Ghibli, Marvel/Sony, Moomins) belong to their owners; originals carry no third-party rights. ✘ Three good drawings are not shown. |
+| DD-11 | **Book spines and blind box drawn in CSS**, no cover images | Publisher cover photos | ✔ Fits the palette, no publisher artwork. ✘ Covers are not recognisable at a glance; titles are written on the spines. |
+| DD-12 | **Lamp toggles a dim colour mode via one `is-dim` class on `<html>`** | Separate dark stylesheet; `prefers-color-scheme` only | ✔ One small set of CSS overrides, the visitor decides, fits the "lamp-lit room" concept. ✘ Must remember to add a dim style for every new light component. |
+
 ## Reuse and licenses
 No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).

@@ -9,6 +9,12 @@
   var current = "en";
   // Original cover designs for the record shelf (drawn in CSS, no real album art)
   var COVERS = ["numetal", "rock", "postpunk", "classics", "study"];
+  // Book spine colours (the last one is black, like my Agatha Christie series)
+  var SPINES = [
+    { bg: "#6b2430", h: 92 }, { bg: "#a8642b", h: 86 }, { bg: "#c9a24a", h: 80 },
+    { bg: "#3f4a36", h: 95 }, { bg: "#1c1716", h: 100 }
+  ];
+  var boxOrder = [], boxPos = -1, openBook = -1;
 
   function get(obj, path) {
     return path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -82,18 +88,10 @@
       shelf.appendChild(li);
     });
 
-    var gal = document.getElementById("gallery");
-    gal.replaceChildren();
-    t.activities.gallery.forEach(function (g) {
-      var li = el("li", "photo reveal");
-      var fig = el("figure");
-      var img = el("img");
-      img.src = g.src; img.alt = g.alt; img.decoding = "async";
-      fig.appendChild(img);
-      fig.appendChild(el("figcaption", null, g.cap));
-      li.appendChild(fig);
-      gal.appendChild(li);
-    });
+    renderGallery("gallery", t.activities.gallery);
+    renderGallery("drawings", t.extras.drawings);
+    renderBooks(t.extras);
+    renderBox(t.extras, false);
 
     var pr = document.getElementById("projects-list");
     pr.replaceChildren();
@@ -117,6 +115,133 @@
       li.appendChild(el("span", "timeline__when", p.when));
       li.appendChild(el("p", null, p.what));
       pl.appendChild(li);
+    });
+  }
+
+  /* ---------- galleries with lightbox ---------- */
+  function renderGallery(id, items) {
+    var gal = document.getElementById(id);
+    gal.replaceChildren();
+    items.forEach(function (g) {
+      var li = el("li", "photo reveal");
+      var fig = el("figure");
+      var btn = el("button", "photo__zoom");
+      btn.type = "button";
+      var img = el("img");
+      img.src = g.src; img.alt = g.alt; img.decoding = "async";
+      btn.appendChild(img);
+      btn.addEventListener("click", function () { openLightbox(g); });
+      fig.appendChild(btn);
+      fig.appendChild(el("figcaption", null, g.cap));
+      li.appendChild(fig);
+      gal.appendChild(li);
+    });
+  }
+
+  function openLightbox(g) {
+    var box = document.getElementById("lightbox");
+    var img = el("img");
+    img.src = g.src; img.alt = g.alt;
+    document.getElementById("lightbox-frame").replaceChildren(img);
+    document.getElementById("lightbox-cap").textContent = g.cap;
+    if (box.showModal) box.showModal(); else window.open(g.src, "_blank", "noopener");
+  }
+
+  function setupLightbox() {
+    var box = document.getElementById("lightbox");
+    document.getElementById("lightbox-close").addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); }); // click on backdrop
+  }
+
+  /* ---------- book shelf ---------- */
+  function renderBooks(x) {
+    var ul = document.getElementById("books");
+    ul.replaceChildren();
+    x.books.forEach(function (bk, i) {
+      var li = el("li", "book");
+      var b = el("button", "book__spine" + (i === openBook ? " is-out" : ""));
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(i === openBook));
+      b.style.setProperty("--spine", SPINES[i % SPINES.length].bg);
+      b.style.setProperty("--h", SPINES[i % SPINES.length].h + "%");
+      b.appendChild(el("span", "book__title", bk.title));
+      b.appendChild(el("span", "book__author", bk.author));
+      b.addEventListener("click", function () {
+        openBook = openBook === i ? -1 : i;
+        renderBooks(x);
+        var again = ul.querySelectorAll(".book__spine")[i];
+        if (again) again.focus();
+      });
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    var note = document.getElementById("book-note");
+    if (openBook >= 0) {
+      var bk = x.books[openBook];
+      note.replaceChildren(el("strong", null, bk.title + " — " + bk.author), document.createElement("br"), document.createTextNode(bk.line));
+    } else {
+      note.textContent = "";
+    }
+  }
+
+  /* ---------- blind box ---------- */
+  function shuffle(n) {
+    var a = [];
+    for (var i = 0; i < n; i++) a.push(i);
+    for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; }
+    return a;
+  }
+
+  function renderBox(x, advance) {
+    var total = x.facts.length;
+    if (boxOrder.length !== total) { boxOrder = shuffle(total); boxPos = -1; }
+    var factEl = document.getElementById("box-fact");
+    var countEl = document.getElementById("box-count");
+    var label = document.querySelector("#box-btn .blindbox__label");
+    var restarted = false;
+    if (advance) {
+      boxPos++;
+      if (boxPos >= total) { boxOrder = shuffle(total); boxPos = 0; restarted = true; }
+    }
+    if (boxPos >= 0) {
+      factEl.textContent = (restarted ? x.boxAll + " " : "") + x.facts[boxOrder[boxPos]];
+      countEl.textContent = x.boxCount.replace("{n}", String(boxPos + 1)).replace("{total}", String(total));
+      label.textContent = x.boxAgain;
+    } else {
+      factEl.textContent = ""; countEl.textContent = ""; label.textContent = x.boxOpen;
+    }
+  }
+
+  function setupBox() {
+    var btn = document.getElementById("box-btn");
+    var wrap = document.getElementById("blindbox");
+    btn.addEventListener("click", function () {
+      if (wrap.classList.contains("is-shaking")) return;
+      wrap.classList.remove("is-open");
+      wrap.classList.add("is-shaking");
+      var delay = prefersReduced() ? 0 : 650;
+      setTimeout(function () {
+        wrap.classList.remove("is-shaking");
+        wrap.classList.add("is-open");
+        renderBox(dict[current].extras, true);
+      }, delay);
+    });
+  }
+
+  /* ---------- lamp (dim mode) ---------- */
+  function setupLamp() {
+    var btn = document.querySelector("[data-testid=lamp-toggle]");
+    var saved = null;
+    try { saved = localStorage.getItem("site-lamp"); } catch (e) { /* ignore */ }
+    function set(on, remember) {
+      document.documentElement.classList.toggle("is-dim", !on);
+      btn.setAttribute("aria-pressed", String(on));
+      if (remember) { try { localStorage.setItem("site-lamp", on ? "on" : "off"); } catch (e) { /* ignore */ } }
+    }
+    set(saved !== "off", false);
+    btn.addEventListener("click", function () {
+      set(btn.getAttribute("aria-pressed") !== "true", true);
+      btn.classList.remove("is-swinging"); void btn.offsetWidth; btn.classList.add("is-swinging");
     });
   }
 
@@ -246,6 +371,9 @@
     if (gh) gh.href = cfg.github;
     setupMenu();
     setupForm();
+    setupLightbox();
+    setupBox();
+    setupLamp();
     applyLang(pickInitialLang());
     setupActiveNav();
   });

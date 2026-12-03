@@ -36,6 +36,12 @@ Planned after deployment: same script against the public URL, Lighthouse accessi
 | D-05 | Mariya: "sound seems not to work" | Melody very quiet; energy mostly in deep bass that phone/laptop speakers cannot play; on iPhone Web Audio is muted by the silent switch | Louder chords/melody, bass +1 octave, higher master gain, default volume 75; `navigator.audioSession.type = "playback"` and silent-audio unlock for older iOS | T-26 PASS (levels measured); T-28 manual pending |
 | D-06 | Grammar review (AI + me) | KK: wrong word "жауын" (rain) for snow, "сытырлы", compound "пластинкалар сөрем", missing subject in project text, etc.; RU: mixed "ты" and "вы"; EN: two prepositions | Corrected in i18n.js; key parity check | T-27 PASS |
 
+### Run 3 — 2026-12-04 (drawings, book shelf, blind box, lamp)
+21 of 21 automated checks PASS (`evidence/auto-results-2026-12-04.json`).
+
+| D-07 | Automated alt/images check | Empty `<img src="" alt="">` inside the lightbox dialog | Image element created only when a picture is opened | T-29 PASS |
+| D-08 | Screenshot review (T-33) | Two drawings were exported under each other's names, so captions did not match pictures | Re-exported from the correct source files | T-33 retest PASS |
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 
