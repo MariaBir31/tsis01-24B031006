@@ -21,7 +21,7 @@ Traceability and results: [`tests.csv`](tests.csv) — every acceptance criterio
 ## Automated checks
 Script: [`evidence/auto-check.py`](evidence/auto-check.py) (Python + Playwright, Chromium). It opens the page at 1440×900 and 375×812, switches all languages, checks `html lang`, `data-section` markers, alt text, meta tags, insecure assets, the player, language persistence, horizontal scrolling and the mobile menu. Run 2026-12-01 on local files: 13 of 14 checks PASS. The only failure was the Google Fonts request, because the test sandbox has no internet access; the fonts have system fallbacks. Results: `evidence/auto-results-2026-12-01.json`.
 
-Planned after deployment: same script against the public URL, Lighthouse accessibility audit (T-22).
+Accessibility audit with axe-core 4 (WCAG 2.1 AA): 0 violations on three page states (T-39, `evidence/axe-2026-12-04.json`). Planned after deployment: same scripts against the public URL, Lighthouse audit (T-22).
 
 ### Run 2 — 2026-12-03 (after label, covers and snow changes)
 17 of 17 checks PASS, including new snow checks (toggle + persistence, reduced motion, pointer-events). The console check now ignores only the offline Google Fonts request. Results: `evidence/auto-results-2026-12-03.json`, shelf screenshot `evidence/shelf-covers-2026-12-03.png` (+ desktop-playing-2026-12-03.png, mobile-kk-hero-2026-12-03.png).
@@ -65,5 +65,5 @@ _To be done:_ name/role of tester (first name only or "classmate"), device, task
 | Secret handling | No API keys, passwords or FTP data in the repo; `.gitignore` not needed because no secrets exist locally |
 | Authentication | Not used (no private content) |
 | Graceful failure | No Web Audio → message; storage blocked → language not remembered but site works; no JS → `<noscript>` message; wrong URL → 404 page |
-| Headers | nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, no directory listing |
+| Headers | nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, Content-Security-Policy (also as meta tag, verified T-38), no directory listing; HSTS deliberately not used (R-06) |
 | Backup | Source in public GitHub repository + tag v1.0 + local copy |
