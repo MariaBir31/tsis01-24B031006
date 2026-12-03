@@ -23,6 +23,9 @@ Script: [`evidence/auto-check.py`](evidence/auto-check.py) (Python + Playwright,
 
 Planned after deployment: same script against the public URL, Lighthouse accessibility audit (T-22).
 
+### Run 2 — 2026-12-03 (after label, covers and snow changes)
+17 of 17 checks PASS, including new snow checks (toggle + persistence, reduced motion, pointer-events). The console check now ignores only the offline Google Fonts request. Results: `evidence/auto-results-2026-12-03.json`, shelf screenshot `evidence/shelf-covers-2026-12-03.png` (+ desktop-playing-2026-12-03.png, mobile-kk-hero-2026-12-03.png).
+
 ## Defects found and corrections
 | ID | Found by | Defect | Fix | Retest |
 |---|---|---|---|---|

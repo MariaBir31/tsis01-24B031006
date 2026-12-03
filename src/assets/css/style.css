@@ -74,6 +74,14 @@ a:hover { color: #fff; }
 }
 .lang button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
 .menu-btn { display: none; }
+.snow-btn {
+  display: inline-grid; place-items: center; width: 40px; height: 40px; flex: 0 0 auto;
+  border-radius: 12px; border: 1px solid rgba(242, 207, 133, .35); background: transparent;
+  color: var(--cream); font-size: 1.1rem; cursor: pointer; opacity: .6;
+}
+.snow-btn[aria-pressed="true"] { opacity: 1; color: var(--gold-2); background: rgba(242, 207, 133, .14); }
+.snow { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.snow[hidden] { display: none; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -133,9 +141,17 @@ a:hover { color: #fff; }
   animation-play-state: paused;
 }
 .vinyl__label {
-  width: 38%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
-  border: 4px solid var(--wine); box-shadow: 0 0 0 3px var(--gold);
+  position: relative; width: 38%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; align-content: center; gap: 2px; text-align: center;
+  background:
+    radial-gradient(circle, transparent 0 58%, rgba(242, 207, 133, .9) 59% 60.5%, transparent 61.5%),
+    radial-gradient(circle at 35% 30%, #a23a44, var(--wine) 45%, var(--wine-2));
+  box-shadow: 0 0 0 3px #0d0d0d, inset 0 0 12px rgba(0, 0, 0, .35);
+  color: var(--gold-2); font-family: var(--serif); line-height: 1;
 }
+.vinyl__brand { font-size: clamp(.5rem, 1.45vw, .76rem); font-weight: 700; letter-spacing: .03em; transform: translateY(-.9em); }
+.vinyl__side { font: 600 clamp(.42rem, 1.1vw, .58rem) var(--sans); letter-spacing: .25em; text-transform: uppercase; color: var(--cream); opacity: .85; transform: translateY(1.2em); }
+.vinyl__rpm { font: 600 clamp(.38rem, 1vw, .5rem) var(--sans); letter-spacing: .12em; opacity: .7; transform: translateY(1.6em); }
 .vinyl__hole { position: absolute; width: 4%; aspect-ratio: 1; border-radius: 50%; background: #d8d8d8; box-shadow: inset 0 1px 2px rgba(0, 0, 0, .6); }
 .is-playing .vinyl { animation-play-state: running; }
 
@@ -243,18 +259,54 @@ a:hover { color: #fff; }
 }
 .record__sleeve, .record__disc { grid-row: 1; grid-column: 1; width: 70%; aspect-ratio: 1; }
 .record__sleeve {
-  position: relative; z-index: 2; border-radius: 6px;
-  background:
-    radial-gradient(circle at 70% 30%, rgba(255, 255, 255, .25), transparent 40%),
-    linear-gradient(135deg, hsl(var(--hue) 55% 42%), hsl(var(--hue) 60% 26%));
-  box-shadow: 0 10px 20px -8px rgba(40, 12, 8, .6);
+  position: relative; z-index: 2; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 10px 20px -8px rgba(40, 12, 8, .6), inset 0 0 0 1px rgba(255, 235, 200, .12);
 }
-.record__sleeve::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 2px solid rgba(255, 230, 190, .45); }
+/* Sleeve gloss shared by all covers */
+.record__sleeve::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255, 255, 255, .18), transparent 40%); }
+/* Original cover art in the site palette (no real album covers) */
+.cover--numetal {
+  background:
+    repeating-linear-gradient(-58deg, transparent 0 14px, rgba(122, 40, 50, .95) 14px 19px, transparent 19px 34px),
+    radial-gradient(circle at 70% 30%, rgba(217, 168, 69, .55) 0 12%, transparent 13%),
+    linear-gradient(160deg, #3a2622, #1f1513);
+}
+.cover--rock {
+  background:
+    radial-gradient(circle at 50% 100%, #f2cf85 0 14%, transparent 14.5%),
+    repeating-conic-gradient(from -90deg at 50% 100%, #b4552f 0 6deg, #7a2f24 6deg 12deg);
+}
+.cover--postpunk {
+  background:
+    repeating-radial-gradient(circle at 30% 70%, transparent 0 7px, rgba(74, 42, 31, .75) 7px 8.5px),
+    linear-gradient(180deg, #efe0c6, #d9c2a0);
+}
+.cover--classics {
+  background:
+    repeating-conic-gradient(from -60deg at 50% 105%, rgba(242, 207, 133, .85) 0 3deg, transparent 3deg 12deg),
+    radial-gradient(ellipse at 50% 105%, transparent 0 25%, #5e1f27 25.5%),
+    linear-gradient(180deg, #6b2430, #3f141b);
+}
+.cover--study {
+  background:
+    radial-gradient(circle at 68% 32%, #f2cf85 0 13%, transparent 13.5%),
+    radial-gradient(circle at 62% 28%, #3b2a2a 0 12%, transparent 12.5%),
+    radial-gradient(circle at 20% 22%, #fbf2e4 0 1.2%, transparent 1.6%),
+    radial-gradient(circle at 34% 55%, #fbf2e4 0 1%, transparent 1.4%),
+    radial-gradient(circle at 82% 70%, #fbf2e4 0 1.1%, transparent 1.5%),
+    radial-gradient(circle at 12% 80%, #fbf2e4 0 .9%, transparent 1.3%),
+    linear-gradient(180deg, #2c2030, #4a2a1f);
+}
 .record__disc {
   z-index: 1; border-radius: 50%; justify-self: start; margin-left: 22%;
-  background: radial-gradient(circle, hsl(var(--hue) 60% 45%) 0 16%, #111 17% 19%, transparent 20%), repeating-radial-gradient(circle, #141414 0 1.5px, #262626 1.5px 3px);
+  --label: var(--wine);
+  background: radial-gradient(circle, #d8d8d8 0 2%, var(--label) 2.5% 16%, #111 17% 19%, transparent 20%), repeating-radial-gradient(circle, #141414 0 1.5px, #262626 1.5px 3px);
   transition: margin-left .45s cubic-bezier(.3, .7, .3, 1);
 }
+.disc--rock { --label: #b4552f; }
+.disc--postpunk { --label: #d9c2a0; }
+.disc--classics { --label: var(--gold); }
+.disc--study { --label: #4a3a52; }
 .record__btn:hover .record__disc, .record__btn:focus-visible .record__disc { margin-left: 30%; animation: spin 1.8s linear infinite; }
 .record__genre { margin-top: .8rem; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
 .record__bands { font-size: .82rem; color: var(--ink-soft); }
@@ -348,7 +400,7 @@ a:hover { color: #fff; }
   .hero h1 { font-size: clamp(2.6rem, 13vw, 3.4rem); }
   .hero__lead { font-size: 1.05rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 520px) {
   .brand__name { display: none; }
 }
 

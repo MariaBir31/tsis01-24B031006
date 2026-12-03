@@ -20,6 +20,7 @@ window.I18N = {
     ui: {
       skip: "Skip to content",
       menu: "Menu",
+      snow: "Snowfall on/off",
       langLabel: "Language",
       side: "Side A · Personal website",
       track: "Track",
@@ -149,6 +150,7 @@ window.I18N = {
     ui: {
       skip: "Перейти к содержимому",
       menu: "Меню",
+      snow: "Включить/выключить снег",
       langLabel: "Язык",
       side: "Сторона A · Личный сайт",
       track: "Трек",
@@ -278,6 +280,7 @@ window.I18N = {
     ui: {
       skip: "Мазмұнға өту",
       menu: "Мәзір",
+      snow: "Қар жауын қосу/өшіру",
       langLabel: "Тіл",
       side: "А жағы · Жеке сайт",
       track: "Трек",

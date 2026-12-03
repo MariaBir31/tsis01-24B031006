@@ -9,11 +9,12 @@ flowchart LR
       I18N["js/i18n.js<br/>SITE_CONFIG + I18N {kk, ru, en}"]
       APP["js/app.js<br/>language, rendering, menu, form"]
       PLY["js/player.js<br/>Web Audio synth + spectrum"]
+      SNW["js/snow.js<br/>snowfall canvas + toggle"]
       IMG["img/*.jpg, favicon.svg"]
     end
   end
   GF["Google Fonts (HTTPS, OFL)"]
-  IDX --> CSS & I18N & APP & PLY & IMG
+  IDX --> CSS & I18N & APP & PLY & SNW & IMG
   APP -->|reads| I18N
   APP -->|playMood / refreshLabels| PLY
   PLY -->|SiteI18n.t| APP

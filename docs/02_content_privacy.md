@@ -9,12 +9,11 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | Navigation, buttons, player labels, form labels and validation messages | ✓ | ✓ | ✓ | Same |
 | Page title and meta description | ✓ | ✓ | ✓ | Same |
 | 404 page text | ✓ | ✓ | ✓ | Same |
-| `portrait.jpg` (selfie, used as vinyl label) | — | — | — | My own photo, taken by me |
 | `mirror.jpg` (mirror selfie) | — | — | — | My own photo |
 | `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out, record label blurred |
 | `figures.jpg` | — | — | — | My own photo of my figurine collection |
 | `books.jpg` | — | — | — | My own photo of my desk; top part with a framed photo of friends cropped out |
-| `favicon.svg`, turntable and vinyl graphics | — | — | — | Made in code for this project |
+| `favicon.svg`, turntable, vinyl label and record-shelf cover designs | — | — | — | Made in CSS/SVG for this project (2026-12-03: my selfie was removed from the vinyl label; real album covers deliberately not used) |
 | Music | — | — | — | Original melody generated in code (player.js); no recordings |
 | Fonts Cormorant Garamond, Montserrat | — | — | — | Google Fonts, SIL Open Font License 1.1 (see LICENSES.md) |
 
@@ -34,7 +33,7 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 
 ## Privacy and ethical risk assessment
 - **Oversharing:** I publish only what is in the "Public" column. Photos were checked for addresses, documents and other people; EXIF was removed. The room photo still shows posters and products I own; nothing identifies where I live.
-- **Copyright:** No song files or lyrics. Band names are mentioned only as my taste. Album covers were cropped out of the turntable photo and the record label blurred. Collectible figures appear only as part of my own collection photo. Fonts are open licensed. All reused items are listed in LICENSES.md.
+- **Copyright:** No song files or lyrics. Real album covers were considered for the record shelf and rejected (covers are copyrighted artwork and the repository and site are public); original abstract covers in the site palette are drawn in CSS instead. Band names are mentioned only as my taste. Album covers were cropped out of the turntable photo and the record label blurred. Collectible figures appear only as part of my own collection photo. Fonts are open licensed. All reused items are listed in LICENSES.md.
 - **False claims:** The AI drafted descriptions of subjects; I checked each one against what we actually studied. Achievements are only the two real ones. The site says the Software Engineering course is "now", because it is not finished yet.
 - **Bias in generated text:** AI text tends to exaggerate ("passionate expert"). I removed such words and kept neutral, factual tone in all three languages. Kazakh text was reviewed by me, not only machine-translated.
 - **Account security:** GitHub and InfinityFree accounts use strong unique passwords and 2FA where available; no passwords, FTP data or tokens are in the repository or in the commit history.

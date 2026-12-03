@@ -19,6 +19,7 @@ Static front-end, no build step, no framework. Files in `src/` are uploaded as-i
 | `assets/js/i18n.js` | **All content** in kk/ru/en + `SITE_CONFIG` (links, e-mail) |
 | `assets/js/app.js` | Language selection and rendering, lists, mobile menu, active nav, form validation |
 | `assets/js/player.js` | Web Audio synthesizer, three moods, spectrum canvas |
+| `assets/js/snow.js` | Optional snowfall on a fixed canvas, toggle button, remembers choice |
 | `assets/css/style.css` | Theme, layout, responsive rules, animations, reduced-motion |
 | `404.html` | Error page (three languages) |
 | `.htaccess` | HTTPS redirect, `ErrorDocument 404`, UTF-8, security headers, no directory listing |
@@ -43,6 +44,10 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 | DD-03 | **Vanilla HTML/CSS/JS, no framework** | Next.js/React (used in my Landing Studio), Bootstrap | ✔ Works on InfinityFree as plain files, tiny size, easy to explain every line. ✘ Lists are rendered by hand-written DOM code. |
 | DD-04 | **Form opens mailto: instead of sending from server** | PHP `mail()`, third-party form service | ✔ No secrets, no stored data, nothing to break on free hosting. ✘ Visitor needs a mail app. |
 | DD-05 | **CSS scroll-driven reveal animation** (`animation-timeline: view()`) | IntersectionObserver hiding elements | ✔ Content is never hidden if the feature is missing (found during testing, defect D-02). ✘ Animation only in browsers that support it. |
+
+| DD-06 | **Original CSS covers on the record shelf** instead of real album covers | Downloaded album artwork; photos of my own vinyl sleeves | ✔ No copyright risk on a public site, colours match the brown/burgundy theme, tiny size. ✘ Visitors do not see the real albums; band names are given as text. |
+| DD-07 | **Snowfall on a canvas with a toggle**, off by default for reduced motion | CSS-only falling elements; GIF background | ✔ One small script, smooth, can be switched off, does not block clicks, pauses when the tab is hidden. ✘ Uses some CPU on old phones (number of flakes scales with screen width). |
+| DD-08 | **Plain vinyl label "Masha·Records"** instead of my photo (changed 2026-12-03 at my request) | Keep the selfie on the label | ✔ Cleaner look, less personal data on the first screen. ✘ The first screen has no photo of me; my photo stays in the gallery. |
 
 ## Reuse and licenses
 No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).

@@ -7,6 +7,8 @@
   var dict = window.I18N;
   var cfg = window.SITE_CONFIG;
   var current = "en";
+  // Original cover designs for the record shelf (drawn in CSS, no real album art)
+  var COVERS = ["numetal", "rock", "postpunk", "classics", "study"];
 
   function get(obj, path) {
     return path.split(".").reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -66,9 +68,9 @@
       var b = el("button", "record__btn");
       b.type = "button";
       b.dataset.mood = r.mood;
-      b.style.setProperty("--hue", String([350, 18, 330, 38, 25][i % 5]));
-      var sleeve = el("span", "record__sleeve"); sleeve.setAttribute("aria-hidden", "true");
-      var disc = el("span", "record__disc"); disc.setAttribute("aria-hidden", "true");
+      var cover = COVERS[i % COVERS.length];
+      var sleeve = el("span", "record__sleeve cover--" + cover); sleeve.setAttribute("aria-hidden", "true");
+      var disc = el("span", "record__disc disc--" + cover); disc.setAttribute("aria-hidden", "true");
       var g = el("span", "record__genre", r.genre);
       var bands = el("span", "record__bands", r.bands);
       b.appendChild(sleeve); b.appendChild(disc); b.appendChild(g); b.appendChild(bands);

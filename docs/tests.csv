@@ -21,3 +21,6 @@ T-19,AC-02,deployed,Check Kazakh letters (ә ғ қ ң ө ұ ү һ і) on deploye
 T-20,AC-04,manual,Another person uses the site on their phone,Can find education switch language and play the record,,,,,
 T-21,,compatibility,Open deployed site in Chrome Firefox Safari (or iPhone),Same layout and functions,,,,,
 T-22,,automated,Run Lighthouse accessibility audit on deployed site,Score >= 90,,,,,
+T-23,AC-13,animation,Click snow toggle then reload,Snow off and stays off after reload,on=True; after click=False; after reload=False,PASS,2026-12-03,docs/evidence/auto-results-2026-12-03.json,
+T-24,AC-13,accessibility,Open page with prefers-reduced-motion: reduce,Snow off by default,Snow hidden,PASS,2026-12-03,docs/evidence/auto-results-2026-12-03.json,
+T-25,AC-09,accessibility,Check snow canvas pointer-events,Snow never blocks clicks,pointer-events=none,PASS,2026-12-03,docs/evidence/auto-results-2026-12-03.json,

@@ -11,6 +11,8 @@ FR-09,FR,,Turntable player plays an original Web Audio melody with play/pause mo
 FR-10,FR,,Clicking a record on the shelf changes the music mood,low,1
 FR-11,FR,,Chosen language is remembered (URL parameter and localStorage),medium,1
 FR-12,FR,,A friendly 404 page in three languages links back to the home page,low,2
+FR-13,FR,,Optional winter snowfall animation with an on/off button; remembered; off by default for reduced motion; never blocks clicks,low,2
+FR-14,FR,,Record shelf shows original cover designs drawn in CSS in the site palette (no real album covers),low,2
 NFR-01,NFR,,Responsive layout from 375 px to 1440 px with no horizontal scrolling,high,1
 NFR-02,NFR,,Accessibility: alt text labels keyboard access visible focus skip link no autoplay reduced-motion support,high,1
 NFR-03,NFR,,Privacy: no phone address grades documents or photo metadata; no cookies or trackers,high,1
@@ -38,4 +40,5 @@ US-07,US,NFR-03,As the site owner I want my private data protected,high,1
 AC-10,AC,US-07,"Given the deployed site and the public repository, When they are inspected, Then there is no phone address grades documents or photo GPS metadata",high,1
 US-08,US,FR-12,As a visitor with a wrong link I want to find my way back,low,2
 AC-11,AC,US-08,"Given a non-existent URL, When I open it, Then a 404 page in three languages with a link to Home is shown",low,2
+AC-13,AC,FR-13,"Given snow is on, When I press the snow button, Then snow stops, and after reload it stays off; Given reduced motion is set, Then snow is off by default",low,2
 AC-12,AC,US-07,"Given the http:// address, When I open it, Then I am redirected to https://",high,2

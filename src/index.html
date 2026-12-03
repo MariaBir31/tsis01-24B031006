@@ -14,8 +14,10 @@
   <script src="assets/js/i18n.js" defer></script>
   <script src="assets/js/player.js" defer></script>
   <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/snow.js" defer></script>
 </head>
 <body>
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
   <a class="skip" href="#main" data-i18n="ui.skip">Skip to content</a>
 
   <header class="topbar">
@@ -41,6 +43,10 @@
       <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru">RU</button>
       <button type="button" data-testid="lang-en" data-lang="en" lang="en">EN</button>
     </div>
+
+    <button class="snow-btn" type="button" data-testid="snow-toggle" aria-pressed="true" data-i18n-attr="aria-label:ui.snow;title:ui.snow" aria-label="Snowfall" title="Snowfall">
+      <span aria-hidden="true">❄</span>
+    </button>
 
     <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-btn__bars" aria-hidden="true"></span>
@@ -70,7 +76,11 @@
         <div class="turntable">
           <div class="platter">
             <div class="vinyl" id="vinyl">
-              <img class="vinyl__label" src="assets/img/portrait.jpg" alt="Portrait of Mariya Biryukova" data-i18n-attr="alt:intro.name" width="600" height="600">
+              <span class="vinyl__label" aria-hidden="true">
+                <span class="vinyl__brand">Masha·Records</span>
+                <span class="vinyl__side">Side A</span>
+                <span class="vinyl__rpm">33⅓ RPM</span>
+              </span>
               <span class="vinyl__hole" aria-hidden="true"></span>
             </div>
           </div>
