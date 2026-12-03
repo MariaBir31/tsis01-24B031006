@@ -10,7 +10,7 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | Page title and meta description | ✓ | ✓ | ✓ | Same |
 | 404 page text | ✓ | ✓ | ✓ | Same |
 | `mirror.jpg` (mirror selfie) | — | — | — | My own photo |
-| `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out, record label blurred |
+| `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out (label blur removed on 2026-12-04: the label shows only text) |
 | `figures.jpg` | — | — | — | My own photo of my figurine collection |
 | `books.jpg` | — | — | — | My own photo of my desk; top part with a framed photo of friends cropped out |
 | `art-whale.jpg`, `art-sunflowers.jpg`, `art-chimney.jpg`, `art-witch-cat.jpg` | — | — | — | My own original digital drawings; captions and alt text in KK/RU/EN. Fan art (characters owned by Studio Ghibli, Marvel/Sony, Moomin Characters) deliberately not published |
@@ -29,7 +29,8 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | GitHub profile | Public | Contact method |
 | Student ID | Public only in repository name and submission (required by course) | Not shown on the site |
 | E-mail | Not decided yet | Form stays hidden until I choose a public e-mail |
-| Phone number, home address, birthday, grades, documents | Omitted | Never published |
+| Personal facts I chose to share (2026-12-04): height 180 cm, born on the last day of summer (day only, no year), German shepherd Loki, older sister studied at KBTU (no name), honours from both schools, Kino concert, 23 vinyl albums, ~90 000 minutes of music this year | Public | Given by me for the About me section and blind box; birth year is not published |
+| Phone number, home address, full date of birth, grades, documents | Omitted | Never published |
 | Photos of other people (friends in a framed collage) | Omitted | Cropped out; no permission needed because they are not shown |
 | Photo EXIF metadata (GPS, device) | Omitted | Images re-saved without metadata |
 

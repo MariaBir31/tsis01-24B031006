@@ -37,12 +37,19 @@ window.I18N = {
       audioError: "Sound is not supported in this browser, but the rest of the site works.",
       noscript: "Turn on JavaScript to switch languages and play the record."
     },
-    nav: { intro: "Home", education: "Education", subjects: "Subjects", activities: "Activities", projects: "Projects", plans: "Plans", contact: "Contact" },
+    nav: { about: "About me", education: "Education", subjects: "Subjects", activities: "Activities", projects: "Projects", plans: "Plans", contact: "Contact" },
     moods: { lofi: "Lo-fi study", rock: "Rock", swing: "Swing" },
     intro: {
       name: "Mariya Biryukova",
       lead: "Third-year Computer Systems and Software student at KBTU. I love clean code, loud guitars and the crackle of a needle on vinyl.",
       text: "Welcome to my record room. Put on the record, scroll through the tracks and get to know me: what I study, what I build and what I listen to."
+    },
+    about: {
+      title: "About me",
+      p1: "I am Masha, a third-year student from Almaty. I finished both of my schools with honours, and my older sister studied at KBTU before me, so I knew the university long before I enrolled.",
+      p2: "I am a very emotional and sensitive person, and I think that is why music, books and drawing mean so much to me. This year alone I listened to about 90,000 minutes of music. At home my German shepherd Loki is waiting for me, and my biggest dream is to see real whales one day. For now, I paint them.",
+      alt: "Mariya in a dark green top and black skirt taking a mirror selfie",
+      cap: "Me, off duty"
     },
     education: {
       title: "Education",
@@ -86,20 +93,19 @@ window.I18N = {
         "KBTU book marathon: reading challenge for students."
       ],
       shelfTitle: "My record shelf",
-      shelfHint: "Click a record to change the music mood.",
+      shelfHint: "Hover over a record to slide it out of the sleeve.",
       shelf: [
-        { genre: "Nu metal", bands: "Linkin Park · Limp Bizkit · Slipknot", mood: "rock" },
-        { genre: "Rock", bands: "Red Hot Chili Peppers · Muse · Rammstein", mood: "rock" },
-        { genre: "Post-punk & Russian rock", bands: "The Cure · Kino · Korol i Shut", mood: "rock" },
-        { genre: "Classics", bands: "Frank Sinatra · Louis Armstrong", mood: "swing" },
-        { genre: "Study mode", bands: "Calm lo-fi for long coding nights", mood: "lofi" }
+        { genre: "Nu metal", bands: "Linkin Park · Limp Bizkit · Slipknot" },
+        { genre: "Rock", bands: "Red Hot Chili Peppers · Muse · Rammstein" },
+        { genre: "Post-punk & Russian rock", bands: "The Cure · Kino · Korol i Shut" },
+        { genre: "Classics", bands: "Frank Sinatra · Louis Armstrong" },
+        { genre: "Study mode", bands: "Calm lo-fi for long coding nights" }
       ],
       galleryTitle: "From my room",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "My Dual turntable with a black vinyl record playing", cap: "The turntable where most evenings begin" },
         { src: "assets/img/figures.jpg", alt: "Two clear display boxes with my collection of small art figurines", cap: "Part of my figurine collection" },
-        { src: "assets/img/books.jpg", alt: "My desk with tall stacks of books, including Agatha Christie novels, and many collectible figures", cap: "Books and more figures on my desk" },
-        { src: "assets/img/mirror.jpg", alt: "Mariya in a dark green top and black skirt taking a mirror selfie", cap: "Me, off duty" }
+        { src: "assets/img/books.jpg", alt: "My desk with tall stacks of books, including Agatha Christie novels, and many collectible figures", cap: "Books and more figures on my desk" }
       ]
     },
     extras: {
@@ -150,6 +156,10 @@ window.I18N = {
           "author": "Jack London",
           "line": "How stubborn work turns a sailor into a writer, and what it costs."
         },
+        {"title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "line": "Lavish parties and one dream that can never be caught."},
+        {"title": "The Little Prince", "author": "Antoine de Saint-Exupéry", "line": "A short fairy tale that reads differently every time."},
+        {"title": "Crime and Punishment", "author": "Fyodor Dostoevsky", "line": "St Petersburg, one idea and the price paid for it."},
+        {"title": "The Thorn Birds", "author": "Colleen McCullough", "line": "A big family saga about love standing against duty."},
         {
           "title": "34 × Agatha Christie",
           "author": "Agatha Christie",
@@ -163,15 +173,18 @@ window.I18N = {
       "boxCount": "Opened: {n} / {total}",
       "boxAll": "You have seen all the facts, starting again!",
       "facts": [
+        "I finished both of my schools with honours.",
+        "I have been to a Kino concert.",
+        "I have a German shepherd called Loki.",
         "I have read 34 Agatha Christie novels.",
-        "I played for the KBTU volleyball team.",
-        "I received a certificate of merit from KBTU for the book marathon.",
-        "My records play on a Dual turntable.",
-        "I have Linkin Park and Red Hot Chili Peppers on vinyl.",
-        "My art figurines live in clear display boxes so they do not get dusty.",
-        "I draw digitally: four of my drawings are on this page.",
-        "I love nu metal and Frank Sinatra at the same time.",
-        "One day I would like to work in IT at a bank."
+        "My vinyl collection has 23 albums right now.",
+        "In volleyball I played as a middle blocker.",
+        "I am 180 cm tall.",
+        "I was born on the last day of summer.",
+        "My older sister also studied at KBTU.",
+        "I am a very emotional and sensitive person.",
+        "I dream of seeing whales in real life.",
+        "This year I listened to about 90,000 minutes of music."
       ]
     },
     projects: {
@@ -241,12 +254,19 @@ window.I18N = {
       audioError: "Звук не поддерживается в этом браузере, но остальной сайт работает.",
       noscript: "Включите JavaScript, чтобы переключать языки и включать пластинку."
     },
-    nav: { intro: "Главная", education: "Образование", subjects: "Предметы", activities: "Увлечения", projects: "Проекты", plans: "Планы", contact: "Контакты" },
+    nav: { about: "Обо мне", education: "Образование", subjects: "Предметы", activities: "Увлечения", projects: "Проекты", plans: "Планы", contact: "Контакты" },
     moods: { lofi: "Lo-fi для учёбы", rock: "Рок", swing: "Свинг" },
     intro: {
       name: "Мария Бирюкова",
       lead: "Студентка 3 курса КБТУ, специальность «Вычислительная техника и программное обеспечение». Люблю чистый код, громкие гитары и треск иглы на виниле.",
       text: "Добро пожаловать в мою комнату с пластинками. Поставьте пластинку, полистайте треки и познакомьтесь со мной: что я изучаю, что создаю и что слушаю."
+    },
+    about: {
+      title: "Обо мне",
+      p1: "Меня зовут Маша, я студентка 3 курса из Алматы. Обе школы я окончила с красным аттестатом, а моя старшая сестра училась в КБТУ раньше меня, так что университет я знала задолго до поступления.",
+      p2: "Я очень эмоциональный и чувственный человек — наверное, поэтому музыка, книги и рисование так много для меня значат. Только за этот год я прослушала около 90 000 минут музыки. Дома меня ждёт немецкая овчарка Локи, а моя большая мечта — однажды увидеть китов вживую. Пока что я их рисую.",
+      alt: "Мария в тёмно-зелёном топе и чёрной юбке делает селфи в зеркале",
+      cap: "Я вне учёбы"
     },
     education: {
       title: "Образование",
@@ -290,20 +310,19 @@ window.I18N = {
         "Книжный марафон КБТУ: читательский челлендж для студентов."
       ],
       shelfTitle: "Моя полка с пластинками",
-      shelfHint: "Нажмите на пластинку, чтобы сменить настроение музыки.",
+      shelfHint: "Наведите на пластинку, и она выедет из конверта.",
       shelf: [
-        { genre: "Ню-метал", bands: "Linkin Park · Limp Bizkit · Slipknot", mood: "rock" },
-        { genre: "Рок", bands: "Red Hot Chili Peppers · Muse · Rammstein", mood: "rock" },
-        { genre: "Пост-панк и русский рок", bands: "The Cure · Кино · Король и Шут", mood: "rock" },
-        { genre: "Классика", bands: "Фрэнк Синатра · Луи Армстронг", mood: "swing" },
-        { genre: "Режим учёбы", bands: "Спокойный lo-fi для долгих ночей с кодом", mood: "lofi" }
+        { genre: "Ню-метал", bands: "Linkin Park · Limp Bizkit · Slipknot" },
+        { genre: "Рок", bands: "Red Hot Chili Peppers · Muse · Rammstein" },
+        { genre: "Пост-панк и русский рок", bands: "The Cure · Кино · Король и Шут" },
+        { genre: "Классика", bands: "Фрэнк Синатра · Луи Армстронг" },
+        { genre: "Режим учёбы", bands: "Спокойный lo-fi для долгих ночей с кодом" }
       ],
       galleryTitle: "Из моей комнаты",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "Мой проигрыватель Dual с играющей чёрной виниловой пластинкой", cap: "Проигрыватель, с которого начинается почти каждый вечер" },
         { src: "assets/img/figures.jpg", alt: "Два прозрачных бокса с моей коллекцией маленьких арт-фигурок", cap: "Часть моей коллекции фигурок" },
-        { src: "assets/img/books.jpg", alt: "Мой стол с высокими стопками книг, в том числе романов Агаты Кристи, и множеством коллекционных фигурок", cap: "Книги и ещё больше фигурок на столе" },
-        { src: "assets/img/mirror.jpg", alt: "Мария в тёмно-зелёном топе и чёрной юбке делает селфи в зеркале", cap: "Я вне учёбы" }
+        { src: "assets/img/books.jpg", alt: "Мой стол с высокими стопками книг, в том числе романов Агаты Кристи, и множеством коллекционных фигурок", cap: "Книги и ещё больше фигурок на столе" }
       ]
     },
     extras: {
@@ -354,6 +373,10 @@ window.I18N = {
           "author": "Джек Лондон",
           "line": "Как упорство делает из моряка писателя — и какой ценой."
         },
+        {"title": "Великий Гэтсби", "author": "Фрэнсис Скотт Фицджеральд", "line": "Роскошные вечеринки и одна мечта, которую невозможно догнать."},
+        {"title": "Маленький принц", "author": "Антуан де Сент-Экзюпери", "line": "Короткая сказка, которую каждый раз читаешь по-новому."},
+        {"title": "Преступление и наказание", "author": "Фёдор Достоевский", "line": "Петербург, одна идея и цена, которую за неё платят."},
+        {"title": "Поющие в терновнике", "author": "Колин Маккалоу", "line": "Большая семейная история о любви, которой мешает долг."},
         {
           "title": "34 × Агата Кристи",
           "author": "Агата Кристи",
@@ -367,15 +390,18 @@ window.I18N = {
       "boxCount": "Открыто: {n} / {total}",
       "boxAll": "Вы увидели все факты — начинаем заново!",
       "facts": [
-        "Я прочитала 34 книги Агаты Кристи.",
-        "Играла за сборную КБТУ по волейболу.",
-        "Получила грамоту КБТУ за книжный марафон.",
-        "Мои пластинки играют на проигрывателе Dual.",
-        "У меня на виниле есть Linkin Park и Red Hot Chili Peppers.",
-        "Мои арт-фигурки живут в прозрачных боксах, чтобы не пылились.",
-        "Я рисую в цифре: четыре моих рисунка есть на этой странице.",
-        "Люблю одновременно ню-метал и Фрэнка Синатру.",
-        "Когда-нибудь хочу работать в IT в банке."
+        "Окончила обе школы с красным аттестатом.",
+        "Была на концерте группы «Кино».",
+        "У меня есть немецкая овчарка по имени Локи.",
+        "Прочитала 34 книги Агаты Кристи.",
+        "Сейчас в моей коллекции винила 23 альбома.",
+        "В волейболе играла центральным блокирующим.",
+        "Мой рост — 180 см.",
+        "Родилась в последний день лета.",
+        "Моя старшая сестра тоже училась в КБТУ.",
+        "Я очень эмоциональный и чувственный человек.",
+        "Мечтаю увидеть китов вживую.",
+        "В этом году я прослушала около 90 000 минут музыки."
       ]
     },
     projects: {
@@ -445,12 +471,19 @@ window.I18N = {
       audioError: "Бұл браузерде дыбыс қолдау көрсетілмейді, бірақ сайттың қалған бөлігі жұмыс істейді.",
       noscript: "Тілді ауыстыру және пластинканы қосу үшін JavaScript-ті қосыңыз."
     },
-    nav: { intro: "Басты бет", education: "Білім", subjects: "Пәндер", activities: "Хобби", projects: "Жобалар", plans: "Жоспарлар", contact: "Байланыс" },
+    nav: { about: "Мен туралы", education: "Білім", subjects: "Пәндер", activities: "Хобби", projects: "Жобалар", plans: "Жоспарлар", contact: "Байланыс" },
     moods: { lofi: "Оқуға арналған lo-fi", rock: "Рок", swing: "Свинг" },
     intro: {
       name: "Мария Бирюкова",
       lead: "ҚБТУ-дың «Есептеу техникасы және бағдарламалық қамтамасыз ету» мамандығының 3-курс студентімін. Таза кодты, қатты гитара үнін және винилдегі иненің шытырлаған дыбысын жақсы көремін.",
       text: "Пластинкалар бөлмеме қош келдіңіз! Пластинканы қосып, тректерді қарап шығыңыз және менімен танысыңыз: мен не оқимын, не жасаймын және не тыңдаймын."
+    },
+    about: {
+      title: "Мен туралы",
+      p1: "Менің атым Маша, мен Алматыдан келген 3-курс студентімін. Екі мектепті де үздік аттестатпен бітірдім. Әпкем менен бұрын ҚБТУ-да оқыды, сондықтан университетті түспей тұрып-ақ жақсы білетінмін.",
+      p2: "Мен өте эмоционалды әрі сезімтал адаммын, сондықтан музыка, кітаптар мен сурет мен үшін соншалықты маңызды болса керек. Тек осы жылы шамамен 90 000 минут музыка тыңдадым. Үйде мені Локи есімді неміс овчаркам күтіп отырады, ал ең үлкен арманым — бір күні киттерді өз көзіммен көру. Әзірге оларды салып жүрмін.",
+      alt: "Қою жасыл топ пен қара юбка киген Мария айнаға қарап селфи түсіріп тұр",
+      cap: "Оқудан тыс кезім"
     },
     education: {
       title: "Білім",
@@ -494,20 +527,19 @@ window.I18N = {
         "ҚБТУ кітап марафоны: студенттерге арналған оқу челленджі."
       ],
       shelfTitle: "Менің пластинка сөрем",
-      shelfHint: "Музыканың көңіл күйін өзгерту үшін пластинканы басыңыз.",
+      shelfHint: "Тінтуірді пластинканың үстіне апарыңыз — ол қабынан шығады.",
       shelf: [
-        { genre: "Ню-метал", bands: "Linkin Park · Limp Bizkit · Slipknot", mood: "rock" },
-        { genre: "Рок", bands: "Red Hot Chili Peppers · Muse · Rammstein", mood: "rock" },
-        { genre: "Пост-панк және орыс рогы", bands: "The Cure · Кино · Король и Шут", mood: "rock" },
-        { genre: "Классика", bands: "Фрэнк Синатра · Луи Армстронг", mood: "swing" },
-        { genre: "Оқу режимі", bands: "Түнгі ұзақ кодтауға арналған тыныш lo-fi", mood: "lofi" }
+        { genre: "Ню-метал", bands: "Linkin Park · Limp Bizkit · Slipknot" },
+        { genre: "Рок", bands: "Red Hot Chili Peppers · Muse · Rammstein" },
+        { genre: "Пост-панк және орыс рогы", bands: "The Cure · Кино · Король и Шут" },
+        { genre: "Классика", bands: "Фрэнк Синатра · Луи Армстронг" },
+        { genre: "Оқу режимі", bands: "Түнгі ұзақ кодтауға арналған тыныш lo-fi" }
       ],
       galleryTitle: "Менің бөлмемнен",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "Қара винил пластинка ойнап тұрған менің Dual ойнатқышым", cap: "Кештерімнің көбі осы ойнатқыштан басталады" },
         { src: "assets/img/figures.jpg", alt: "Кішкентай арт-фигуркалар коллекциям салынған екі мөлдір қорап", cap: "Фигуркалар коллекциямның бір бөлігі" },
-        { src: "assets/img/books.jpg", alt: "Агата Кристи романдары бар биік кітап үйінділері және көптеген коллекциялық фигуркалар тұрған үстелім", cap: "Үстелімдегі кітаптар мен фигуркалар" },
-        { src: "assets/img/mirror.jpg", alt: "Қою жасыл топ пен қара юбка киген Мария айнаға қарап селфи түсіріп тұр", cap: "Оқудан тыс кезім" }
+        { src: "assets/img/books.jpg", alt: "Агата Кристи романдары бар биік кітап үйінділері және көптеген коллекциялық фигуркалар тұрған үстелім", cap: "Үстелімдегі кітаптар мен фигуркалар" }
       ]
     },
     extras: {
@@ -558,6 +590,10 @@ window.I18N = {
           "author": "Джек Лондон",
           "line": "Табандылық матросты қалай жазушыға айналдырады және оның бағасы қандай."
         },
+        {"title": "Ұлы Гэтсби", "author": "Фрэнсис Скотт Фицджеральд", "line": "Сән-салтанатты кештер және ешқашан қуып жете алмайтын бір арман."},
+        {"title": "Кішкентай ханзада", "author": "Антуан де Сент-Экзюпери", "line": "Әр оқыған сайын жаңаша ашылатын қысқа ертегі."},
+        {"title": "Қылмыс пен жаза", "author": "Фёдор Достоевский", "line": "Петербор, бір идея және оның бағасы."},
+        {"title": "Тікенекте сайраған құстар", "author": "Колин Маккалоу", "line": "Махаббат пен парыз арасындағы үлкен отбасылық хикая."},
         {
           "title": "34 × Агата Кристи",
           "author": "Агата Кристи",
@@ -571,15 +607,18 @@ window.I18N = {
       "boxCount": "Ашылды: {n} / {total}",
       "boxAll": "Барлық деректі көрдіңіз — қайтадан бастаймыз!",
       "facts": [
+        "Екі мектепті де үздік аттестатпен бітірдім.",
+        "«Кино» тобының концертінде болдым.",
+        "Локи есімді неміс овчаркам бар.",
         "Агата Кристидің 34 кітабын оқыдым.",
-        "ҚБТУ волейбол құрамасында ойнадым.",
-        "Кітап марафоны үшін ҚБТУ-дан мақтау қағазын алдым.",
-        "Пластинкаларым Dual ойнатқышында ойнайды.",
-        "Менде Linkin Park пен Red Hot Chili Peppers винилдері бар.",
-        "Арт-фигуркаларым шаң баспасын деп мөлдір қораптарда тұрады.",
-        "Цифрлық сурет саламын: төрт суретім осы бетте.",
-        "Ню-металды да, Фрэнк Синатраны да бірдей жақсы көремін.",
-        "Бір күні банкте IT саласында жұмыс істегім келеді."
+        "Қазір винил коллекциямда 23 альбом бар.",
+        "Волейболда орталық блоктаушы болып ойнадым.",
+        "Бойым — 180 см.",
+        "Жаздың соңғы күні дүниеге келдім.",
+        "Әпкем де ҚБТУ-да оқыған.",
+        "Мен өте эмоционалды және сезімтал адаммын.",
+        "Киттерді өз көзіммен көруді армандаймын.",
+        "Осы жылы шамамен 90 000 минут музыка тыңдадым."
       ]
     },
     projects: {

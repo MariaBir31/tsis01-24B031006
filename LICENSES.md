@@ -3,7 +3,7 @@
 | Item | Source | Owner | License |
 |---|---|---|---|
 | Website code (HTML, CSS, JS) | Written for this project with AI assistance (Claude) | Mariya Biryukova | All rights reserved (course work) |
-| Photos `src/assets/img/*.jpg` | Taken by me | Mariya Biryukova | All rights reserved; album cover cropped out and record label blurred in `turntable.jpg` |
+| Photos `src/assets/img/*.jpg` | Taken by me | Mariya Biryukova | All rights reserved; album cover cropped out of `turntable.jpg` |
 | Drawings `src/assets/img/art-*.jpg` | Drawn by me | Mariya Biryukova | All rights reserved |
 | `favicon.svg`, vinyl/turntable graphics, book spines, blind box, pendant lamp, vinyl label, record-shelf covers, snowfall | Drawn in SVG/CSS/canvas for this project | Mariya Biryukova | All rights reserved |
 | Music | Generated live by `player.js` (Web Audio API), original chord loops | Mariya Biryukova | All rights reserved |

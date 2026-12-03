@@ -8,7 +8,7 @@ FR-06,FR,,Projects section shows projects and skills with links only when safe,h
 FR-07,FR,,Plans section shows future study and career plans,medium,1
 FR-08,FR,,Contact section gives a GitHub link and a validated contact form that opens the visitor's mail app,high,2
 FR-09,FR,,Turntable player plays an original Web Audio melody with play/pause mood and volume controls,medium,1
-FR-10,FR,,Clicking a record on the shelf changes the music mood,low,1
+FR-10,FR,,Record shelf: hovering a record slides it out of its sleeve (changed 2026-12-04: no longer changes the music),low,1
 FR-11,FR,,Chosen language is remembered (URL parameter and localStorage),medium,1
 FR-12,FR,,A friendly 404 page in three languages links back to the home page,low,2
 FR-13,FR,,Optional winter snowfall animation with an on/off button; remembered; off by default for reduced motion; never blocks clicks,low,2
@@ -30,7 +30,7 @@ US-03,US,NFR-01,As a mobile visitor I want the site to fit my phone screen,high,
 AC-04,AC,US-03,"Given a 375 px wide screen, When I open the site and press the menu button, Then there is no horizontal scrolling and the navigation opens",high,1
 US-04,US,FR-09,As a music lover I want to play the record on the turntable,medium,1
 AC-05,AC,US-04,"Given the home page, When I press Play, Then the vinyl spins the tonearm moves music starts and the status says Now playing",medium,1
-AC-06,AC,US-04,"Given the record shelf, When I click a record, Then the player switches to that mood",low,1
+AC-06,AC,FR-10,"Given the record shelf, When I hover over a record, Then the disc slides out of the sleeve and the music does not change",low,1
 US-05,US,FR-06,As a recruiter I want to see projects and contact Mariya,high,2
 AC-07,AC,US-05,"Given the Projects section, When I click a project link, Then the GitHub page opens in a new tab over HTTPS",high,1
 AC-08,AC,US-05,"Given the contact form, When I submit an empty or invalid e-mail, Then an error appears in the current language; When all fields are valid, Then my mail app opens",high,2
@@ -48,5 +48,7 @@ AC-14,AC,FR-15,"Given the drawings gallery, When I click a drawing, Then it open
 AC-15,AC,FR-16,"Given the book shelf, When I click a book, Then it moves up and its title author and line appear",low,2
 AC-16,AC,FR-17,"Given the blind box, When I click it twice, Then two different facts appear and the counter shows how many were opened",low,2
 AC-17,AC,FR-18,"Given the lamp is on, When I click the lamp, Then the site switches to dim mode and stays dim after reload; clicking again turns it back",low,2
+FR-19,FR,,About me section with my photo and a short personal text in three languages; reachable from the navigation,high,2
+AC-18,AC,FR-19,"Given any language, When I click About me in the navigation, Then the About me section with photo caption and text in that language is shown",high,2
 AC-13,AC,FR-13,"Given snow is on, When I press the snow button, Then snow stops, and after reload it stays off; Given reduced motion is set, Then snow is off by default",low,2
 AC-12,AC,US-07,"Given the http:// address, When I open it, Then I am redirected to https://",high,2

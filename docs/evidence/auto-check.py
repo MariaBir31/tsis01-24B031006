@@ -82,7 +82,8 @@ with sync_playwright() as p:
     m=b.new_page(viewport={'width':375,'height':812}, device_scale_factor=2, is_mobile=True, has_touch=True)
     m.goto(url+'?lang=kk'); m.wait_for_timeout(800)
     sw=m.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
-    rec('mobile-375', sw[0]<=sw[1], f'scrollWidth={sw[0]} innerWidth={sw[1]}')
+    wide=m.evaluate("[...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>376 && !e.closest('.books') && !e.closest('.lamp')).length")  # .lamp glow is clipped by .hero overflow:hidden
+    rec('mobile-375', sw[0]<=375 and sw[1]==375 and wide==0, f'scrollWidth={sw[0]} layout innerWidth={sw[1]} elements wider than screen={wide}')
     m.screenshot(path=out+'/mobile-kk-hero.png')
     m.click('[data-testid=menu]'); m.wait_for_timeout(300)
     vis=m.is_visible('.nav a[href="#plans"]'); m.screenshot(path=out+'/mobile-menu.png')

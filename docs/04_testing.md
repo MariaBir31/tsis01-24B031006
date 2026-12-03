@@ -42,6 +42,11 @@ Planned after deployment: same script against the public URL, Lighthouse accessi
 | D-07 | Automated alt/images check | Empty `<img src="" alt="">` inside the lightbox dialog | Image element created only when a picture is opened | T-29 PASS |
 | D-08 | Screenshot review (T-33) | Two drawings were exported under each other's names, so captions did not match pictures | Re-exported from the correct source files | T-33 retest PASS |
 
+### Run 4 — 2026-12-04 (About me, 9 books, 12 facts, static record shelf)
+21 of 21 checks PASS after fixing D-09 (`evidence/auto-results-2026-12-04b.json`).
+
+| D-09 | Mobile anchor test (T-06) failed after adding 9 books | On phones the book shelf made its grid column 509 px wide, so the whole page was zoomed out; the old check only read `scrollWidth`, which `overflow-x: clip` hid | `minmax(0, …)` grid columns + `min-width: 0`; check now also verifies `window.innerWidth` = 375 and lists wider elements | T-35 PASS |
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 

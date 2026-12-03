@@ -11,7 +11,7 @@ T-09,,structure,Check data-section markers,"intro education subjects activities 
 T-10,,structure,Check meta charset viewport and title,All present; title meaningful,Present,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
 T-11,AC-10,security,Search page for http:// assets,No insecure assets,None,PASS,2026-12-01,docs/evidence/auto-results-2026-12-01.json,
 T-12,,visual,Full-page screenshot of desktop,All sections visible,Sections below the fold were empty,FAIL,2026-12-01,docs/evidence/desktop-en-hero.png,"D-02: reveal animation hid content; replaced with CSS scroll-driven animation (fill forwards); retested PASS"
-T-13,AC-06,player,Click a record on the shelf,Mood changes and music plays,,,,,
+T-13,AC-06,shelf,Hover over a record on the shelf,Disc slides out; no music change,Disc slides out; records are not buttons any more,PASS,2026-12-04,docs/evidence/auto-results-2026-12-04b.json,requirement changed by Mariya: click no longer changes music
 T-14,AC-07,links,Click Landing Studio and My GitHub links on deployed site,GitHub opens over HTTPS in new tab,,,,,
 T-15,AC-08,form,Submit empty form then invalid e-mail then valid data,Errors in current language; mail app opens,,,,,blocked until a public e-mail is chosen
 T-16,AC-09,accessibility,Keyboard-only walk-through with Tab,Skip link first; all controls reachable; focus visible,,,,,
@@ -30,5 +30,7 @@ T-30,AC-15,books,Click the first book,Book moves up; note shows title author and
 T-31,AC-16,blind-box,Click the box twice,Two different facts; counter 1/9 then 2/9,Two different facts; Открыто: 1 / 9,PASS,2026-12-04,docs/evidence/auto-results-2026-12-04.json,
 T-32,AC-17,lamp,Click lamp; reload; click again,Dim mode on; kept after reload; off again,off=True persisted=True back on=True,PASS,2026-12-04,docs/evidence/desktop-dim-2026-12-04.png,
 T-33,AC-14,visual,Compare drawings with their captions on screenshot,Every caption matches its picture,Santa caption showed another drawing; witch cat caption showed Santa,FAIL,2026-12-04,docs/evidence/drawings-2026-12-04.png,"D-08: two source files were mapped to the wrong names; re-exported and retested PASS"
+T-34,AC-18,content,Open About me in KK RU EN,Photo caption and text shown in each language,Shown; 161+ keys equal in all languages,PASS,2026-12-04,docs/evidence/about-2026-12-04.png,
+T-35,AC-04,responsive,Mobile 375 px: layout width and elements wider than the screen,innerWidth 375; no element wider than the screen,Before fix: layout width 509 px (book shelf widened the grid column); after fix 375 and 0 elements,PASS,2026-12-04,docs/evidence/auto-results-2026-12-04b.json,"D-09: .duo grid columns minmax(0,1fr) and min-width:0; test now also checks window.innerWidth"
 T-28,AC-05,manual,Mariya presses Play on her own phone and laptop after fix D-05,Music is heard,,,,,
 T-25,AC-09,accessibility,Check snow canvas pointer-events,Snow never blocks clicks,pointer-events=none,PASS,2026-12-03,docs/evidence/auto-results-2026-12-03.json,
