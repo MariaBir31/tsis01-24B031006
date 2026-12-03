@@ -267,7 +267,7 @@ a:hover { color: #fff; }
   position: relative; width: 100%; border: 0; background: none; cursor: default; text-align: left;
   display: grid; grid-template-rows: auto auto auto; gap: .15rem; padding: 0; color: inherit; font: inherit;
 }
-.record__sleeve, .record__disc { grid-row: 1; grid-column: 1; width: 70%; aspect-ratio: 1; }
+.record__sleeve, .record__disc { grid-row: 1; grid-column: 1; width: 60%; aspect-ratio: 1; }
 .record__sleeve {
   position: relative; z-index: 2; border-radius: 6px; overflow: hidden;
   box-shadow: 0 10px 20px -8px rgba(40, 12, 8, .6), inset 0 0 0 1px rgba(255, 235, 200, .12);
@@ -308,7 +308,7 @@ a:hover { color: #fff; }
     linear-gradient(180deg, #2c2030, #4a2a1f);
 }
 .record__disc {
-  z-index: 1; border-radius: 50%; justify-self: start; margin-left: 22%;
+  z-index: 1; border-radius: 50%; justify-self: start; margin-left: 17%;
   --label: var(--wine);
   background: radial-gradient(circle, #d8d8d8 0 2%, var(--label) 2.5% 16%, #111 17% 19%, transparent 20%), repeating-radial-gradient(circle, #141414 0 1.5px, #262626 1.5px 3px);
   transition: translate 1s cubic-bezier(.22, .8, .3, 1);
@@ -317,7 +317,7 @@ a:hover { color: #fff; }
 .disc--postpunk { --label: #d9c2a0; }
 .disc--classics { --label: var(--gold); }
 .disc--study { --label: #4a3a52; }
-.record__btn:hover .record__disc { translate: 32% 0; animation: spin 3s linear infinite; }
+.record__btn:hover .record__disc { translate: 36% 0; animation: spin 3s linear infinite; }
 .record__genre { margin-top: .8rem; font-family: var(--serif); font-size: 1.3rem; font-weight: 700; line-height: 1.1; }
 .record__bands { font-size: .82rem; color: var(--ink-soft); }
 

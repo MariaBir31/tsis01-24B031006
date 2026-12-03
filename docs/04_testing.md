@@ -50,6 +50,9 @@ Planned after deployment: same script against the public URL, Lighthouse accessi
 ### Run 5 — 2026-12-04 (final content edits by Mariya)
 New extracurricular list, motto under Plans, long dashes replaced with short ones in all site texts (27 in i18n.js, 4 in HTML/JS), record slides out further on hover. 21 of 21 checks PASS; visual check of shelf hover, plans and activities on screenshots.
 
+### Run 6 - 2026-12-04 (record hover inside column, full proofreading)
+Record disc measured at the end of the hover animation at 1280 px and 375 px: it stays inside its own column (T-36). Proofreading of every string in three languages: 19 corrections (T-37). 21 of 21 automated checks PASS.
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 
