@@ -7,6 +7,8 @@ window.SITE_CONFIG = {
   // Leave empty to hide the form; GitHub link stays visible.
   contactEmail: "",
   github: "https://github.com/MariaBir31",
+  // Public Instagram profile (leave empty to hide the button)
+  instagram: "",
   landingRepo: "https://github.com/MariaBir31/Landing-studio",
   siteRepo: "https://github.com/MariaBir31/tsis01-24B031006"
 };
@@ -219,6 +221,7 @@ window.I18N = {
       title: "Contact",
       text: "The best way to reach me is through GitHub. I do not publish my phone number or address.",
       github: "My GitHub",
+      instagram: "Instagram",
       formTitle: "Write me a message",
       name: "Your name",
       email: "Your e-mail",
@@ -444,6 +447,7 @@ window.I18N = {
       title: "Контакты",
       text: "Удобнее всего связаться со мной через GitHub. Номер телефона и адрес я не публикую.",
       github: "Мой GitHub",
+      instagram: "Instagram",
       formTitle: "Написать мне",
       name: "Ваше имя",
       email: "Ваш e-mail",
@@ -669,6 +673,7 @@ window.I18N = {
       title: "Байланыс",
       text: "Менімен байланысудың ең ыңғайлы жолы - GitHub. Телефон нөмірім мен мекенжайымды жарияламаймын.",
       github: "GitHub профилім",
+      instagram: "Instagram",
       formTitle: "Маған хат жазу",
       name: "Атыңыз",
       email: "Электрондық поштаңыз",

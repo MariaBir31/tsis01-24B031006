@@ -397,6 +397,8 @@
     });
     var gh = document.getElementById("github-link");
     if (gh) gh.href = cfg.github;
+    var ig = document.getElementById("instagram-link");
+    if (ig && cfg.instagram) { ig.href = cfg.instagram; ig.hidden = false; }
     setupMenu();
     setupForm();
     setupLightbox();
