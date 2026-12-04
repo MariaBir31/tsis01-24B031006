@@ -44,4 +44,4 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 - **Account security:** GitHub and InfinityFree accounts use strong unique passwords and 2FA where available; no passwords, FTP data or tokens are in the repository or in the commit history.
 
 ## Contact method
-GitHub profile link (https://github.com/MariaBir31), my Instagram (https://www.instagram.com/millness_s/) . No e-mail address, phone number or home address is shown. A validated form that would open the visitor's own e-mail app (`mailto:`) exists in the code but stays hidden, because Mariya decided not to publish an e-mail (2026-12-05).
+GitHub profile link (https://github.com/MariaBir31) and my Instagram (https://www.instagram.com/millness_s/). No e-mail address, phone number or home address is shown. A validated form that would open the visitor's own e-mail app (`mailto:`) exists in the code but stays hidden, because Mariya decided not to publish an e-mail (2026-12-05).
