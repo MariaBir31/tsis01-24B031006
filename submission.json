@@ -2,7 +2,7 @@
     "student_id": "24B031006",
     "full_name": "Mariya Biryukova",
     "group": "Tue, 13 - 16",
-    "site_url": "https://",
+    "site_url": "https://masha-records.free.nf",
     "repo_url": "https://github.com/MariaBir31/tsis01-24B031006",
     "release_tag": "v1.0",
     "vibe_platform": "Claude (claude.ai)",
@@ -13,5 +13,9 @@
         "en"
     ],
     "has_auth": false,
-    "known_limitations": []
+    "known_limitations": [
+        "Contact form is hidden because no public e-mail was chosen; contact is via GitHub and Instagram links",
+        "Free InfinityFree hosting can have short outages outside the student's control",
+        "Music is generated in the browser (Web Audio API); no real songs are played for copyright reasons"
+    ]
 }

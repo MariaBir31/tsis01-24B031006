@@ -3,20 +3,20 @@
 Traceability and results: [`tests.csv`](tests.csv) — every acceptance criterion (AC-01…AC-12) is mapped to at least one test.
 
 ## Traceability summary
-| AC | Tests | Status (2026-12-01) |
+| AC | Tests | Status (2026-12-05) |
 |---|---|---|
 | AC-01 | T-06 | PASS (local) |
-| AC-02 | T-01, T-02, T-19 | PASS local; T-19 after deployment |
+| AC-02 | T-01, T-02, T-19 | PASS (local and deployed) |
 | AC-03 | T-03 | PASS |
-| AC-04 | T-04, T-05, T-20 | PASS local; T-20 manual pending |
+| AC-04 | T-04, T-05, T-20, T-53, T-55 | PASS (manual test done, phone defects D-13, D-16, D-17 fixed) |
 | AC-05 | T-07 | PASS (after fix D-01) |
 | AC-06 | T-13 | pending |
 | AC-07 | T-14 | pending (deployed) |
 | AC-08 | T-15 | blocked: public e-mail not chosen |
 | AC-09 | T-08, T-16 | T-08 PASS; T-16 pending |
 | AC-10 | T-11 | PASS |
-| AC-11 | T-17 | pending (deployed) |
-| AC-12 | T-18 | pending (deployed) |
+| AC-11 | T-17 | PASS (deployed, desktop and phone) |
+| AC-12 | T-18, T-56 | PASS (deployed) |
 
 ## Automated checks
 Script: [`evidence/auto-check.py`](evidence/auto-check.py) (Python + Playwright, Chromium). It opens the page at 1440×900 and 375×812, switches all languages, checks `html lang`, `data-section` markers, alt text, meta tags, insecure assets, the player, language persistence, horizontal scrolling and the mobile menu. Run 2026-12-01 on local files: 13 of 14 checks PASS. The only failure was the Google Fonts request, because the test sandbox has no internet access; the fonts have system fallbacks. Results: `evidence/auto-results-2026-12-01.json`.
@@ -68,13 +68,36 @@ Note: Safari's engine (WebKit) could not be installed in the sandbox, so real iP
 ### Run 9 - 2026-12-04 (final local release candidate)
 Blind box reduced to 8 facts at Mariya's request; room gallery order changed (dark turntable photo in the middle). 21/21 automated checks PASS, axe-core 0 violations on three page states (`evidence/axe-2026-12-04-final.json`), 229 i18n keys identical in KK/RU/EN (T-50, T-51). Remaining tests need the deployed site or another person: T-14, T-15 (form hidden, no e-mail), T-16-T-22, T-28.
 
+### Run 10 - 2026-12-04/05 (deployed site, real phones)
+The site was uploaded to InfinityFree and tested on real devices: Mac Safari, iPhone Safari, iPhone Telegram in-app browser, Android Chrome (another student), a laptop (K.). Defects found on the deployed site:
+
+| ID | Found by | Defect | Correction | Verified |
+|---|---|---|---|---|
+| D-13 | Mariya, iPhone | In the one-column layout (phones, tablets) the hanging lamp covered the "Read my tracks" button. Local tests only checked horizontal scrolling, not overlap | `.deck { margin-top: 5rem }` below 980 px; new overlap measurement | T-53 PASS |
+| D-14 | Mariya, iPhone | iOS drew the play symbol ▶ (U+25B6) as a blue emoji square | First tried the text variation selector U+FE0E | not enough, see D-15 |
+| D-15 | Mariya, iPhone | After uploading the fixes the phone still showed the old style and the emoji: the in-app browser kept cached CSS/JS, and U+FE0E was ignored | Asset links get a version (`style.css?v=4` etc.); icon changed to ► U+25BA, which iOS never shows as emoji; rule added to AGENTS.md | T-54 PASS |
+| D-16 | Students on iPhone and Android | Book titles slipped off the spines, the first book was cut off by the sideways-scrolling shelf | Below 760 px the books wrap onto two shelves (no sideways scroll), smaller spine font, text clipped inside the spine | T-55 PASS |
+| D-17 | Mariya (request after D-16) | Titles and authors crossed the gold bands on the spines: bands were at 8 %/92 % of the height while the text padding was fixed | Bands at a fixed 12-15 px from each end, 20 px text padding, slightly taller spines; check script loads the real Cormorant Garamond font | T-55 PASS |
+
+Lesson: emulation in Chromium did not show D-13 to D-16; only real phones did. The measuring scripts written for D-13 and D-16/17 are kept so the problems cannot come back unnoticed.
+
 ## Manual user testing (with another person)
-_To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
+**Tester 1:** K., friend, student (first initial only, privacy). **Device:** laptop. **Date:** 2026-12-04. **Site:** deployed https://masha-records.free.nf.
+Mariya sent the link with five tasks/questions (switch KK/RU/EN; is it clear how to start the music, is there sound; do the menu and section links work; is anything broken or unclear; what do you like / would change). K.'s answers (translated from Russian):
+1. Yes, the language switch works.
+2. Everything is clear, the sound is great.
+3. The menu works.
+4. Everything works.
+5. Likes the background music, the design, the easy interface and the interactive parts.
+
+**Testers 2-3:** other students who opened the link on an iPhone and on an Android phone (names not recorded). They reported that the book titles "slipped" on the spines. This became D-16 (and D-17 for the gold bands); both were fixed and re-checked (T-55).
+
+What was hard: nothing for the laptop tester; on phones only the book shelf. The screenshot of K.'s Telegram answer is not committed because it shows her name and profile photo (public repository); the answer is copied above.
 
 ## Security and dependability review
 | Topic | Status |
 |---|---|
-| HTTPS | `.htaccess` redirects HTTP → HTTPS; all assets and links use https:// (T-11 PASS); deployed check T-18 pending |
+| HTTPS | Free subdomain is covered by InfinityFree's system-wide certificate; `.htaccess` redirects HTTP → HTTPS (T-18 PASS on the deployed site); all assets and links use https:// (T-11 PASS) |
 | Input validation | Form checks required fields, e-mail format, length 10–1000; maxlength in HTML; values only go into an encoded mailto link |
 | XSS | All dynamic text uses `textContent`; no `innerHTML`, no `eval` |
 | Secret handling | No API keys, passwords or FTP data in the repo; `.gitignore` not needed because no secrets exist locally |

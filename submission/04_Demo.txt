@@ -1,4 +1,7 @@
-URL: https://
+URL: https://masha-records.free.nf
 Commit: v1.0
 Test credentials: not required
 Known limitations:
+- Contact form is hidden because no public e-mail was chosen; contact is via GitHub and Instagram links.
+- Free InfinityFree hosting can have short outages outside the student's control.
+- Music is generated in the browser (Web Audio API); no real songs are played for copyright reasons.
