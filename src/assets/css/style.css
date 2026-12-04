@@ -107,7 +107,6 @@ a:hover { color: #fff; }
     linear-gradient(160deg, #8a3a32 0%, #6a2a2b 45%, #4c1e21 100%);
   overflow: hidden;
 }
-.kicker { font: 600 .8rem var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-2); }
 .hero h1 { font-size: clamp(3rem, 8vw, 5.6rem); margin: .15em 0 .3em; text-shadow: 0 4px 30px rgba(0, 0, 0, .25); }
 .hero__lead { font-size: 1.2rem; color: #fff6e9; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
