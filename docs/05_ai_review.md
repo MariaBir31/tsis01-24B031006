@@ -28,3 +28,10 @@
 - **Accessibility (axe-core 4, WCAG 2.1 AA):** 0 violations on desktop EN (47 rules passed), mobile KK (48 passed), dim mode RU (47 passed) - `evidence/axe-2026-12-04.json`, script `evidence/axe-check.py`.
 - **Reduced motion:** snow off by default, CSS animations disabled, blind-box shake skipped.
 - **Requirements:** every FR/NFR checked against the code; all ACs have tests (`tests.csv`); remaining gaps at review time were deployment-dependent (T-14, T-16–T-22) and R-07; T-17–T-21 were done after deployment (`04_testing.md`, run 10).
+
+## Overall evaluation of AI use
+- **Tool:** Claude (claude.ai, agent workspace), model Claude Opus 5.5, used for planning, code, tests, documentation and deployment help; 22 exchanges are kept in `ai/` with the exact prompt and the complete response. `03_AI_Evidence.pdf` prints 10 of them in full (all six stages) and lists the other 12.
+- **What worked well:** fast first version from a detailed context (brief, template, my answers and photos); the AI ran its own checks (Playwright, axe-core, Lighthouse, measuring scripts) and kept requirements, tests and documents in sync.
+- **What I had to catch myself:** the wrong target of "Read my tracks" (D-10), hints that never came back (D-12), quiet sound on my iPhone (D-05), and all problems that only real phones showed (D-13 to D-17). The AI also guessed wrong about the FTP error; the fix came from the teacher's article.
+- **What I rejected or changed:** HSTS and keyboard stops on decorative records (R-05, R-06), the CSP suggestion was corrected (R-04); I refused real album covers, song files, book quotes and fan art because of copyright, and removed my photo from the vinyl label.
+- **Rules I followed:** no secrets or private data in prompts that end up in the repository; screenshots with other people's names are not committed; every important AI claim was checked by a test or on my devices.

@@ -66,7 +66,7 @@ Asked to keep the sliding record inside its own column, confirmed that real song
 - The first overflow measurement was wrong because of the rotating disc; the AI noticed and re-measured without rotation.
 
 ## Changes made
-- (to fill: playlist link if I add one; decision about sharing the chat link)
+- No playlist link was added. The full chat is not published because it contains my personal photos and account details; the exact prompts and complete responses that matter are in these exchange files.
 
 ## Verification sources
 - Lesson_14 TSIS_01 brief (Submission details: vibe coding platform, definition of done) and TSIS_01_Submission_Guide (final checklist)

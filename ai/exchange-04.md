@@ -68,7 +68,7 @@ Asked to check the grammar of the Kazakh, Russian and English texts and to find 
 - The AI's own Kazakh translation from exchange 2 contained real mistakes (e.g. "жауын" = rain); this confirms that AI translations must be reviewed by a person.
 
 ## Changes made
-- (to fill after my listening test on my devices and the Kazakh review by a native speaker)
+- Listening test after deployment: on my iPhone the music plays even with the silent switch on, and the spectrum drops to zero on pause (T-28, 2026-12-05); my friend K. said the sound is great on her laptop (T-20). A review of the Kazakh text by a native speaker was not done.
 
 ## Verification sources
 - docs/evidence/audio-level-check.py and measured levels in tests.csv (T-26)

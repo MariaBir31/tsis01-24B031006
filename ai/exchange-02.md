@@ -82,7 +82,7 @@ git push -u origin main
 - "Tuesday 13-16" was interpreted correctly as lesson time, not a group name.
 
 ## Changes made
-- (to fill after my review of the texts and Kazakh translation)
+- I reviewed the generated texts and changed them in later exchanges (03-11): my name "Мария" in About me, removed sentences, new extracurricular list, facts and books. The grammar of all three languages was checked with the AI (exchange 04, 09). The Kazakh version was not reviewed by a native speaker (known gap, see reflection).
 
 ## Verification sources
 - Screenshots in docs/evidence/ (desktop, mobile, playing state)

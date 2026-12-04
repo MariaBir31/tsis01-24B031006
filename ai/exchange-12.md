@@ -54,7 +54,7 @@ Asked to add an Instagram link, to check the updated TSIS conditions (new PDF fr
 - The "updated" PDF was identical to the old one.
 
 ## Changes made
-- (to fill: Instagram URL; results of my phone/iPad tests)
+- Instagram link added in exchange 13. Phone tests were done on the deployed site on 2026-12-04/05 (iPhone, Android, laptop): they found defects D-13 to D-17, all fixed (`docs/04_testing.md`, run 10). No iPad test on the deployed site.
 
 ## Verification sources
 - PDF text diff and page-by-page image comparison; device emulation results in tests.csv (T-43)

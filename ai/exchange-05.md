@@ -81,7 +81,7 @@ I asked "что ещё прикольного можно добавить?" and 
 - Blind-box facts were composed by the AI from my earlier answers; I must confirm them.
 
 ## Changes made
-- (to fill: my choice of book lines and confirmed facts)
+- I kept the book lines written by the AI after reading them (I had asked it to write them for me), added four more books, and changed the facts list in exchanges 06, 08 and 19 (final list: 8 facts).
 
 ## Verification sources
 - docs/evidence/auto-results-2026-12-04.json, books-box-2026-12-04.png, drawings-2026-12-04.png, desktop-dim-2026-12-04.png, lightbox-2026-12-04.png

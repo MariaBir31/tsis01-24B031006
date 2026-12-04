@@ -69,7 +69,7 @@ Asked whether the site has too little personal text, to make the record shelf ho
 - The Kazakh title of "The Thorn Birds" is uncertain and must be checked.
 
 ## Changes made
-- (to fill after I edit the About text)
+- I edited the About text later (exchange 11): my name written as "Мария", the sentence about painting whales removed.
 
 ## Verification sources
 - docs/evidence/auto-results-2026-12-04b.json, about-2026-12-04.png, books-box-2026-12-04b.png

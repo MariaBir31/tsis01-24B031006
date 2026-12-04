@@ -42,7 +42,7 @@ Make the hints less noticeable (smaller or a text note), make the record clickab
 - Trade-off on phones: swiping on the record turns it instead of scrolling (DD-17).
 
 ## Changes made
-- (to fill after I try scratching on my own phone and laptop)
+- On my iPhone the gold button (play/pause) works with sound (T-28). Scratching on the phone was not recorded as a separate test (it was checked only in the automated browser tests).
 
 ## Verification sources
 - Browser test of all controls; scratch level measurements; docs/evidence/axe-2026-12-04b.json; screenshots
