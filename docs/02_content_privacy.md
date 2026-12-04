@@ -29,10 +29,11 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | GitHub profile | Public | Contact method |
 | Instagram profile `millness_s` | Public | Added 2026-12-04 at my request; I checked that the profile shows nothing I would not show on a university site |
 | Student ID | Public only in repository name and submission (required by course) | Not shown on the site |
-| E-mail | Not decided yet | Form stays hidden until I choose a public e-mail |
+| E-mail | Omitted (decided 2026-12-05) | Not published; contact through GitHub and Instagram; the form stays hidden |
 | Personal facts I chose to share (2026-12-04; blind box reduced to 8 facts on 2026-12-04, honours, Loki, sister and whales stay only in the About me text): height 180 cm, born on the last day of summer (day only, no year), German shepherd Loki, older sister studied at KBTU (no name), honours from both schools, Kino concert, 23 vinyl albums, ~90 000 minutes of music this year | Public | Given by me for the About me section and blind box; birth year is not published |
 | Phone number, home address, full date of birth, grades, documents | Omitted | Never published |
 | Photos of other people (friends in a framed collage) | Omitted | Cropped out; no permission needed because they are not shown |
+| Testers (friend K., other students) | Private | Only an initial and "student" in the test report; their Telegram screenshot (name, profile photo) is not committed |
 | Photo EXIF metadata (GPS, device) | Omitted | Images re-saved without metadata |
 
 ## Privacy and ethical risk assessment
@@ -43,4 +44,4 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 - **Account security:** GitHub and InfinityFree accounts use strong unique passwords and 2FA where available; no passwords, FTP data or tokens are in the repository or in the commit history.
 
 ## Contact method
-GitHub profile link (https://github.com/MariaBir31), my Instagram (https://www.instagram.com/millness_s/) plus an optional form that does not store data: it validates input and opens the visitor's own e-mail app (`mailto:`). No phone number or address is shown.
+GitHub profile link (https://github.com/MariaBir31), my Instagram (https://www.instagram.com/millness_s/) . No e-mail address, phone number or home address is shown. A validated form that would open the visitor's own e-mail app (`mailto:`) exists in the code but stays hidden, because Mariya decided not to publish an e-mail (2026-12-05).
