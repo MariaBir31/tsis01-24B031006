@@ -1,4 +1,11 @@
-Repository: https://github.com/MariaBir31/tsis01-24B031006
-Release tag: v1.0
-Vibe coding platform: Claude (claude.ai), model Claude Opus 5.5
-Vibe coding session: (shared conversation link added before submission)
+Repository (complete source, README, AGENTS.md, diagram sources, LICENSES.md):
+https://github.com/MariaBir31/tsis01-24B031006
+Release tag: v1.0 (full commit SHA in the submission form)
+
+Vibe coding platform: Claude (claude.ai, agent workspace), model Claude Opus 5.5
+Vibe coding project: the full chat is not published because it contains my personal photos and account details.
+The exact prompts and complete responses of 22 exchanges are in the repository:
+https://github.com/MariaBir31/tsis01-24B031006/tree/v1.0/ai
+(10 of them are printed in full in 03_AI_Evidence.pdf)
+
+Website: https://masha-records.free.nf
