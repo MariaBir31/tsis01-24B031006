@@ -47,7 +47,7 @@ One-page static website (HTML, CSS, vanilla JavaScript) with sections: intro, ed
 | 2 | Responsive layout + accessibility basics | NFR-01, NFR-02, US-03, US-06 | 1 |
 | 3 | Turntable player + record shelf | FR-09, FR-10, US-04 | 1 |
 | 4 | Privacy review of photos and text | NFR-03, US-07 | 1 |
-| 5 | Contact form with validation | FR-08, US-05 | 2 |
+| 5 | Contact links (form ready but hidden, see change below) | FR-08, US-05 | 2 |
 | 6 | Deployment on InfinityFree, HTTPS, 404 | FR-12, NFR-04, US-08 | 2 |
 | 7 | Testing with another person, AI review, fixes | NFR-08, all AC | 2 |
 | 8 | Report, AI evidence, presentation | — | 2 |
@@ -55,4 +55,9 @@ One-page static website (HTML, CSS, vanilla JavaScript) with sections: intro, ed
 **Iteration 1 (1–2 Dec 2026):** requirements, design, first vibe-coded version, automated local checks.
 **Iteration 2 (3–6 Dec 2026):** deployment, manual testing, agentic review, corrections, launch evidence.
 
-What changed after each checkpoint is recorded in [08_checkpoints.md](08_checkpoints.md).
+**Changes during iteration 2:**
+- 2026-12-04: FR-10 changed by Mariya - records on the shelf only slide out on hover and no longer change the music.
+- 2026-12-05: FR-08 / AC-08 changed - Mariya decided not to publish an e-mail address. Contact is through GitHub and Instagram; the validated form stays in the code, hidden until an e-mail is chosen (review item R-07).
+- 2026-12-04/05: defects from real phones (D-13 to D-17) added to the backlog and fixed.
+
+What changed after contact with the teacher is recorded in [08_checkpoints.md](08_checkpoints.md).

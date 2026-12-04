@@ -5,23 +5,31 @@ Traceability and results: [`tests.csv`](tests.csv) — every acceptance criterio
 ## Traceability summary
 | AC | Tests | Status (2026-12-05) |
 |---|---|---|
-| AC-01 | T-06 | PASS (local) |
-| AC-02 | T-01, T-02, T-19 | PASS (local and deployed) |
+| AC-01 | T-06, T-42 | PASS |
+| AC-02 | T-01, T-02, T-19, T-27, T-37, T-51 | PASS |
 | AC-03 | T-03 | PASS |
-| AC-04 | T-04, T-05, T-20, T-53, T-55 | PASS (manual test done, phone defects D-13, D-16, D-17 fixed) |
-| AC-05 | T-07 | PASS (after fix D-01) |
-| AC-06 | T-13 | pending |
-| AC-07 | T-14 | pending (deployed) |
-| AC-08 | T-15 | blocked: public e-mail not chosen |
-| AC-09 | T-08, T-16 | T-08 PASS; T-16 pending |
+| AC-04 | T-04, T-05, T-20, T-35, T-43, T-49, T-53, T-55 | PASS |
+| AC-05 | T-07, T-26, T-28, T-54 | PASS |
+| AC-06 | T-13, T-36 | PASS |
+| AC-07 | T-14 | PASS |
+| AC-08 | T-15 | PASS |
+| AC-09 | T-08, T-16, T-39, T-40, T-48, T-25 | PASS |
 | AC-10 | T-11 | PASS |
-| AC-11 | T-17 | PASS (deployed, desktop and phone) |
-| AC-12 | T-18, T-56 | PASS (deployed) |
+| AC-11 | T-17 | PASS |
+| AC-12 | T-18, T-56 | PASS |
+| AC-13 | T-23, T-24, T-52 | PASS |
+| AC-14 | T-29, T-33, T-57 | PASS after fix (T-33 FAIL, defect D-08, retest T-57 PASS) |
+| AC-15 | T-30 | PASS |
+| AC-16 | T-31, T-50 | PASS |
+| AC-17 | T-32 | PASS |
+| AC-18 | T-34 | PASS |
+| AC-19 | T-41, T-47 | PASS |
+| AC-20 | T-45, T-46 | PASS |
 
 ## Automated checks
 Script: [`evidence/auto-check.py`](evidence/auto-check.py) (Python + Playwright, Chromium). It opens the page at 1440×900 and 375×812, switches all languages, checks `html lang`, `data-section` markers, alt text, meta tags, insecure assets, the player, language persistence, horizontal scrolling and the mobile menu. Run 2026-12-01 on local files: 13 of 14 checks PASS. The only failure was the Google Fonts request, because the test sandbox has no internet access; the fonts have system fallbacks. Results: `evidence/auto-results-2026-12-01.json`.
 
-Accessibility audit with axe-core 4 (WCAG 2.1 AA): 0 violations on three page states (T-39, `evidence/axe-2026-12-04.json`). Planned after deployment: same scripts against the public URL, Lighthouse audit (T-22).
+Accessibility audit with axe-core 4 (WCAG 2.1 AA): 0 violations on three page states (T-39, `evidence/axe-2026-12-04.json`). Lighthouse 13 on the same files served locally (T-22, 2026-12-05): Accessibility 100, Performance 99, Best practices 96, SEO 100 (`evidence/lighthouse-2026-12-05-local.json`). The public URL cannot be reached from the sandbox, so deployed checks were done by hand on real devices (run 10).
 
 ### Run 2 — 2026-12-03 (after label, covers and snow changes)
 17 of 17 checks PASS, including new snow checks (toggle + persistence, reduced motion, pointer-events). The console check now ignores only the offline Google Fonts request. Results: `evidence/auto-results-2026-12-03.json`, shelf screenshot `evidence/shelf-covers-2026-12-03.png` (+ desktop-playing-2026-12-03.png, mobile-kk-hero-2026-12-03.png).
@@ -40,7 +48,7 @@ Accessibility audit with axe-core 4 (WCAG 2.1 AA): 0 violations on three page st
 21 of 21 automated checks PASS (`evidence/auto-results-2026-12-04.json`).
 
 | D-07 | Automated alt/images check | Empty `<img src="" alt="">` inside the lightbox dialog | Image element created only when a picture is opened | T-29 PASS |
-| D-08 | Screenshot review (T-33) | Two drawings were exported under each other's names, so captions did not match pictures | Re-exported from the correct source files | T-33 retest PASS |
+| D-08 | Screenshot review (T-33) | Two drawings were exported under each other's names, so captions did not match pictures | Re-exported from the correct source files | T-57 PASS |
 
 ### Run 4 — 2026-12-04 (About me, 9 books, 12 facts, static record shelf)
 21 of 21 checks PASS after fixing D-09 (`evidence/auto-results-2026-12-04b.json`).
@@ -80,6 +88,9 @@ The site was uploaded to InfinityFree and tested on real devices: Mac Safari, iP
 | D-17 | Mariya (request after D-16) | Titles and authors crossed the gold bands on the spines: bands were at 8 %/92 % of the height while the text padding was fixed | Bands at a fixed 12-15 px from each end, 20 px text padding, slightly taller spines; check script loads the real Cormorant Garamond font | T-55 PASS |
 
 Lesson: emulation in Chromium did not show D-13 to D-16; only real phones did. The measuring scripts written for D-13 and D-16/17 are kept so the problems cannot come back unnoticed.
+
+### Run 11 - 2026-12-05 (links, keyboard, Lighthouse)
+Project and contact links checked in all three languages (T-14, T-15): all `https://`, open in a new tab with `rel="noopener noreferrer"`, both GitHub repositories exist; no e-mail address or phone number anywhere in the page text. Keyboard walk-through automated (T-16, `evidence/keyboard-check.py`): skip link first, 42/42 controls reachable, focus always visible. Lighthouse on the local files (T-22): Accessibility 100, Performance 99, Best practices 96, SEO 100.
 
 ## Manual user testing (with another person)
 **Tester 1:** K., friend, student (first initial only, privacy). **Device:** laptop. **Date:** 2026-12-04. **Site:** deployed https://masha-records.free.nf.

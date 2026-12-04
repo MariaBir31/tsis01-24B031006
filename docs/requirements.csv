@@ -6,7 +6,7 @@ FR-04,FR,,Subjects section lists completed subjects with accurate descriptions,h
 FR-05,FR,,Activities section shows hobbies achievements extracurricular activities and own photos,high,1
 FR-06,FR,,Projects section shows projects and skills with links only when safe,high,1
 FR-07,FR,,Plans section shows future study and career plans,medium,1
-FR-08,FR,,Contact section gives GitHub and Instagram links and a validated contact form that opens the visitor's mail app,high,2
+FR-08,FR,,"Contact section gives GitHub and Instagram links (new tab, HTTPS) and no e-mail or phone; a validated contact form exists in code but stays hidden until a public e-mail is chosen",high,2
 FR-09,FR,,Turntable player plays an original Web Audio melody with play/pause mood and volume controls,medium,1
 FR-10,FR,,Record shelf: hovering a record slides it out of its sleeve (changed 2026-12-04: no longer changes the music),low,1
 FR-11,FR,,Chosen language is remembered (URL parameter and localStorage),medium,1
@@ -33,7 +33,7 @@ AC-05,AC,US-04,"Given the home page, When I press Play, Then the vinyl spins the
 AC-06,AC,FR-10,"Given the record shelf, When I hover over a record, Then the disc slides out of the sleeve and the music does not change",low,1
 US-05,US,FR-06,As a recruiter I want to see projects and contact Mariya,high,2
 AC-07,AC,US-05,"Given the Projects section, When I click a project link, Then the GitHub page opens in a new tab over HTTPS",high,1
-AC-08,AC,US-05,"Given the contact form, When I submit an empty or invalid e-mail, Then an error appears in the current language; When all fields are valid, Then my mail app opens",high,2
+AC-08,AC,US-05,"Given the contact section, When I click My GitHub or Instagram, Then the profile opens in a new tab over HTTPS, and no e-mail address or phone number is shown on the page",high,2
 US-06,US,NFR-02,As a keyboard or screen-reader user I want to use every control,high,1
 AC-09,AC,US-06,"Given keyboard only, When I press Tab, Then the skip link comes first and every control is reachable with a visible focus; every image has alt text",high,1
 US-07,US,NFR-03,As the site owner I want my private data protected,high,1

@@ -1,0 +1,11 @@
+{
+  "url": "http://localhost (src/ served locally)",
+  "fetchTime": "2026-12-04T21:41:45.166Z",
+  "lighthouseVersion": "13.7.0",
+  "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+  }
+}
