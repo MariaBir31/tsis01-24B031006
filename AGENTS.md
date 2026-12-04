@@ -21,6 +21,8 @@ Personal website of Mariya Biryukova (KBTU TSIS #01). One page `src/index.html` 
 - Animations must be switchable or respect reduced motion (snow is off by default with reduced motion).
 - Photos: own photos only, re-saved without EXIF; no other people without permission.
 - Never commit secrets, passwords, phone, address, grades or documents.
+- After changing CSS or JS, raise the `?v=N` number on its `<link>`/`<script>` in `index.html` so browsers load the new file instead of a cached one.
+- Do not use symbols that iOS turns into emoji (for example ▶ U+25B6); use ► U+25BA.
 - Small, meaningful commits (`feat:`, `fix:`, `docs:`, `test:`).
 
 ## Acceptance criteria

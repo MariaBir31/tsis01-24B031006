@@ -198,7 +198,7 @@
   /* ---------- controls ---------- */
   function refreshLabels() {
     if (!playBtn) return;
-    playBtn.querySelector(".btn__icon").textContent = playing ? "❚❚" : "\u25B6\uFE0E";
+    playBtn.querySelector(".btn__icon").textContent = playing ? "❚❚" : "\u25BA";
     playBtn.querySelector(".btn__label").textContent = playing ? t("ui.pause") : t("ui.play");
     playBtn.setAttribute("aria-pressed", String(playing));
     if (playing) statusEl.textContent = t("ui.nowPlaying") + ": " + t("moods." + moodName);
