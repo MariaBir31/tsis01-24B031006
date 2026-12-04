@@ -12,7 +12,7 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | `mirror.jpg` (mirror selfie) | — | — | — | My own photo |
 | `turntable.jpg` | — | — | — | My own photo of my turntable; album cover cropped out (label blur removed on 2026-12-04: the label shows only text) |
 | `shelf.jpg` | — | — | — | My own photo of a corner of my room (figurines, brick-built flowers, posters); added 2026-12-04, replacing `figures.jpg` |
-| `paintings.jpg` | — | — | — | My own photo of my finished paint-by-number and diamond-mosaic works; cropped to show only Van Gogh's *Starry Night* (public domain, 1889) and a house mosaic - a third kit with a copyrighted game character (Klee, HoYoverse) was cropped out, consistent with DD-10; replaces `books.jpg` |
+| `bookshelf.jpg` | — | — | — | My own photo of my bookshelf (books, brick-built flowers, figurines I own); added 2026-12-04, replacing an intermediate `paintings.jpg` that Mariya decided not to use |
 | `art-whale.jpg`, `art-sunflowers.jpg`, `art-chimney.jpg`, `art-witch-cat.jpg` | — | — | — | My own original digital drawings; captions and alt text in KK/RU/EN. Fan art (characters owned by Studio Ghibli, Marvel/Sony, Moomin Characters) deliberately not published |
 | Book shelf lines and blind-box facts | ✓ | ✓ | ✓ | Written by me/AI from facts I gave; no quotations from books; no publisher cover images |
 | `favicon.svg`, turntable, vinyl label and record-shelf cover designs | — | — | — | Made in CSS/SVG for this project (2026-12-03: my selfie was removed from the vinyl label; real album covers deliberately not used) |

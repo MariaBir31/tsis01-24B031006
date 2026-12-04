@@ -118,7 +118,7 @@
     var gal = document.getElementById(id);
     gal.replaceChildren();
     items.forEach(function (g) {
-      var li = el("li", "photo reveal" + (g.wide ? " photo--wide" : ""));
+      var li = el("li", "photo reveal");
       var fig = el("figure");
       var btn = el("button", "photo__zoom");
       btn.type = "button";
