@@ -11,9 +11,9 @@
   var COVERS = ["numetal", "rock", "postpunk", "classics", "study"];
   // Book spine colours (the last one is black, like my Agatha Christie series)
   var SPINES = [
-    { bg: "#6b2430", h: 92 }, { bg: "#a8642b", h: 84 }, { bg: "#c9a24a", h: 78 },
-    { bg: "#3f4a36", h: 95 }, { bg: "#2f3d4f", h: 88 }, { bg: "#7c3a5a", h: 90 },
-    { bg: "#4a2a1f", h: 97 }, { bg: "#8c6a3c", h: 90 }, { bg: "#1c1716", h: 100 }
+    { bg: "#6b2430", h: 93 }, { bg: "#a8642b", h: 88 }, { bg: "#c9a24a", h: 90 },
+    { bg: "#3f4a36", h: 96 }, { bg: "#2f3d4f", h: 89 }, { bg: "#7c3a5a", h: 92 },
+    { bg: "#4a2a1f", h: 98 }, { bg: "#8c6a3c", h: 94 }, { bg: "#1c1716", h: 100 }
   ];
   var boxOrder = [], boxPos = -1, openBook = -1;
 

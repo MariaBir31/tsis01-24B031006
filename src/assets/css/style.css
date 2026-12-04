@@ -439,19 +439,19 @@ a:hover { color: #fff; }
 .duo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 1rem; }
 .duo__col { min-width: 0; }
 .books {
-  list-style: none; margin: 0; padding: 0 .8rem; height: 244px;
+  list-style: none; margin: 0; padding: 0 .8rem; height: 262px;
   display: flex; align-items: flex-end; gap: 6px;
   border-bottom: 12px solid #7b4a2e; border-radius: 0 0 8px 8px;
   box-shadow: 0 14px 18px -14px rgba(60, 25, 10, .6);
 }
 .book { height: 100%; display: flex; align-items: flex-end; }
 .book__spine {
-  height: var(--h); width: 52px; padding: .7rem 0; border: 0; border-radius: 4px 4px 0 0; cursor: pointer;
+  height: var(--h); width: 52px; padding: 20px 0; overflow: hidden; border: 0; border-radius: 4px 4px 0 0; cursor: pointer;
   writing-mode: vertical-rl; transform: rotate(180deg);
   display: flex; align-items: center; justify-content: space-between; gap: .5rem;
   color: #f8e7c4; text-align: center;
   background:
-    linear-gradient(180deg, transparent 8%, rgba(242, 207, 133, .55) 8% 9.5%, transparent 9.5% 90.5%, rgba(242, 207, 133, .55) 90.5% 92%, transparent 92%),
+    linear-gradient(180deg, transparent 12px, rgba(242, 207, 133, .55) 12px 15px, transparent 15px calc(100% - 15px), rgba(242, 207, 133, .55) calc(100% - 15px) calc(100% - 12px), transparent calc(100% - 12px)),
     linear-gradient(90deg, rgba(0, 0, 0, .28), rgba(255, 255, 255, .08) 45%, rgba(0, 0, 0, .2)),
     var(--spine);
   box-shadow: 2px 0 4px rgba(0, 0, 0, .25);
@@ -502,8 +502,8 @@ a:hover { color: #fff; }
   /* D-16: on phones the books wrap onto two shelves instead of a sideways scroll
      that cut off the first book, and the spine text gets more room */
   .books { flex-wrap: wrap; justify-content: center; height: auto; gap: 1.1rem 0; padding: 0; border-bottom: 0; box-shadow: none; }
-  .book { height: 236px; padding: 0 3px; border-bottom: 12px solid #7b4a2e; box-shadow: 0 14px 18px -14px rgba(60, 25, 10, .6); }
-  .book__spine { width: 48px; overflow: hidden; padding: .6rem 0; }
+  .book { height: 250px; padding: 0 3px; border-bottom: 12px solid #7b4a2e; box-shadow: 0 14px 18px -14px rgba(60, 25, 10, .6); }
+  .book__spine { width: 48px; }
   .book__title { font-size: .9rem; }
   .book__author { font-size: .56rem; }
 }
