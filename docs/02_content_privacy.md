@@ -30,7 +30,7 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | Instagram profile `millness_s` | Public | Added 2026-12-04 at my request; I checked that the profile shows nothing I would not show on a university site |
 | Student ID | Public only in repository name and submission (required by course) | Not shown on the site |
 | E-mail | Not decided yet | Form stays hidden until I choose a public e-mail |
-| Personal facts I chose to share (2026-12-04): height 180 cm, born on the last day of summer (day only, no year), German shepherd Loki, older sister studied at KBTU (no name), honours from both schools, Kino concert, 23 vinyl albums, ~90 000 minutes of music this year | Public | Given by me for the About me section and blind box; birth year is not published |
+| Personal facts I chose to share (2026-12-04; blind box reduced to 8 facts on 2026-12-04, honours, Loki, sister and whales stay only in the About me text): height 180 cm, born on the last day of summer (day only, no year), German shepherd Loki, older sister studied at KBTU (no name), honours from both schools, Kino concert, 23 vinyl albums, ~90 000 minutes of music this year | Public | Given by me for the About me section and blind box; birth year is not published |
 | Phone number, home address, full date of birth, grades, documents | Omitted | Never published |
 | Photos of other people (friends in a framed collage) | Omitted | Cropped out; no permission needed because they are not shown |
 | Photo EXIF metadata (GPS, device) | Omitted | Images re-saved without metadata |

@@ -65,6 +65,9 @@ Note: Safari's engine (WebKit) could not be installed in the sandbox, so real iP
 
 | D-12 | Mariya | Hints never appeared again after the first visit (shown-once flag), even when the lamp and snow had not been used | Each hint is shown until its control is used (separate flags) | T-47 PASS |
 
+### Run 9 - 2026-12-04 (final local release candidate)
+Blind box reduced to 8 facts at Mariya's request; room gallery order changed (dark turntable photo in the middle). 21/21 automated checks PASS, axe-core 0 violations on three page states (`evidence/axe-2026-12-04-final.json`), 229 i18n keys identical in KK/RU/EN (T-50, T-51). Remaining tests need the deployed site or another person: T-14, T-15 (form hidden, no e-mail), T-16-T-22, T-28.
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 

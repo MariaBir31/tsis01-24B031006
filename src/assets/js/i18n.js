@@ -115,8 +115,8 @@ window.I18N = {
       ],
       galleryTitle: "From my room",
       gallery: [
-        { src: "assets/img/turntable.jpg", alt: "My Dual turntable with a black vinyl record playing", cap: "The turntable where most evenings begin" },
         { src: "assets/img/shelf.jpg", alt: "A corner of my room: shelves with art figurines, flower bouquets built from bricks, a mushroom lamp and a print saying 'Music is what feelings sound like'", cap: "My favourite corner" },
+        { src: "assets/img/turntable.jpg", alt: "My Dual turntable with a black vinyl record playing", cap: "The turntable where most evenings begin" },
         { src: "assets/img/bookshelf.jpg", alt: "My bookshelf: Agatha Christie novels in black covers, The Great Gatsby, The Master and Margarita, The Little Prince, Three Comrades and other books, with a brick-built poinsettia, a hamster and figurines", cap: "My bookshelf in real life" }
       ]
     },
@@ -185,17 +185,12 @@ window.I18N = {
       "boxCount": "Opened: {n} / {total}",
       "boxAll": "You have seen all the facts, starting again!",
       "facts": [
-        "I finished both of my schools with honours.",
         "I have been to a Kino concert.",
-        "I have a German shepherd called Loki.",
         "I have read 34 Agatha Christie novels.",
         "My vinyl collection has 23 albums right now.",
         "In volleyball I played as a middle blocker.",
         "I am 180 cm tall.",
         "I was born on the last day of summer.",
-        "My older sister also studied at KBTU.",
-        "I am a very emotional and sensitive person.",
-        "I dream of seeing whales in real life.",
         "This year I listened to about 90,000 minutes of music.",
         "I have been to the \"Avatar mountains\" in Zhangjiajie, China."
       ]
@@ -345,8 +340,8 @@ window.I18N = {
       ],
       galleryTitle: "Из моей комнаты",
       gallery: [
-        { src: "assets/img/turntable.jpg", alt: "Мой проигрыватель Dual с играющей чёрной виниловой пластинкой", cap: "Проигрыватель, с которого начинается почти каждый вечер" },
         { src: "assets/img/shelf.jpg", alt: "Уголок моей комнаты: полки с арт-фигурками, букеты цветов из конструктора, лампа-гриб и постер «Music is what feelings sound like»", cap: "Мой любимый уголок" },
+        { src: "assets/img/turntable.jpg", alt: "Мой проигрыватель Dual с играющей чёрной виниловой пластинкой", cap: "Проигрыватель, с которого начинается почти каждый вечер" },
         { src: "assets/img/bookshelf.jpg", alt: "Моя книжная полка: романы Агаты Кристи в чёрных обложках, «Великий Гэтсби», «Мастер и Маргарита», «Маленький принц», «Три товарища» и другие книги, рядом пуансеттия и хомяк из конструктора и фигурки", cap: "Моя книжная полка вживую" }
       ]
     },
@@ -415,17 +410,12 @@ window.I18N = {
       "boxCount": "Открыто: {n} / {total}",
       "boxAll": "Вы увидели все факты - начинаем заново!",
       "facts": [
-        "Окончила обе школы с красным аттестатом.",
         "Была на концерте группы «Кино».",
-        "У меня есть немецкая овчарка по имени Локи.",
         "Прочитала 34 книги Агаты Кристи.",
         "Сейчас в моей коллекции винила 23 альбома.",
         "В волейболе играла центральным блокирующим.",
         "Мой рост - 180 см.",
         "Родилась в последний день лета.",
-        "Моя старшая сестра тоже училась в КБТУ.",
-        "Я очень эмоциональный и чувственный человек.",
-        "Мечтаю увидеть китов вживую.",
         "В этом году я прослушала около 90 000 минут музыки.",
         "Была в «горах Аватара» в Чжанцзяцзе, Китай."
       ]
@@ -575,8 +565,8 @@ window.I18N = {
       ],
       galleryTitle: "Менің бөлмемнен",
       gallery: [
-        { src: "assets/img/turntable.jpg", alt: "Қара винил пластинка ойнап тұрған менің Dual ойнатқышым", cap: "Кештерімнің көбі осы ойнатқыштан басталады" },
         { src: "assets/img/shelf.jpg", alt: "Бөлмемнің бұрышы: арт-фигуркалар қойылған сөрелер, құрастырмалы гүл шоқтары, саңырауқұлақ шам және «Music is what feelings sound like» постері", cap: "Менің сүйікті бұрышым" },
+        { src: "assets/img/turntable.jpg", alt: "Қара винил пластинка ойнап тұрған менің Dual ойнатқышым", cap: "Кештерімнің көбі осы ойнатқыштан басталады" },
         { src: "assets/img/bookshelf.jpg", alt: "Менің кітап сөрем: қара мұқабалы Агата Кристи романдары, «Ұлы Гэтсби», «Шебер мен Маргарита», «Кішкентай ханзада», «Үш жолдас» және басқа кітаптар, жанында құрастырмалы пуансеттия, атжалман және фигуркалар", cap: "Менің кітап сөрем - шын өмірде" }
       ]
     },
@@ -645,17 +635,12 @@ window.I18N = {
       "boxCount": "Ашылды: {n} / {total}",
       "boxAll": "Барлық деректі көрдіңіз - қайтадан бастаймыз!",
       "facts": [
-        "Екі мектепті де үздік аттестатпен бітірдім.",
         "«Кино» тобының концертінде болдым.",
-        "Локи есімді неміс овчаркам бар.",
         "Агата Кристидің 34 кітабын оқыдым.",
         "Қазір винил коллекциямда 23 альбом бар.",
         "Волейболда орталық блоктаушы болып ойнадым.",
         "Бойым - 180 см.",
         "Жаздың соңғы күні дүниеге келдім.",
-        "Әпкем де ҚБТУ-да оқыған.",
-        "Мен өте эмоционалды және сезімтал адаммын.",
-        "Киттерді өз көзіммен көруді армандаймын.",
         "Осы жылы шамамен 90 000 минут музыка тыңдадым.",
         "Қытайдағы Чжанцзяцзе «Аватар тауларында» болдым."
       ]
