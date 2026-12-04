@@ -2,10 +2,11 @@
 flowchart LR
   Visitor((Visitor)) --> UC1([Read sections])
   Visitor --> UC2([Switch language KK/RU/EN])
-  Visitor --> UC3([Play / pause record, change mood])
-  Visitor --> UC4([Open project links])
-  Visitor --> UC5([Send message via form])
+  Visitor --> UC3([Play / pause, lift needle, scratch the record, change mood])
+  Visitor --> UC4([Open project and contact links])
+  Visitor --> UC5([Turn the lamp and the snow on or off])
+  Visitor --> UC8([Pull out a book, open the blind box, view drawings])
   Teacher((Teacher)) --> UC1
   Teacher --> UC2
   Owner((Mariya)) --> UC6([Edit content in i18n.js])
-  Owner --> UC7([Deploy to InfinityFree])
+  Owner --> UC7([Deploy to InfinityFree via File Manager])

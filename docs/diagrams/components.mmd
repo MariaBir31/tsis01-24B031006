@@ -1,21 +1,24 @@
 %% Component diagram (static front-end, no server code)
 flowchart LR
-  subgraph Hosting["InfinityFree htdocs (HTTPS)"]
-    HT[".htaccess<br/>HTTPS redirect, 404, headers"]
+  subgraph Hosting["InfinityFree htdocs (HTTPS, shared certificate)"]
+    HT[".htaccess<br/>HTTPS redirect, 404, headers, CSP"]
     IDX["index.html<br/>semantic structure + data-i18n keys"]
-    E404["404.html"]
+    E404["404.html + css/404.css"]
     subgraph Assets["assets/"]
-      CSS["css/style.css<br/>theme + responsive + animations"]
+      CSS["css/style.css<br/>theme, dim mode, responsive, animations"]
       I18N["js/i18n.js<br/>SITE_CONFIG + I18N {kk, ru, en}"]
-      APP["js/app.js<br/>language, rendering, menu, form"]
-      PLY["js/player.js<br/>Web Audio synth + spectrum"]
+      APP["js/app.js<br/>language, rendering, menu, lamp,<br/>hints, gallery, books, blind box"]
+      PLY["js/player.js<br/>Web Audio synth, crackle, scratch,<br/>spectrum, iOS unlock"]
       SNW["js/snow.js<br/>snowfall canvas + toggle"]
       IMG["img/*.jpg, favicon.svg"]
     end
   end
+  LS[("localStorage<br/>language, lamp, snow, hints")]
   GF["Google Fonts (HTTPS, OFL)"]
   IDX --> CSS & I18N & APP & PLY & SNW & IMG
   APP -->|reads| I18N
-  APP -->|playMood / refreshLabels| PLY
+  APP -->|refreshLabels| PLY
   PLY -->|SiteI18n.t| APP
+  APP --> LS
+  SNW --> LS
   IDX --> GF

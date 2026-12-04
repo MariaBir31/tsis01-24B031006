@@ -1,13 +1,15 @@
 %% Sitemap: one-page site, sections are "tracks". 404 page is separate.
 flowchart TD
-  ROOT["index.html (?lang=kk|ru|en)"] --> INTRO["#intro — Home + turntable player"]
-  ROOT --> EDU["#education — Track 01"]
-  ROOT --> SUBJ["#subjects — Track 02"]
-  ROOT --> ACT["#activities — Track 03<br/>hobbies, achievements, record shelf, gallery"]
-  ROOT --> PROJ["#projects — Track 04"]
-  ROOT --> PLANS["#plans — Track 05"]
-  ROOT --> CONT["#contact — Track 06"]
+  ROOT["index.html (?lang=kk|ru|en)"] --> INTRO["#intro - Home: turntable, lamp, play / lift-needle knobs"]
+  ROOT --> ABOUT["#about - Track 01 About me"]
+  ROOT --> EDU["#education - Track 02"]
+  ROOT --> SUBJ["#subjects - Track 03"]
+  ROOT --> ACT["#activities - Track 04<br/>hobbies, achievements, record shelf,<br/>room gallery, drawings, book shelf, blind box"]
+  ROOT --> PROJ["#projects - Track 05"]
+  ROOT --> PLANS["#plans - Track 06"]
+  ROOT --> CONT["#contact - Track 07"]
   ROOT --> PRIV["#privacy"]
-  PROJ -.->|external HTTPS| GH1["GitHub: Landing-studio"]
+  PROJ -.->|external HTTPS| GH1["GitHub: Landing-studio, this repository"]
   CONT -.->|external HTTPS| GH2["GitHub profile"]
+  CONT -.->|external HTTPS| IG["Instagram"]
   NF["404.html (KK/RU/EN)"] --> ROOT

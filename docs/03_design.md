@@ -8,7 +8,7 @@ Diagrams (editable Mermaid source and SVG wireframes) are in [`diagrams/`](diagr
 - `components.mmd` — **component diagram**
 
 ## Concept
-"Masha·Records" — a lamp-lit record room. The home section is a turntable with my photo on the vinyl label. Every content section is a "track" (Track 01 Education … Track 06 Contact). Colours: burgundy, brown, gold and cream, like warm lamp light, not too dark.
+"Masha·Records" — a lamp-lit record room. The home section is a turntable with a "Masha·Records" label (my photo was removed from the label on 2026-12-03), a pendant lamp and two knobs. Every content section is a "track" (Track 01 About me … Track 07 Contact). Colours: burgundy, brown, gold and cream, like warm lamp light, not too dark.
 
 ## Architecture
 Static front-end, no build step, no framework. Files in `src/` are uploaded as-is to InfinityFree `htdocs`.
@@ -17,15 +17,15 @@ Static front-end, no build step, no framework. Files in `src/` are uploaded as-i
 |---|---|
 | `index.html` | Semantic structure (header, nav, main, section, footer), `data-section` and `data-testid` markers, `data-i18n` keys |
 | `assets/js/i18n.js` | **All content** in kk/ru/en + `SITE_CONFIG` (links, e-mail) |
-| `assets/js/app.js` | Language selection and rendering, lists, mobile menu, active nav, form validation |
-| `assets/js/player.js` | Web Audio synthesizer, three moods, spectrum canvas |
+| `assets/js/app.js` | Language selection and rendering, lists, gallery and lightbox, book shelf, blind box, lamp (dim mode), hints, mobile menu, active nav, form validation (form hidden) |
+| `assets/js/player.js` | Web Audio synthesizer, three moods, vinyl crackle, scratch sound, play/pause/lift-needle states, spectrum canvas, iOS silent-switch unlock |
 | `assets/js/snow.js` | Optional snowfall on a fixed canvas, toggle button, remembers choice |
 | `assets/css/style.css` | Theme, layout, responsive rules, animations, reduced-motion |
 | `404.html` | Error page (three languages) |
 | `.htaccess` | HTTPS redirect, `ErrorDocument 404`, UTF-8, security headers, no directory listing |
 
 ## Navigation
-Sticky top bar with links to every section (anchors); the logo links to the top (the separate "Home" link was replaced by "About me" on 2026-12-04). Below 980 px the links move into a menu opened by the button `data-testid="menu"`; the language buttons stay visible at all widths. A skip link goes to `#main`. The active section is highlighted (`aria-current`).
+Sticky top bar with links to every section (anchors); the logo links to the top (the separate "Home" link was replaced by "About me" on 2026-12-04). Below 1180 px (changed after D-11) the links move into a menu opened by the button `data-testid="menu"`; the language buttons stay visible at all widths. A skip link goes to `#main`. The active section is highlighted (`aria-current`).
 
 ## Language switching
 1. On load `pickInitialLang()` chooses: `?lang=` parameter → saved choice in `localStorage` → browser language → English.
@@ -34,7 +34,7 @@ Sticky top bar with links to every section (anchors); the logo links to the top 
 All text is inserted with `textContent`, never `innerHTML`.
 
 ## Storage approach
-No database and no server storage. Content is a JavaScript object in `i18n.js`; only the language choice is stored in the visitor's browser. The contact form sends nothing to a server.
+No database and no server storage. Content is a JavaScript object in `i18n.js`; only small preferences are stored in the visitor's browser (`localStorage`: language, lamp on/off, snow on/off, which hints were used), always inside try/catch. The contact form sends nothing to a server.
 
 ## Design decisions and trade-offs
 | # | Decision | Alternatives | Trade-off |
@@ -62,6 +62,8 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 | DD-16 | **Scratch = synthesized noise and a sawtooth through a band-pass filter that follows the drag speed**, music ducked while scratching | Change the playback rate of the music | ✔ Works with our live-synthesized music (there is no recording to speed up), small code. ✘ It imitates a scratch rather than really rewinding the song. |
 | DD-17 | **`touch-action: none` on the record** so a finger can turn it | Normal touch scrolling | ✔ Scratching works on phones and tablets. ✘ On a phone the page cannot be scrolled by starting the swipe on the record; the rest of the screen scrolls normally. |
 | DD-18 | **Hints made small and translucent** after Mariya's feedback (they looked too large) | Large bouncing bubbles; permanent help text | ✔ Less distracting, same discoverability; the console also has a short permanent line about the controls. ✘ Easier to overlook. |
+| DD-19 | **Books wrap onto two shelves on phones** (below 760 px; after D-16) and the gold bands sit a fixed 12-15 px from the spine ends (D-17) | One shelf with sideways scrolling; smaller font only | ✔ No cut-off book, no hidden scroll, every title stays between the bands (checked by script). ✘ The shelf is taller on phones. |
+| DD-20 | **Version numbers on CSS/JS links** (`style.css?v=4`) instead of relying on the browser cache (after D-15) | Ask visitors to reload; server cache headers | ✔ Every upload is seen at once, even in Telegram's in-app browser. ✘ The number must be raised by hand after each change (rule in AGENTS.md). |
 
 ## Reuse and licenses
 No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).
