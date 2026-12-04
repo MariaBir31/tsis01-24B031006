@@ -1,6 +1,6 @@
 # Requirements baseline
 
-Full list with stable IDs: [`requirements.csv`](requirements.csv) (12 FR, 8 NFR, 8 US, 12 AC).
+Full list with stable IDs: [`requirements.csv`](requirements.csv) (21 FR, 8 NFR, 8 US, 20 AC; FR-13 to FR-21 and AC-13 to AC-20 were added in iteration 2).
 
 ## Target audience
 - **Course teacher** (KBTU Software Engineering) who grades TSIS #01.

@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-Traceability and results: [`tests.csv`](tests.csv) — every acceptance criterion (AC-01…AC-12) is mapped to at least one test.
+Traceability and results: [`tests.csv`](tests.csv) (57 tests) - every acceptance criterion (AC-01…AC-20) is mapped to at least one test.
 
 ## Traceability summary
 | AC | Tests | Status (2026-12-05) |

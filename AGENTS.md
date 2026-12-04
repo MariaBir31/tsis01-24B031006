@@ -26,7 +26,7 @@ Personal website of Mariya Biryukova (KBTU TSIS #01). One page `src/index.html` 
 - Small, meaningful commits (`feat:`, `fix:`, `docs:`, `test:`).
 
 ## Acceptance criteria
-See `docs/requirements.csv` (AC-01…AC-12). Minimum before any commit:
+See `docs/requirements.csv` (AC-01…AC-20). Minimum before any commit:
 - Language switch changes all text and `<html lang>`.
 - No horizontal scroll at 375 px; menu button opens navigation.
 - No console errors (except blocked network in offline sandboxes).
