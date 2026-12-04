@@ -83,7 +83,7 @@
         <p class="hint-bubble hint-bubble--lamp" id="hint-lamp" role="note" hidden data-i18n="ui.hintLamp">Try clicking the lamp</p>
         <div class="turntable">
           <div class="platter">
-            <div class="vinyl" id="vinyl">
+            <div class="vinyl" id="vinyl" role="button" tabindex="0" aria-label="Record: press to play or pause, drag to scratch" data-i18n-attr="aria-label:ui.vinylLabel">
               <span class="vinyl__label" aria-hidden="true">
                 <span class="vinyl__brand">Masha·Records</span>
                 <span class="vinyl__side">Side A</span>
@@ -93,7 +93,10 @@
             </div>
           </div>
           <div class="tonearm" aria-hidden="true"><span class="tonearm__head"></span></div>
-          <div class="knobs" aria-hidden="true"><span></span><span></span></div>
+          <div class="knobs">
+            <button class="knob knob--gold" type="button" id="knob-play" aria-label="Play / pause" title="Play / pause" data-i18n-attr="aria-label:ui.knobPlay;title:ui.knobPlay"></button>
+            <button class="knob knob--white" type="button" id="knob-lift" aria-label="Lift the needle" title="Lift the needle" data-i18n-attr="aria-label:ui.knobLift;title:ui.knobLift"></button>
+          </div>
         </div>
 
         <div class="console">
@@ -110,7 +113,8 @@
             <label for="volume" data-i18n="ui.volume">Volume</label>
             <input id="volume" type="range" min="0" max="100" value="75">
           </div>
-          <p class="console__status" id="status" role="status" aria-live="polite" data-i18n="ui.stopped">Record is paused</p>
+          <p class="console__status" id="status" role="status" aria-live="polite" data-i18n="ui.lifted">The needle is lifted</p>
+          <p class="console__note console__note--controls" data-i18n="ui.controlsNote"></p>
           <p class="console__note" data-i18n="ui.audioNote"></p>
         </div>
       </div>

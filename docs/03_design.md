@@ -59,5 +59,9 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 
 | DD-15 | **One-time hint bubbles** for the lamp and snow, remembered in localStorage | Permanent help text; no hints | ✔ Visitors discover the hidden features, returning visitors are not disturbed. ✘ A visitor who misses them in the first 9 s will not see them again. |
 
+| DD-16 | **Scratch = synthesized noise and a sawtooth through a band-pass filter that follows the drag speed**, music ducked while scratching | Change the playback rate of the music | ✔ Works with our live-synthesized music (there is no recording to speed up), small code. ✘ It imitates a scratch rather than really rewinding the song. |
+| DD-17 | **`touch-action: none` on the record** so a finger can turn it | Normal touch scrolling | ✔ Scratching works on phones and tablets. ✘ On a phone the page cannot be scrolled by starting the swipe on the record; the rest of the screen scrolls normally. |
+| DD-18 | **Hints made small and translucent** after Mariya's feedback (they looked too large) | Large bouncing bubbles; permanent help text | ✔ Less distracting, same discoverability; the console also has a short permanent line about the controls. ✘ Easier to overlook. |
+
 ## Reuse and licenses
 No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).

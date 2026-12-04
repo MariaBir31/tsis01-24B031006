@@ -52,5 +52,7 @@ FR-19,FR,,About me section with my photo and a short personal text in three lang
 AC-18,AC,FR-19,"Given any language, When I click About me in the navigation, Then the About me section with photo caption and text in that language is shown",high,2
 FR-20,FR,,First-visit hint bubbles point to the lamp and the snow button; shown once; disappear after 9 s or after a click; never overflow the screen,low,2
 AC-19,AC,FR-20,"Given a first visit, When the page loads, Then hints for the lamp (and the snow button while snow is on) appear in the current language; When I click the lamp, Then its hint disappears; When I reload, Then hints are not shown again",low,2
+FR-21,FR,,The record is interactive: click/Enter toggles play-pause and dragging it scratches with sound; gold knob = play/pause (needle stays down); white knob = lift the needle (stop and start over),medium,2
+AC-20,AC,FR-21,"Given the turntable, When I click the record, Then music starts; When I press the gold knob, Then music pauses and the needle stays on the record; When I press the white knob, Then the needle lifts; When I drag the record, Then it turns and a scratch sound plays",medium,2
 AC-13,AC,FR-13,"Given snow is on, When I press the snow button, Then snow stops, and after reload it stays off; Given reduced motion is set, Then snow is off by default",low,2
 AC-12,AC,US-07,"Given the http:// address, When I open it, Then I am redirected to https://",high,2

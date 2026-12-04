@@ -28,6 +28,7 @@
   };
 
   var ctx = null, master = null, bus = null, analyser = null, noiseBuf = null, crackle = null;
+  var needleDown = false, scratch = null;
   var playing = false, moodName = "lofi", step = 0, bar = 0, nextTime = 0, timer = null;
   var playBtn, statusEl, moodSel, volEl, canvas, c2d, raf = null;
 
@@ -200,33 +201,127 @@
     playBtn.querySelector(".btn__icon").textContent = playing ? "❚❚" : "▶";
     playBtn.querySelector(".btn__label").textContent = playing ? t("ui.pause") : t("ui.play");
     playBtn.setAttribute("aria-pressed", String(playing));
-    statusEl.textContent = playing ? t("ui.nowPlaying") + ": " + t("moods." + moodName) : t("ui.stopped");
+    if (playing) statusEl.textContent = t("ui.nowPlaying") + ": " + t("moods." + moodName);
+    else statusEl.textContent = needleDown ? t("ui.stopped") : t("ui.lifted");
   }
 
-  function start() {
+  function ensureAudio() {
     iosUnlock();
-    if (!ctx && !initAudio()) { statusEl.textContent = t("ui.audioError"); return; }
+    if (!ctx && !initAudio()) { statusEl.textContent = t("ui.audioError"); return false; }
     if (ctx.state !== "running" && ctx.resume) {
       ctx.resume().then(null, function () { statusEl.textContent = t("ui.audioError"); });
     }
+    return true;
+  }
+
+  // Play from the start (needle was lifted) or continue after a pause (needle stays down).
+  function start() {
+    if (!ensureAudio()) return;
     if (!crackle) startCrackle();
+    if (!needleDown) { step = 0; bar = 0; }
+    needleDown = true;
     playing = true;
-    step = 0; bar = 0; nextTime = ctx.currentTime + 0.35; // small delay: needle drop
+    nextTime = ctx.currentTime + 0.35; // small delay: needle drop
     master.gain.setTargetAtTime(level(), ctx.currentTime, 0.1);
+    clearInterval(timer);
     timer = setInterval(scheduler, 25);
+    document.body.classList.remove("is-paused");
     document.body.classList.add("is-playing");
     refreshLabels();
     cancelAnimationFrame(raf); drawSpectrum();
   }
 
-  function stop() {
+  // Pause: the record stops, the needle stays on it.
+  function pause() {
     playing = false;
     clearInterval(timer);
-    if (ctx) ctx.suspend();
+    if (ctx && !scratch) ctx.suspend();
     if (unlockEl) unlockEl.pause();
     document.body.classList.remove("is-playing");
+    document.body.classList.toggle("is-paused", needleDown);
     refreshLabels();
     drawSpectrum();
+  }
+
+  // Lift the needle: stop and return the tonearm; next play starts from the beginning.
+  function lift() {
+    needleDown = false;
+    pause();
+    step = 0; bar = 0;
+  }
+
+  function toggle() { if (playing) pause(); else start(); }
+
+  /* ---------- scratching the record ---------- */
+  function scratchStart() {
+    if (!ensureAudio() || scratch) return;
+    var src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    var osc = ctx.createOscillator(); osc.type = "sawtooth"; osc.frequency.value = 90;
+    var oscGain = ctx.createGain(); oscGain.gain.value = 0.35;
+    var filter = ctx.createBiquadFilter(); filter.type = "bandpass"; filter.Q.value = 1.4; filter.frequency.value = 500;
+    var gain = ctx.createGain(); gain.gain.value = 0;
+    src.connect(filter); osc.connect(oscGain); oscGain.connect(filter); filter.connect(gain); gain.connect(master);
+    src.start(); osc.start();
+    if (playing) bus.gain.setTargetAtTime(0.25, ctx.currentTime, 0.03); // duck the music while scratching
+    scratch = { src: src, osc: osc, filter: filter, gain: gain };
+  }
+
+  function scratchMove(speed) { // speed in degrees per second, sign = direction
+    if (!scratch) return;
+    var v = Math.min(Math.abs(speed), 1500);
+    var now = ctx.currentTime;
+    scratch.filter.frequency.setTargetAtTime(350 + v * 2.2, now, 0.02);
+    scratch.osc.frequency.setTargetAtTime((speed < 0 ? 60 : 90) + v * 0.35, now, 0.02);
+    scratch.gain.gain.setTargetAtTime(Math.min(v / 600, 1) * 0.7, now, 0.02);
+  }
+
+  function scratchEnd() {
+    if (!scratch) return;
+    var sc = scratch; scratch = null;
+    var now = ctx.currentTime;
+    sc.gain.gain.setTargetAtTime(0, now, 0.04);
+    sc.src.stop(now + 0.25); sc.osc.stop(now + 0.25);
+    bus.gain.setTargetAtTime(1, now, 0.08);
+    if (!playing) setTimeout(function () { if (!playing && !scratch) ctx.suspend(); }, 300);
+  }
+
+  function setupRecord() {
+    var vinyl = document.getElementById("vinyl");
+    var platter = vinyl.parentElement;
+    var rot = 0, dragging = false, moved = 0, lastA = 0, lastT = 0;
+    function angle(e) {
+      var r = vinyl.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    }
+    vinyl.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true; moved = 0; lastA = angle(e); lastT = performance.now();
+      vinyl.setPointerCapture(e.pointerId);
+      document.body.classList.add("is-scratching");
+    });
+    vinyl.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var a = angle(e), d = a - lastA;
+      if (d > 180) d -= 360; else if (d < -180) d += 360;
+      var now = performance.now(), dt = Math.max(now - lastT, 8);
+      moved += Math.abs(d);
+      if (moved > 4 && !scratch) scratchStart();
+      rot += d;
+      platter.style.transform = "rotate(" + rot.toFixed(1) + "deg)";
+      scratchMove(d / dt * 1000);
+      lastA = a; lastT = now;
+    });
+    function release() {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove("is-scratching");
+      if (moved <= 4) toggle(); else scratchEnd();
+    }
+    vinyl.addEventListener("pointerup", release);
+    vinyl.addEventListener("pointercancel", release);
+    vinyl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -237,12 +332,15 @@
     canvas = document.getElementById("spectrum");
     c2d = canvas.getContext("2d");
 
-    playBtn.addEventListener("click", function () { playing ? stop() : start(); });
+    playBtn.addEventListener("click", toggle);
+    document.getElementById("knob-play").addEventListener("click", toggle);
+    document.getElementById("knob-lift").addEventListener("click", lift);
+    setupRecord();
     moodSel.addEventListener("change", function () { moodName = moodSel.value; step = 0; bar = 0; refreshLabels(); });
     volEl.addEventListener("input", function () {
       if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.05);
     });
-    document.addEventListener("visibilitychange", function () { if (document.hidden && playing) stop(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden && playing) pause(); });
     drawSpectrum();
   });
 
@@ -254,7 +352,7 @@
       analyser.getByteTimeDomainData(d);
       for (var i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i] - 128));
     }
-    return { state: ctx ? ctx.state : "none", playing: playing, mood: moodName, peak: peak };
+    return { state: ctx ? ctx.state : "none", playing: playing, needleDown: needleDown, scratching: !!scratch, mood: moodName, peak: peak };
   }
 
   window.Player = { refreshLabels: refreshLabels, debug: debug };
