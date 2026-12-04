@@ -43,7 +43,7 @@ with sync_playwright() as p:
     snow1=pg.evaluate("!document.getElementById('snow').hidden")
     pg.reload(); pg.wait_for_timeout(300)
     snow2=pg.evaluate("!document.getElementById('snow').hidden")
-    rec('snow-toggle', snow0 and not snow1 and not snow2, f'on={snow0} after click={snow1} after reload={snow2}')
+    rec('snow-toggle', (not snow0) and snow1 and snow2, f'default on={snow0} after click={snow1} after reload={snow2}')
     pg.click('[data-testid=snow-toggle]')
     pe=pg.evaluate("getComputedStyle(document.getElementById('snow')).pointerEvents")
     rec('snow-no-block', pe=='none', 'pointer-events='+pe)

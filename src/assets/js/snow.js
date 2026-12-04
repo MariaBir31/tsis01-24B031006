@@ -1,19 +1,18 @@
 /*
  * Gentle winter snowfall drawn on a fixed canvas.
  * - Never blocks clicks (pointer-events: none in CSS).
- * - Off by default when the visitor prefers reduced motion.
+ * - Off by default: the visitor turns it on with the ❄ button (more of a "wow" moment).
  * - The ❄ button turns it on/off; the choice is remembered.
  * - Pauses when the tab is hidden.
  */
 (function () {
   "use strict";
 
-  var KEY = "site-snow";
+  var KEY = "site-snow-v2"; // v2: default changed from on to off
   var canvas, ctx, btn, flakes = [], raf = null, on = false, w = 0, h = 0, dpr = 1;
 
   function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function store(v) { try { localStorage.setItem(KEY, v); } catch (e) { /* ignore */ } }
-  function reduced() { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -72,7 +71,7 @@
     ctx = canvas.getContext("2d");
 
     var saved = stored();
-    var start = saved ? saved === "on" : !reduced();
+    var start = saved === "on";
     btn.addEventListener("click", function () { set(!on, true); });
     window.addEventListener("resize", function () { if (on) resize(); });
     document.addEventListener("visibilitychange", function () {

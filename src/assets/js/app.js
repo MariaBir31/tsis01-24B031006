@@ -264,8 +264,8 @@
 
     setTimeout(function () {
       if (!used("lamp")) lamp.hidden = false;
-      // the snow hint only makes sense while snow is falling
-      if (!used("snow") && snowBtn.getAttribute("aria-pressed") === "true") {
+      // the snow hint invites the visitor to turn the snow on
+      if (!used("snow") && snowBtn.getAttribute("aria-pressed") !== "true") {
         snow.hidden = false; placeSnowHint(); window.addEventListener("resize", placeSnowHint);
       }
       requestAnimationFrame(function () {
