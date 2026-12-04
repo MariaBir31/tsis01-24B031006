@@ -20,4 +20,4 @@ Not held as a separate meeting.
 ## Contact with the teacher that did happen
 | Date | Channel | What Mariya asked | Teacher's answer | What changed |
 |---|---|---|---|---|
-| 2026-12-04 | MS Teams message | Could not upload the site: InfinityFree File Manager empty, FTP "530 Login authentication failed", Members Area outage that day; asked what is wrong and whether another host is allowed | Sent the InfinityFree article "Help, I cannot connect to FTP" | Logging in to the hosting Control Panel once made File Manager work; the site was deployed the same evening (`06_deployment.md`, AI exchange 21) |
+| 2026-12-04 | MS Teams message | Could not upload the site: InfinityFree File Manager empty, FTP "530 Login authentication failed", Members Area outage that day; asked what she was doing wrong | Sent the InfinityFree article "Help, I cannot connect to FTP" | Logging in to the hosting Control Panel once made File Manager work; the site was deployed the same evening (`06_deployment.md`, AI exchange 21) |
