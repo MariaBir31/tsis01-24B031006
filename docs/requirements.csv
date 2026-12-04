@@ -6,7 +6,7 @@ FR-04,FR,,Subjects section lists completed subjects with accurate descriptions,h
 FR-05,FR,,Activities section shows hobbies achievements extracurricular activities and own photos,high,1
 FR-06,FR,,Projects section shows projects and skills with links only when safe,high,1
 FR-07,FR,,Plans section shows future study and career plans,medium,1
-FR-08,FR,,Contact section gives a GitHub link and a validated contact form that opens the visitor's mail app,high,2
+FR-08,FR,,Contact section gives GitHub and Instagram links and a validated contact form that opens the visitor's mail app,high,2
 FR-09,FR,,Turntable player plays an original Web Audio melody with play/pause mood and volume controls,medium,1
 FR-10,FR,,Record shelf: hovering a record slides it out of its sleeve (changed 2026-12-04: no longer changes the music),low,1
 FR-11,FR,,Chosen language is remembered (URL parameter and localStorage),medium,1

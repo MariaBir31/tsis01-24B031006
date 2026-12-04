@@ -27,6 +27,7 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 | Previous schools (School No. 131, Lyceum No. 134, Almaty) | Public | No years or class numbers |
 | Hobbies, music taste, achievements (volleyball team, book marathon certificate) | Public | Certificate described, not shown |
 | GitHub profile | Public | Contact method |
+| Instagram profile `millness_s` | Public | Added 2026-12-04 at my request; I checked that the profile shows nothing I would not show on a university site |
 | Student ID | Public only in repository name and submission (required by course) | Not shown on the site |
 | E-mail | Not decided yet | Form stays hidden until I choose a public e-mail |
 | Personal facts I chose to share (2026-12-04): height 180 cm, born on the last day of summer (day only, no year), German shepherd Loki, older sister studied at KBTU (no name), honours from both schools, Kino concert, 23 vinyl albums, ~90 000 minutes of music this year | Public | Given by me for the About me section and blind box; birth year is not published |
@@ -42,4 +43,4 @@ All text exists in Kazakh, Russian and English in `src/assets/js/i18n.js` (same 
 - **Account security:** GitHub and InfinityFree accounts use strong unique passwords and 2FA where available; no passwords, FTP data or tokens are in the repository or in the commit history.
 
 ## Contact method
-GitHub profile link (https://github.com/MariaBir31) plus an optional form that does not store data: it validates input and opens the visitor's own e-mail app (`mailto:`). No phone number or address is shown.
+GitHub profile link (https://github.com/MariaBir31), my Instagram (https://www.instagram.com/millness_s/) plus an optional form that does not store data: it validates input and opens the visitor's own e-mail app (`mailto:`). No phone number or address is shown.

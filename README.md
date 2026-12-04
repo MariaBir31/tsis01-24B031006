@@ -3,6 +3,8 @@
 ## Student
 Mariya Biryukova · Student ID 24B031006 · KBTU, School of Information Technology and Engineering, Computer Systems and Software, 3rd year.
 
+> In submission.json, `group` must be exactly one of: `Tue, 13 - 16`, `Tue, 16 - 19`, `Thu, 14 - 17` (updated course template).
+
 ## Links
 - Website (HTTPS): _added after deployment_
 - Repository: https://github.com/MariaBir31/tsis01-24B031006

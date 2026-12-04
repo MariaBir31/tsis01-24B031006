@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   contactEmail: "",
   github: "https://github.com/MariaBir31",
   // Public Instagram profile (leave empty to hide the button)
-  instagram: "",
+  instagram: "https://www.instagram.com/millness_s/",
   landingRepo: "https://github.com/MariaBir31/Landing-studio",
   siteRepo: "https://github.com/MariaBir31/tsis01-24B031006"
 };
