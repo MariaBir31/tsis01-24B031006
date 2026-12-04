@@ -53,6 +53,11 @@ New extracurricular list, motto under Plans, long dashes replaced with short one
 ### Run 6 - 2026-12-04 (record hover inside column, full proofreading)
 Record disc measured at the end of the hover animation at 1280 px and 375 px: it stays inside its own column (T-36). Proofreading of every string in three languages: 19 corrections (T-37). 21 of 21 automated checks PASS.
 
+### Run 7 - 2026-12-04 (Mariya's edits: name, plans label, hints, button target)
+| D-10 | Mariya | "Read my tracks" jumped to Track 02 Education and skipped Track 01 About me (link was not updated when About me was added) | Link now points to `#about` | T-42 PASS |
+
+Hint bubbles (FR-20): first version overlapped on desktop (found on screenshot), fixed; T-41 PASS. axe-core: still 0 violations. 21/21 automated checks PASS.
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 

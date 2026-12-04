@@ -57,5 +57,7 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 | DD-13 | **About me section with my selfie**, moved out of the room gallery | Keep only facts in the blind box | ✔ More personal text, gallery title "From my room" now matches its photos. ✘ One more nav item; "Home" link removed to keep the bar on one line. |
 | DD-14 | **Record shelf only animates on hover**, no longer changes music (my decision) | Click changes mood | ✔ Simpler, no surprise sound. ✘ Mood is changed only in the player console. |
 
+| DD-15 | **One-time hint bubbles** for the lamp and snow, remembered in localStorage | Permanent help text; no hints | ✔ Visitors discover the hidden features, returning visitors are not disturbed. ✘ A visitor who misses them in the first 9 s will not see them again. |
+
 ## Reuse and licenses
 No third-party JavaScript or CSS libraries. Reused: Google Fonts (OFL 1.1). Everything is listed in [LICENSES.md](../LICENSES.md).

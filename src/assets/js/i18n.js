@@ -20,6 +20,8 @@ window.I18N = {
     ui: {
       skip: "Skip to content",
       menu: "Menu",
+      hintLamp: "Try clicking the lamp 💡",
+      hintSnow: "Snow can be turned off here ❄",
       navLabel: "Main navigation",
       deckLabel: "Turntable and music controls",
       lamp: "Lamp on/off",
@@ -48,8 +50,8 @@ window.I18N = {
     },
     about: {
       title: "About me",
-      p1: "I am Masha, a third-year student from Almaty. I finished both of my schools with honours, and my older sister studied at KBTU before me, so I knew the university long before I enrolled.",
-      p2: "I am a very emotional and sensitive person, and I think that is why music, books and drawing mean so much to me. This year alone I listened to about 90,000 minutes of music. At home my German shepherd Loki is waiting for me, and my biggest dream is to see real whales one day. For now, I paint them.",
+      p1: "My name is Mariya, I am a third-year student from Almaty. I finished both of my schools with honours, and my older sister studied at KBTU before me, so I knew the university long before I enrolled.",
+      p2: "I am a very emotional and sensitive person, and I think that is why music, books and drawing mean so much to me. This year alone I listened to about 90,000 minutes of music. At home my German shepherd Loki is waiting for me, and my biggest dream is to see real whales one day.",
       alt: "Mariya in a dark green top and black skirt taking a mirror selfie",
       cap: "Me, off duty"
     },
@@ -209,7 +211,7 @@ window.I18N = {
       motto: "I believe the best is still ahead. The main thing is not to be afraid of making mistakes.",
       list: [
         { when: "2028", what: "Finish my bachelor's degree at KBTU." },
-        { when: "Next", what: "Possibly continue with a master's degree." },
+        { when: "Education", what: "Possibly continue with a master's degree." },
         { when: "Career", what: "Work as a software developer, ideally in a bank or on a fintech team." }
       ]
     },
@@ -243,6 +245,8 @@ window.I18N = {
     ui: {
       skip: "Перейти к содержимому",
       menu: "Меню",
+      hintLamp: "Нажмите на лампу 💡",
+      hintSnow: "Здесь можно выключить снег ❄",
       navLabel: "Основная навигация",
       deckLabel: "Проигрыватель и управление музыкой",
       lamp: "Включить/выключить лампу",
@@ -271,8 +275,8 @@ window.I18N = {
     },
     about: {
       title: "Обо мне",
-      p1: "Меня зовут Маша, я студентка 3 курса из Алматы. Обе школы я окончила с красным аттестатом, а моя старшая сестра училась в КБТУ раньше меня, так что университет я знала задолго до поступления.",
-      p2: "Я очень эмоциональный и чувственный человек - наверное, поэтому музыка, книги и рисование так много для меня значат. Только за этот год я прослушала около 90 000 минут музыки. Дома меня ждёт немецкая овчарка Локи, а моя большая мечта - однажды увидеть китов вживую. Пока что я их рисую.",
+      p1: "Меня зовут Мария, я студентка 3 курса из Алматы. Обе школы я окончила с красным аттестатом, а моя старшая сестра училась в КБТУ раньше меня, так что университет я знала задолго до поступления.",
+      p2: "Я очень эмоциональный и чувственный человек - наверное, поэтому музыка, книги и рисование так много для меня значат. Только за этот год я прослушала около 90 000 минут музыки. Дома меня ждёт немецкая овчарка Локи, а моя большая мечта - однажды увидеть китов вживую.",
       alt: "Мария в тёмно-зелёном топе и чёрной юбке делает селфи в зеркале",
       cap: "Я вне учёбы"
     },
@@ -432,7 +436,7 @@ window.I18N = {
       motto: "Я верю, что всё самое интересное ещё впереди. Главное - не бояться ошибаться.",
       list: [
         { when: "2028", what: "Окончить бакалавриат в КБТУ." },
-        { when: "Дальше", what: "Возможно, поступить в магистратуру." },
+        { when: "Образование", what: "Возможно, поступить в магистратуру." },
         { when: "Карьера", what: "Работать разработчиком, лучше всего в банке или в финтех-команде." }
       ]
     },
@@ -466,6 +470,8 @@ window.I18N = {
     ui: {
       skip: "Мазмұнға өту",
       menu: "Мәзір",
+      hintLamp: "Шамды басып көріңіз 💡",
+      hintSnow: "Қарды осы жерден өшіруге болады ❄",
       navLabel: "Негізгі навигация",
       deckLabel: "Ойнатқыш және музыканы басқару",
       lamp: "Шамды қосу/өшіру",
@@ -494,8 +500,8 @@ window.I18N = {
     },
     about: {
       title: "Мен туралы",
-      p1: "Менің атым Маша, мен алматылық 3-курс студентімін. Екі мектепті де үздік аттестатпен бітірдім. Әпкем менен бұрын ҚБТУ-да оқыды, сондықтан университетті түспей тұрып-ақ жақсы білетінмін.",
-      p2: "Мен өте эмоционалды әрі сезімтал адаммын, сондықтан музыка, кітаптар мен сурет мен үшін соншалықты маңызды болса керек. Тек осы жылы шамамен 90 000 минут музыка тыңдадым. Үйде мені Локи есімді неміс овчаркам күтеді, ал ең үлкен арманым - бір күні киттерді өз көзіммен көру. Әзірге оларды салып жүрмін.",
+      p1: "Менің атым Мария, мен алматылық 3-курс студентімін. Екі мектепті де үздік аттестатпен бітірдім. Әпкем менен бұрын ҚБТУ-да оқыды, сондықтан университетті түспей тұрып-ақ жақсы білетінмін.",
+      p2: "Мен өте эмоционалды әрі сезімтал адаммын, сондықтан музыка, кітаптар мен сурет мен үшін соншалықты маңызды болса керек. Тек осы жылы шамамен 90 000 минут музыка тыңдадым. Үйде мені Локи есімді неміс овчаркам күтеді, ал ең үлкен арманым - бір күні киттерді өз көзіммен көру.",
       alt: "Қою жасыл топ пен қара юбка киген Мария айнаға қарап селфи түсіріп тұр",
       cap: "Оқудан тыс кезім"
     },
@@ -655,7 +661,7 @@ window.I18N = {
       motto: "Ең қызығы әлі алда деп сенемін. Бастысы - қателесуден қорықпау.",
       list: [
         { when: "2028", what: "ҚБТУ-да бакалавриатты аяқтау." },
-        { when: "Кейін", what: "Мүмкін, магистратураға түсу." },
+        { when: "Білім", what: "Мүмкін, магистратураға түсу." },
         { when: "Мансап", what: "Бағдарламашы болып жұмыс істеу, әсіресе банкте немесе финтех командасында." }
       ]
     },

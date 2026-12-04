@@ -37,5 +37,7 @@ T-37,AC-02,content,Full proofreading of all kk ru en strings (161+ keys),No gram
 T-38,,security,On local HTTP server inject an inline <script> into the page,CSP blocks it; site still works,Script not executed; CSP violation reported; player and blind box work,PASS,2026-12-04,docs/05_ai_review.md,R-04
 T-39,AC-09,accessibility,axe-core 4 audit (WCAG 2.1 AA) on desktop EN / mobile KK / dim RU,0 violations,0 violations (47/48/47 rules passed),PASS,2026-12-04,docs/evidence/axe-2026-12-04.json,
 T-40,AC-09,accessibility,Mobile: open menu and press Escape,Menu closes and focus returns to the menu button,aria-expanded=false; focus on menu button,PASS,2026-12-04,docs/05_ai_review.md,R-03
+T-41,AC-19,hints,First visit at 1280 / 1024 / 375 px; click lamp; reload,Hints shown without overlap or overflow; lamp hint hides on click; not shown on reload,Shown; no overlap (bubbles measured); 0 elements off-screen; hidden after click; not shown again,PASS,2026-12-04,ai/exchange-11.md,first desktop version overlapped the two bubbles - lamp hint moved to the left of the lamp
+T-42,AC-01,navigation,Click Read my tracks in the hero,Page scrolls to Track 01 About me,href was #education (skipped Track 01); now #about,PASS,2026-12-04,ai/exchange-11.md,D-10 found by Mariya
 T-28,AC-05,manual,Mariya presses Play on her own phone and laptop after fix D-05,Music is heard,,,,,
 T-25,AC-09,accessibility,Check snow canvas pointer-events,Snow never blocks clicks,pointer-events=none,PASS,2026-12-03,docs/evidence/auto-results-2026-12-03.json,

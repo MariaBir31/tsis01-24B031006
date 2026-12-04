@@ -240,6 +240,37 @@
     });
   }
 
+  /* ---------- first-visit hints for the lamp and the snow button ---------- */
+  function setupHints() {
+    var KEY = "site-hints";
+    try { if (localStorage.getItem(KEY) === "seen") return; } catch (e) { /* show anyway */ }
+    var lamp = document.getElementById("hint-lamp");
+    var snow = document.getElementById("hint-snow");
+    var snowBtn = document.querySelector("[data-testid=snow-toggle]");
+    var lampBtn = document.querySelector("[data-testid=lamp-toggle]");
+    var timer = null;
+
+    function placeSnowHint() {
+      var r = snowBtn.getBoundingClientRect();
+      snow.style.top = Math.round(r.bottom + 12) + "px";
+      snow.style.right = Math.max(8, Math.round(window.innerWidth - r.right - 6)) + "px";
+    }
+    function hide(el) { if (el && !el.hidden) { el.classList.remove("is-shown"); setTimeout(function () { el.hidden = true; }, 400); } }
+    function hideAll() { hide(lamp); hide(snow); clearTimeout(timer); window.removeEventListener("resize", placeSnowHint); }
+
+    setTimeout(function () {
+      lamp.hidden = false;
+      // the snow hint only makes sense while snow is falling
+      if (snowBtn.getAttribute("aria-pressed") === "true") { snow.hidden = false; placeSnowHint(); window.addEventListener("resize", placeSnowHint); }
+      requestAnimationFrame(function () { lamp.classList.add("is-shown"); if (!snow.hidden) snow.classList.add("is-shown"); });
+      try { localStorage.setItem(KEY, "seen"); } catch (e) { /* ignore */ }
+      timer = setTimeout(hideAll, 9000);
+    }, 1200);
+
+    lampBtn.addEventListener("click", function () { hide(lamp); });
+    snowBtn.addEventListener("click", function () { hide(snow); });
+  }
+
   function fillSimple(id, items) {
     var ul = document.getElementById(id);
     ul.replaceChildren();
@@ -371,6 +402,7 @@
     setupLightbox();
     setupBox();
     setupLamp();
+    setupHints();
     applyLang(pickInitialLang());
     setupActiveNav();
   });
