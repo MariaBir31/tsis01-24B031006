@@ -116,8 +116,8 @@ window.I18N = {
       galleryTitle: "From my room",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "My Dual turntable with a black vinyl record playing", cap: "The turntable where most evenings begin" },
-        { src: "assets/img/figures.jpg", alt: "Two clear display boxes with my collection of small art figurines", cap: "Part of my figurine collection" },
-        { src: "assets/img/books.jpg", alt: "My desk with tall stacks of books, including Agatha Christie novels, and many collectible figures", cap: "Books and more figures on my desk" }
+        { src: "assets/img/shelf.jpg", alt: "A corner of my room: shelves with art figurines, flower bouquets built from bricks, a mushroom lamp and a print saying 'Music is what feelings sound like'", cap: "My favourite corner" },
+        { src: "assets/img/paintings.jpg", alt: "Two of my finished works: Van Gogh's Starry Night painted by numbers and a diamond mosaic of a cosy house with glowing windows", cap: "Paintings by numbers and diamond mosaics - made by me", wide: true }
       ]
     },
     extras: {
@@ -346,8 +346,8 @@ window.I18N = {
       galleryTitle: "Из моей комнаты",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "Мой проигрыватель Dual с играющей чёрной виниловой пластинкой", cap: "Проигрыватель, с которого начинается почти каждый вечер" },
-        { src: "assets/img/figures.jpg", alt: "Два прозрачных бокса с моей коллекцией маленьких арт-фигурок", cap: "Часть моей коллекции фигурок" },
-        { src: "assets/img/books.jpg", alt: "Мой стол с высокими стопками книг, в том числе романов Агаты Кристи, и множеством коллекционных фигурок", cap: "Книги и ещё больше фигурок на столе" }
+        { src: "assets/img/shelf.jpg", alt: "Уголок моей комнаты: полки с арт-фигурками, букеты цветов из конструктора, лампа-гриб и постер «Music is what feelings sound like»", cap: "Мой любимый уголок" },
+        { src: "assets/img/paintings.jpg", alt: "Две мои готовые работы: «Звёздная ночь» Ван Гога, нарисованная по номерам, и алмазная мозаика с уютным домом и светящимися окнами", cap: "Картины по номерам и алмазные мозаики - моя работа", wide: true }
       ]
     },
     extras: {
@@ -576,8 +576,8 @@ window.I18N = {
       galleryTitle: "Менің бөлмемнен",
       gallery: [
         { src: "assets/img/turntable.jpg", alt: "Қара винил пластинка ойнап тұрған менің Dual ойнатқышым", cap: "Кештерімнің көбі осы ойнатқыштан басталады" },
-        { src: "assets/img/figures.jpg", alt: "Кішкентай арт-фигуркалар коллекциям салынған екі мөлдір қорап", cap: "Фигуркалар коллекциямның бір бөлігі" },
-        { src: "assets/img/books.jpg", alt: "Агата Кристи романдары бар биік кітап үйінділері және көптеген коллекциялық фигуркалар тұрған үстелім", cap: "Үстелімдегі кітаптар мен фигуркалар" }
+        { src: "assets/img/shelf.jpg", alt: "Бөлмемнің бұрышы: арт-фигуркалар қойылған сөрелер, құрастырмалы гүл шоқтары, саңырауқұлақ шам және «Music is what feelings sound like» постері", cap: "Менің сүйікті бұрышым" },
+        { src: "assets/img/paintings.jpg", alt: "Менің екі дайын жұмысым: нөмір бойынша салынған Ван Гогтың «Жұлдызды түні» және терезелері жарқыраған жайлы үйдің алмаз мозаикасы", cap: "Нөмір бойынша суреттер мен алмаз мозаикалары - өз қолымнан", wide: true }
       ]
     },
     extras: {

@@ -334,6 +334,8 @@ a:hover { color: #fff; }
 .photo:nth-child(even) figure { transform: rotate(1.4deg); }
 .photo figure:hover { transform: rotate(0) scale(1.03); }
 .photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+.photo--wide { grid-column: span 2; }
+.photo--wide img { aspect-ratio: 14 / 9; }
 .photo figcaption { font-family: var(--serif); font-style: italic; font-size: 1.05rem; padding: .5rem .2rem; color: var(--ink-soft); }
 
 /* Projects */
