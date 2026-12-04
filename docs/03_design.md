@@ -57,7 +57,7 @@ No database and no server storage. Content is a JavaScript object in `i18n.js`; 
 | DD-13 | **About me section with my selfie**, moved out of the room gallery | Keep only facts in the blind box | ✔ More personal text, gallery title "From my room" now matches its photos. ✘ One more nav item; "Home" link removed to keep the bar on one line. |
 | DD-14 | **Record shelf only animates on hover**, no longer changes music (my decision) | Click changes mood | ✔ Simpler, no surprise sound. ✘ Mood is changed only in the player console. |
 
-| DD-15 | **One-time hint bubbles** for the lamp and snow, remembered in localStorage | Permanent help text; no hints | ✔ Visitors discover the hidden features, returning visitors are not disturbed. ✘ A visitor who misses them in the first 9 s will not see them again. |
+| DD-15 | **Hint bubbles shown until the control is used** (first version: only once; changed after D-12) | Show once; permanent help text; no hints | ✔ Visitors who missed the hint see it again; once they have used the lamp or snow, the hint stops. ✘ A visitor who never uses them sees the small hint on every visit for 9 s. |
 
 | DD-16 | **Scratch = synthesized noise and a sawtooth through a band-pass filter that follows the drag speed**, music ducked while scratching | Change the playback rate of the music | ✔ Works with our live-synthesized music (there is no recording to speed up), small code. ✘ It imitates a scratch rather than really rewinding the song. |
 | DD-17 | **`touch-action: none` on the record** so a finger can turn it | Normal touch scrolling | ✔ Scratching works on phones and tablets. ✘ On a phone the page cannot be scrolled by starting the swipe on the record; the rest of the screen scrolls normally. |

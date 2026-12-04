@@ -240,35 +240,43 @@
     });
   }
 
-  /* ---------- first-visit hints for the lamp and the snow button ---------- */
+  /* ---------- hints for the lamp and the snow button ----------
+     Each hint is shown on every visit until the visitor has used that control once. */
   function setupHints() {
-    var KEY = "site-hints";
-    try { if (localStorage.getItem(KEY) === "seen") return; } catch (e) { /* show anyway */ }
+    function used(name) { try { return localStorage.getItem("site-used-" + name) === "1"; } catch (e) { return false; } }
+    function markUsed(name) { try { localStorage.setItem("site-used-" + name, "1"); } catch (e) { /* ignore */ } }
     var lamp = document.getElementById("hint-lamp");
     var snow = document.getElementById("hint-snow");
     var snowBtn = document.querySelector("[data-testid=snow-toggle]");
     var lampBtn = document.querySelector("[data-testid=lamp-toggle]");
-    var timer = null;
 
     function placeSnowHint() {
       var r = snowBtn.getBoundingClientRect();
       snow.style.top = Math.round(r.bottom + 12) + "px";
       snow.style.right = Math.max(8, Math.round(window.innerWidth - r.right - 6)) + "px";
     }
-    function hide(el) { if (el && !el.hidden) { el.classList.remove("is-shown"); setTimeout(function () { el.hidden = true; }, 400); } }
-    function hideAll() { hide(lamp); hide(snow); clearTimeout(timer); window.removeEventListener("resize", placeSnowHint); }
+    function hide(el) {
+      if (el.hidden) return;
+      el.classList.remove("is-shown");
+      setTimeout(function () { el.hidden = true; }, 600);
+      if (el === snow) window.removeEventListener("resize", placeSnowHint);
+    }
 
     setTimeout(function () {
-      lamp.hidden = false;
+      if (!used("lamp")) lamp.hidden = false;
       // the snow hint only makes sense while snow is falling
-      if (snowBtn.getAttribute("aria-pressed") === "true") { snow.hidden = false; placeSnowHint(); window.addEventListener("resize", placeSnowHint); }
-      requestAnimationFrame(function () { lamp.classList.add("is-shown"); if (!snow.hidden) snow.classList.add("is-shown"); });
-      try { localStorage.setItem(KEY, "seen"); } catch (e) { /* ignore */ }
-      timer = setTimeout(hideAll, 9000);
+      if (!used("snow") && snowBtn.getAttribute("aria-pressed") === "true") {
+        snow.hidden = false; placeSnowHint(); window.addEventListener("resize", placeSnowHint);
+      }
+      requestAnimationFrame(function () {
+        if (!lamp.hidden) lamp.classList.add("is-shown");
+        if (!snow.hidden) snow.classList.add("is-shown");
+      });
+      setTimeout(function () { hide(lamp); hide(snow); }, 9000);
     }, 1200);
 
-    lampBtn.addEventListener("click", function () { hide(lamp); });
-    snowBtn.addEventListener("click", function () { hide(snow); });
+    lampBtn.addEventListener("click", function () { markUsed("lamp"); hide(lamp); });
+    snowBtn.addEventListener("click", function () { markUsed("snow"); hide(snow); });
   }
 
   function fillSimple(id, items) {

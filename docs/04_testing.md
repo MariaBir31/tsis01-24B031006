@@ -63,6 +63,8 @@ Hint bubbles (FR-20): first version overlapped on desktop (found on screenshot),
 
 Note: Safari's engine (WebKit) could not be installed in the sandbox, so real iPhone/iPad checks on the deployed site stay as manual tests T-16, T-20, T-21.
 
+| D-12 | Mariya | Hints never appeared again after the first visit (shown-once flag), even when the lamp and snow had not been used | Each hint is shown until its control is used (separate flags) | T-47 PASS |
+
 ## Manual user testing (with another person)
 _To be done:_ name/role of tester (first name only or "classmate"), device, tasks given (find education, switch to Kazakh, play the record, open a project), what was hard, defects, corrections.
 
